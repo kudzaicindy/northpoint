@@ -1,0 +1,98 @@
+import type { PageId } from '../types';
+import { html, qsa } from '../lib/dom';
+
+const NAV: ReadonlyArray<readonly [label: string, href: string, id: PageId]> = [
+  ['Home', 'index.html', 'home'],
+  ['Work', 'work.html', 'work'],
+  ['About', 'about.html', 'about'],
+  ['Services', 'services.html', 'services'],
+  ['Contact', 'contact.html', 'contact'],
+];
+
+const LOGO = html`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 28V15a11 11 0 0 1 22 0v13"/><path d="M11 28V16a5 5 0 0 1 10 0v12"/><path d="M2 28h28"/></svg>`;
+const ARROW = html`<svg viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></svg>`;
+
+const SOCIAL = html`
+  <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+  <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+  <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>`;
+
+export function arrowLink(href: string, text: string, modifier = ''): string {
+  return html`<a href="${href}" class="arrow-link ${modifier}" data-magnetic><span class="arrow-link__ic">${ARROW}${ARROW}</span><span class="roll"><span>${text}</span><span>${text}</span></span></a>`;
+}
+
+const header = (page: PageId): string => html`
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="curtain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="Arcreate Design home">${LOGO}<span>Arcreate</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-magnetic>
+      <span class="menu-btn__label"><b>Menu</b><b>Close</b></span>
+      <span class="menu-btn__lines"><span></span><span></span></span>
+    </button>
+  </header>
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <nav class="menu__links" aria-label="Primary">
+        ${NAV.map(
+          ([label, href, id], i) =>
+            html`<div class="menu__link"><a href="${href}" ${id === page ? 'aria-current="page"' : ''}><small>0${i + 1}</small>${label}</a></div>`,
+        ).join('')}
+      </nav>
+      <div class="menu__side">
+        <div><h6>Say hello</h6><a class="menu__mail" href="mailto:info@arcreatedesign.co.za">info@arcreatedesign.co.za</a></div>
+        <div><h6>Polokwane</h6><p>12 Example Street, Polokwane Central<br>+27 00 000 0000</p></div>
+        <div><h6>Sandton</h6><p>34 Sample Avenue, Sandton<br>+27 00 000 0001</p></div>
+        <div class="socials">${SOCIAL}</div>
+      </div>
+    </div>
+  </div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>View</span></div></div>`;
+
+const cta = (): string => html`
+  <section class="cta grain" id="cta">
+    <span class="eyebrow" data-reveal>Work with us</span>
+    <h2 class="cta__title" data-split-lines>
+      <span class="split" data-split>let&rsquo;s work</span>
+      <span class="split" data-split data-thin>together</span>
+    </h2>
+    <div class="cta__row" data-reveal>
+      <a class="cta__mail" href="mailto:info@arcreatedesign.co.za">info@arcreatedesign.co.za</a>
+      ${arrowLink('contact.html', 'Start a project')}
+    </div>
+  </section>`;
+
+const footer = (): string => html`
+  <footer class="footer">
+    <div class="footer__grid">
+      <a href="index.html" class="footer__brand">${LOGO}<span>Arcreate</span></a>
+      <div>
+        <h5>PLK.</h5>
+        <p class="footer__addr">12 Example Street<br><a href="tel:+27000000000">+27 00 000 0000</a></p>
+        <h5>JHB.</h5>
+        <p class="footer__addr">34 Sample Avenue, Sandton<br><a href="tel:+27000000001">+27 00 000 0001</a></p>
+      </div>
+      <div>
+        <h5>Ready to talk?</h5>
+        <div class="footer__cta">${arrowLink('contact.html', 'Get in touch')}</div>
+        <div class="socials">${SOCIAL}</div>
+      </div>
+    </div>
+    <div class="footer__mark" aria-hidden="true" data-reveal><span>Arcreate</span></div>
+    <div class="footer__bar">
+      <span>&copy; ${new Date().getFullYear()} Arcreate Design. All rights reserved.</span>
+      <button id="toTop" type="button">Back to top &uarr;</button>
+    </div>
+  </footer>`;
+
+/** Injects the shared chrome (progress bar, curtain, menu, CTA, footer) around the page content. */
+export function mountShell(page: PageId, withCta: boolean): void {
+  document.body.insertAdjacentHTML('afterbegin', header(page));
+  if (withCta) document.body.insertAdjacentHTML('beforeend', cta());
+  document.body.insertAdjacentHTML('beforeend', footer());
+
+  // Expand `<span data-arrow data-href>` placeholders authored in the page HTML.
+  for (const el of qsa<HTMLElement>('[data-arrow]')) {
+    el.outerHTML = arrowLink(el.dataset.href ?? '#', el.dataset.arrow ?? '', el.dataset.cls ?? '');
+  }
+}
