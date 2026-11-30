@@ -18,6 +18,7 @@ import {
   type MeshStandardMaterialParameters,
   Path,
   PCFSoftShadowMap,
+  PointLight,
   PerspectiveCamera,
   PMREMGenerator,
   Scene,
@@ -137,17 +138,22 @@ function palette(): Record<string, MeshStandardMaterial> {
   hedgeRing.needsUpdate = true;
   return {
     soil: std({ color: '#4f3f2e', roughness: 1 }),
-    pavers: std({ color: '#ffffff', map: pavers(3), roughness: 0.78 }),
+    pavers: std({ color: '#b9bcc4', map: pavers(3), roughness: 0.42, metalness: 0.08, envMapIntensity: 0.9 }),
     lawn: std({ color: '#ffffff', map: grass(5), roughness: 1 }),
-    slab: std({ color: '#f3f1ec', map: plaster(8), roughness: 0.85 }),
+    slab: std({ color: '#d8d3ca', map: plaster(8), roughness: 0.85 }),
     line: std({ color: '#f4f4f2', roughness: 0.7 }),
     metal: std({ color: '#25272b', roughness: 0.42, metalness: 0.65 }),
     steel: std({ color: '#c9cdd1', roughness: 0.28, metalness: 0.9 }),
     marble: std({ color: '#ffffff', map: marble(13), roughness: 0.22 }),
     timber: std({ color: '#b8653a', roughness: 0.6 }),
-    inner: std({ color: '#d9b98c', emissive: '#ff9c45', emissiveIntensity: 0.55, roughness: 0.9 }),
-    party: std({ color: '#6d7077', roughness: 0.5 }),
-    floorIn: std({ color: '#d4c7ae', roughness: 0.6 }),
+    inner: std({ color: '#c9a374', emissive: '#ff8a30', emissiveIntensity: 0.42, roughness: 0.9 }),
+    party: std({ color: '#4b4e55', roughness: 0.5 }),
+    roofTop: std({ color: '#74716e', roughness: 0.9 }),
+    sofa: std({ color: '#8c8279', roughness: 0.95 }),
+    rug: std({ color: '#b6a58d', roughness: 1 }),
+    screen: std({ color: '#15171c', emissive: '#6f93ff', emissiveIntensity: 0.35, roughness: 0.3 }),
+    bulb: std({ color: '#fff0cf', emissive: '#ffd08a', emissiveIntensity: 3.2, roughness: 0.4 }),
+    floorIn: std({ color: '#cdbfa5', roughness: 0.45, envMapIntensity: 0.6 }),
     glow: std({ color: '#ffe2b0', emissive: '#ffc77a', emissiveIntensity: 2.1, roughness: 0.5 }),
     hedge: std({ color: '#ffffff', map: hedgeTex, roughness: 1 }),
     hedgeRing: std({ color: '#ffffff', map: hedgeRing, roughness: 1 }),
@@ -163,32 +169,72 @@ function palette(): Record<string, MeshStandardMaterial> {
   };
 }
 
-type CarSpec = { readonly colour: string; readonly convertible?: boolean; readonly suv?: boolean };
+type CarSpec = { readonly colour: string; readonly kind: 'sedan' | 'suv' | 'sports' | 'convertible' };
+type Pt = readonly [x: number, z: number];
+
+/** Extrudes a side profile (x forward, z up) across the car's width and rounds its edges. */
+function profile(pts: readonly Pt[], width: number, bevel: number): BufferGeometry {
+  const s = new Shape();
+  pts.forEach(([x, z], i) => (i ? s.lineTo(x, z) : s.moveTo(x, z)));
+  s.closePath();
+  const depth = width - bevel * 2;
+  const g = new ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 8 });
+  g.translate(0, 0, -depth / 2);
+  g.rotateX(Math.PI / 2); // profile y -> up, extrusion -> across the car
+  g.computeVertexNormals();
+  return g;
+}
+
+const BODIES: Record<CarSpec['kind'], { body: Pt[]; glass?: Pt[]; width: number }> = {
+  sedan: {
+    width: 176,
+    body: [[-214, 30], [214, 30], [218, 44], [208, 56], [140, 62], [96, 66], [46, 92], [-56, 92], [-122, 68], [-190, 64], [-218, 54]],
+    glass: [[88, 66], [44, 88], [-54, 88], [-114, 68]],
+  },
+  suv: {
+    width: 184,
+    body: [[-214, 30], [214, 30], [218, 46], [206, 62], [130, 72], [92, 76], [56, 112], [-130, 112], [-196, 78], [-218, 58]],
+    glass: [[88, 76], [54, 106], [-126, 106], [-186, 80]],
+  },
+  sports: {
+    width: 186,
+    body: [[-214, 26], [214, 26], [220, 38], [200, 50], [120, 56], [70, 62], [20, 82], [-50, 82], [-110, 62], [-196, 62], [-220, 46]],
+    glass: [[62, 64], [18, 78], [-48, 78], [-100, 63]],
+  },
+  convertible: {
+    width: 184,
+    body: [[-214, 26], [214, 26], [220, 38], [200, 50], [120, 56], [66, 64], [52, 76], [44, 62], [-120, 62], [-196, 62], [-220, 46]],
+  },
+};
 
 /** A parked car in centimetres, facing +x; the caller scales and turns it. */
 function car(m: Record<string, MeshStandardMaterial>, spec: CarSpec): Group {
   const g = new Group();
-  const paint = new MeshPhysicalMaterial({ color: spec.colour, roughness: 0.26, metalness: 0.55, clearcoat: 1, clearcoatRoughness: 0.1 });
-  const glass = new MeshPhysicalMaterial({ color: '#1b2830', roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.88 });
-  const top = spec.suv ? 118 : 100;
-  rbox(g, [-220, -88, 220, 88], 22, spec.suv ? 78 : 64, paint, 18);
-  if (spec.convertible) {
-    rbox(g, [-40, -62, 70, 62], 60, 72, m.seat!, 8);
-  } else {
-    rbox(g, [spec.suv ? -150 : -70, -70, spec.suv ? 120 : 95, 70], 60, top, glass, 18);
-    rbox(g, [spec.suv ? -140 : -56, -60, spec.suv ? 105 : 80, 60], top - 6, top + 4, paint, 10);
+  const def = BODIES[spec.kind];
+  const paint = new MeshPhysicalMaterial({ color: spec.colour, roughness: 0.22, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.4 });
+  const glass = new MeshPhysicalMaterial({ color: '#101a22', roughness: 0.04, metalness: 0.2, envMapIntensity: 1.6 });
+
+  const body = new Mesh(profile(def.body, def.width, 7), paint);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  g.add(body);
+  if (def.glass) g.add(new Mesh(profile(def.glass, def.width + 2, 0.5), glass));
+  if (spec.kind === 'convertible') {
+    rbox(g, [-30, -70, 40, 70], 58, 70, m.seat!, 6);
+    rbox(g, [-60, -70, -36, 70], 58, 82, m.seat!, 6);
   }
-  for (const [wx, wy] of [[-140, -88], [140, -88], [-140, 88], [140, 88]] as const) {
-    const wheel = new Mesh(new CylinderGeometry(34, 34, 24, 28), m.tyre);
-    wheel.position.set(wx, -wy, 34);
+
+  for (const [wx, wy] of [[-140, -92], [140, -92], [-140, 92], [140, 92]] as const) {
+    const wheel = new Mesh(new CylinderGeometry(36, 36, 26, 32), m.tyre);
+    wheel.position.set(wx, -wy, 36);
     wheel.castShadow = true;
-    const hub = new Mesh(new CylinderGeometry(21, 21, 25, 18), m.steel);
+    const hub = new Mesh(new CylinderGeometry(23, 23, 27, 20), m.steel);
     hub.position.copy(wheel.position);
     g.add(wheel, hub);
   }
-  for (const dy of [-70, 40]) {
-    box(g, [218, dy, 222, dy + 30], 44, 58, m.lamp!, 0, false);
-    box(g, [-222, dy, -218, dy + 30], 44, 56, m.tail!, 0, false);
+  for (const dy of [-72, 38]) {
+    box(g, [216, dy, 226, dy + 34], 40, 52, m.lamp!, 0, false);
+    box(g, [-226, dy, -214, dy + 34], 44, 54, m.tail!, 0, false);
   }
   return g;
 }
@@ -196,11 +242,11 @@ function car(m: Record<string, MeshStandardMaterial>, spec: CarSpec): Group {
 function build(house: Group): void {
   const m = palette();
   const glass = new MeshPhysicalMaterial({
-    color: '#9fc4d6',
+    color: '#6f94a8',
     roughness: 0.03,
     metalness: 0,
     transparent: true,
-    opacity: 0.3,
+    opacity: 0.24,
     envMapIntensity: 1.2,
     side: DoubleSide,
     depthWrite: false,
@@ -230,6 +276,27 @@ function build(house: Group): void {
     }
     for (const x of [270, 500, 730]) box(house, [x - 2, Y_BACK + 6, x + 2, Y_GLASS], z0, ceil, m.party!); // party walls
 
+
+    // furnished, warmly lit apartments
+    const fl = z0 + 0.8;
+    for (const ux of [40, 270, 500, 730]) {
+      box(house, [ux + 46, Y_BACK + 54, ux + 150, Y_BACK + 122], fl, fl + 0.5, m.rug!, 0, false);
+      rbox(house, [ux + 58, Y_BACK + 80, ux + 134, Y_BACK + 102], fl, fl + 11, m.sofa!, 3);
+      rbox(house, [ux + 58, Y_BACK + 100, ux + 134, Y_BACK + 107], fl, fl + 23, m.sofa!, 2);
+      rbox(house, [ux + 78, Y_BACK + 58, ux + 114, Y_BACK + 72], fl, fl + 7, m.timber!, 2);
+      rbox(house, [ux + 152, Y_BACK + 42, ux + 198, Y_BACK + 68], fl + 16, fl + 18, m.timber!, 1);
+      for (const [lx, ly] of [[154, 44], [195, 44], [154, 65], [195, 65]] as const) box(house, [ux + lx - 1, Y_BACK + ly - 1, ux + lx + 1, Y_BACK + ly + 1], fl, fl + 16, m.metal!, 0, false);
+      for (const cx of [165, 185]) for (const cy of [36, 74]) box(house, [ux + cx - 4, Y_BACK + cy - 4, ux + cx + 4, Y_BACK + cy + 4], fl, fl + 10, m.sofa!, 0, false);
+      box(house, [ux + 168, Y_BACK + 7, ux + 222, Y_BACK + 21], fl, fl + 17, m.marble!, 40, false);
+      box(house, [ux + 70, Y_BACK + 6, ux + 122, Y_BACK + 8], fl + 18, fl + 40, m.screen!, 0, false);
+      const orb = (x: number, y: number, z: number, r: number): void => {
+        house.add(place(new Mesh(new SphereGeometry(r, 16, 12), m.bulb), x, y, z, false));
+      };
+      for (const px of [168, 184]) orb(ux + px, Y_BACK + 55, ceil - 13, 3.2);
+      box(house, [ux + 43.5, Y_BACK + 18.5, ux + 44.5, Y_BACK + 19.5], fl, fl + 34, m.metal!, 0, false);
+      orb(ux + 44, Y_BACK + 19, fl + 37, 4);
+    }
+
     // floor-to-ceiling glazing with slim mullions
     box(house, [X0 + 6, Y_GLASS - 0.8, X1 - 6, Y_GLASS + 0.8], z0 + 1, ceil - 1, glass, 0, false);
     for (let x = X0 + 6; x < X1; x += 46) box(house, [x - 1.4, Y_GLASS - 2, x + 1.4, Y_GLASS + 2], z0, ceil, m.metal!, 0, false);
@@ -248,7 +315,7 @@ function build(house: Group): void {
   box(house, [X1 - 6, Y_BACK, X1, Y_EDGE], 0, top, m.metal!);
 
   // roof slab, fascia lip and the warm light under the overhang
-  box(house, [X0 - 8, Y_BACK - 6, X1 + 8, Y_EDGE + 12], top, top + 6, m.slab!);
+  box(house, [X0 - 8, Y_BACK - 6, X1 + 8, Y_EDGE + 12], top, top + 6, [m.slab!, m.slab!, m.slab!, m.slab!, m.roofTop!, m.slab!]);
   box(house, [X0 - 8, Y_EDGE + 9, X1 + 8, Y_EDGE + 13], top, top + 15, m.slab!);
   box(house, [X0, Y_EDGE + 4, X1, Y_EDGE + 8], top - 1.2, top, m.glow!, 0, false);
 
@@ -278,15 +345,26 @@ function build(house: Group): void {
     }
   }
 
+
+  // warm light from the apartments and the soffit spills over the car park, as in the dusk render
+  for (const x of [150, 380, 610, 840]) {
+    const spill = new PointLight('#ffb067', 14000, 340, 2);
+    spill.position.set(x, -(Y_EDGE + 40), 52);
+    house.add(spill);
+    const inner = new PointLight('#ffc98a', 6000, 220, 2);
+    inner.position.set(x, -(Y_BACK + 60), 150);
+    house.add(inner);
+  }
+
   /* ---------- parking: bay lines and cars ---------- */
   const bays = [85, 203, 321, 439, 557, 675];
   for (const x of [26, 144, 262, 380, 498, 616, 734]) box(house, [x - 0.8, 238, x + 0.8, 306], 0, 0.5, m.line!, 0, false);
   const cars: readonly CarSpec[] = [
-    { colour: '#e9eaec', suv: true },
-    { colour: '#16171b' },
-    { colour: '#f1f1f2' },
-    { colour: '#7e1331', convertible: true },
-    { colour: '#18191d' },
+    { colour: '#e9eaec', kind: 'suv' },
+    { colour: '#16171b', kind: 'sedan' },
+    { colour: '#f1f1f2', kind: 'sports' },
+    { colour: '#7e1331', kind: 'convertible' },
+    { colour: '#18191d', kind: 'sports' },
   ];
   cars.forEach((spec, i) => {
     const c = car(m, spec);
@@ -337,8 +415,8 @@ function build(house: Group): void {
   /* ---------- trees, from clumped-foliage crowns on real trunks ---------- */
   type Species = 'oak' | 'cypress' | 'shrub';
   type Pal = readonly [dark: string, mid: string, light: string];
-  const GREEN: Pal = ['#2b4d2a', '#46733a', '#86a64f'];
-  const DEEP: Pal = ['#1f3d2a', '#2f5a3c', '#5a8a55'];
+  const GREEN: Pal = ['#16301b', '#2b5028', '#5d8238'];
+  const DEEP: Pal = ['#112619', '#1f3f29', '#3f6a3e'];
   interface Lump { x: number; y: number; z: number; r: number; sz: number }
 
   const crown = (lumps: Lump[], pal: Pal, seed: number): Mesh => {
@@ -358,7 +436,7 @@ function build(house: Group): void {
     const v = new Vector3();
     const c = new Color();
     const parts = lumps.map((l, i) => {
-      const g = blob(l.r, seed + i * 17, 0.42, 3);
+      const g = blob(l.r, seed + i * 17, 0.5, 2);
       g.scale(1, 1, l.sz);
       g.translate(l.x, l.y, l.z);
       g.computeVertexNormals();
@@ -368,8 +446,8 @@ function build(house: Group): void {
         v.fromBufferAttribute(pos, k);
         const h = Math.min(1, Math.max(0, (v.z - minZ) / (maxZ - minZ || 1)));
         const d = Math.min(1, v.distanceTo(centre) / maxR);
-        const speck = Math.sin(v.x * 1.7 + seed) * Math.sin(v.y * 1.9 + seed * 2) * Math.sin(v.z * 1.5 + seed * 3);
-        const tone = Math.min(1, Math.max(0, 0.08 + 0.5 * h + 0.32 * d + 0.3 * speck));
+        const speck = Math.sin(v.x * 3.1 + seed) * Math.sin(v.y * 3.4 + seed * 2) * Math.sin(v.z * 2.8 + seed * 3);
+        const tone = Math.min(1, Math.max(0, -0.05 + 0.42 * h + 0.3 * d + 0.42 * speck));
         if (tone < 0.5) c.lerpColors(dark, mid, tone * 2);
         else c.lerpColors(mid, light, (tone - 0.5) * 2);
         colors.set([c.r, c.g, c.b], k * 3);
@@ -407,7 +485,7 @@ function build(house: Group): void {
       trunkR = 8 * size;
       const R = 58 * size;
       const cz = trunkH + R * 0.55;
-      for (let i = 0; i < 46; i++) {
+      for (let i = 0; i < 150; i++) {
         const th = rand() * Math.PI * 2;
         const ph = Math.acos(2 * rand() - 1);
         const d = R * 0.8 * Math.cbrt(rand());
@@ -415,7 +493,7 @@ function build(house: Group): void {
           x: Math.sin(ph) * Math.cos(th) * d,
           y: Math.sin(ph) * Math.sin(th) * d,
           z: cz + Math.cos(ph) * d * 0.7,
-          r: R * (0.2 + rand() * 0.16),
+          r: R * (0.1 + rand() * 0.09),
           sz: 0.85,
         });
       }
@@ -458,7 +536,7 @@ function build(house: Group): void {
 
   // a screen of tall trees behind the building, as in the render
   [60, 150, 245, 340, 435, 540, 640, 745, 845, 935].forEach((x, i) => {
-    tree(x, 34 + (i % 2) * 8, i % 4 === 3 ? 'cypress' : 'oak', 0.95 + (i % 3) * 0.12, i % 3 === 1 ? DEEP : GREEN, 300 + i * 11);
+    tree(x, 34 + (i % 2) * 8, i % 4 === 3 ? 'cypress' : 'oak', (0.95 + (i % 3) * 0.12) * (i % 4 === 3 ? 0.8 : 1.2), i % 3 === 1 ? DEEP : GREEN, 300 + i * 11);
   });
   tree(14, 400, 'oak', 0.7, GREEN, 410);
   tree(990, 330, 'oak', 0.75, DEEP, 420);
@@ -484,7 +562,7 @@ export function createHouse(): HouseScene {
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.5;
+  scene.environmentIntensity = 0.55;
   pmrem.dispose();
 
   const camera = new PerspectiveCamera(30, 1, 200, 7000);
@@ -494,7 +572,7 @@ export function createHouse(): HouseScene {
   const model = new Group();
   scene.add(model);
 
-  const sun = new DirectionalLight('#fff0d8', 3.4);
+  const sun = new DirectionalLight('#ffe2c0', 2.4);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   sun.shadow.bias = -0.0004;
@@ -502,7 +580,7 @@ export function createHouse(): HouseScene {
   sun.shadow.camera.near = 50;
   sun.shadow.camera.far = 3600;
   model.add(sun, sun.target);
-  model.add(new HemisphereLight('#dfeaff', '#b4c294', 0.8));
+  model.add(new HemisphereLight('#b9c9f0', '#6e6350', 0.7));
 
   const house = new Group();
   build(house);

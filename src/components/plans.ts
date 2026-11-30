@@ -23,7 +23,7 @@ function loadHouse(): Promise<HouseModule> {
   });
 }
 
-const TILT = 58; // degrees the sheet lies back at full height
+const TILT = 44; // degrees the sheet lies back at full height
 const TURN = -38; // base isometric turn
 const ORBIT_Z = 26; // extra turn from horizontal mouse position
 const ORBIT_X = 7; // extra tilt from vertical mouse position
