@@ -3,14 +3,14 @@
    Structure inspired by acuteinnovationsa.co.za
    ========================================================== */
 :root {
-  --dark: #1d1d1d;
+  --dark: #650f28; /* text and lines on light surfaces: maroon, never black */
   --brand: #650f28; /* deep burgundy: the main brand surface */
   --brand-2: #7e1331; /* logo burgundy: accents and hovers */
-  --ink: #111;
+  --ink: #650f28;
   --light: #f6f6f6;
   --white: #fff;
   --grey: #b4b4b4;
-  --mute: #7b7b7b;
+  --mute: #8a8a8a;
   --line-d: rgba(29, 29, 29, .16);
   --line-l: rgba(255, 255, 255, .22);
   --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -42,12 +42,12 @@ ul, ol { list-style: none; }
 .loader__bar span { display: block; height: 100%; width: 0; background: var(--light); }
 
 /* ---------- Cursor ---------- */
-.cursor { position: fixed; inset: 0; z-index: 300; pointer-events: none; display: none; filter: drop-shadow(0 0 1px rgba(0, 0, 0, .5)); }
+.cursor { position: fixed; inset: 0; z-index: 300; pointer-events: none; display: none; filter: drop-shadow(0 0 1px rgba(101, 15, 40, .5)); }
 .has-cursor .cursor { display: block; }
 .cursor__dot, .cursor__ring { position: absolute; left: 0; top: 0; border-radius: 50%; will-change: transform; }
 .cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
 .cursor__ring { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 1.5px solid #fff; display: grid; place-items: center; transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), background .3s; }
-.cursor__ring span { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: #000; opacity: 0; transition: opacity .3s; font-weight: 600; }
+.cursor__ring span { font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); opacity: 0; transition: opacity .3s; font-weight: 600; }
 .cursor.is-hover .cursor__ring { width: 78px; height: 78px; margin: -39px 0 0 -39px; }
 .cursor.is-view .cursor__ring { width: 110px; height: 110px; margin: -55px 0 0 -55px; background: #fff; }
 .cursor.is-view .cursor__ring span { opacity: 1; }
@@ -108,7 +108,7 @@ ul, ol { list-style: none; }
 .menu-open .menu__link:nth-child(5) a { transition-delay: .68s, 0s; }
 
 /* Preview photo that follows the hovered link */
-.menu__preview { position: relative; min-height: 0; overflow: hidden; background: #111; clip-path: inset(0 0 100% 0); transition: clip-path 1s var(--ease-io); }
+.menu__preview { position: relative; min-height: 0; overflow: hidden; background: var(--brand); clip-path: inset(0 0 100% 0); transition: clip-path 1s var(--ease-io); }
 .menu-open .menu__preview { clip-path: inset(0); transition-delay: .5s; }
 .menu__frame { position: absolute; inset: 0; opacity: 0; transition: opacity .8s var(--ease); }
 .menu__frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 1.6s var(--ease); filter: saturate(.85); }
@@ -383,7 +383,7 @@ ul, ol { list-style: none; }
 .field { display: grid; gap: .5rem; }
 .field label { font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); font-weight: 500; }
 .field input, .field select, .field textarea { font: inherit; font-size: 1.2rem; background: transparent; border: 0; border-bottom: 1px solid var(--dark); padding: .7rem 0; border-radius: 0; outline: 0; color: var(--dark); resize: vertical; transition: border-color .3s, padding .4s var(--ease); }
-.field input:focus, .field select:focus, .field textarea:focus { padding-left: .6rem; border-color: var(--dark); background: rgba(0, 0, 0, .03); }
+.field input:focus, .field select:focus, .field textarea:focus { padding-left: .6rem; border-color: var(--dark); background: rgba(101, 15, 40, .04); }
 .field .is-invalid { border-color: #c0392b; }
 .form .arrow-link { justify-self: start; --c: var(--dark); --bgc: var(--light); }
 .form__note { color: var(--mute); font-size: .9rem; min-height: 1.4em; }
