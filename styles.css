@@ -212,6 +212,20 @@ ul, ol { list-style: none; }
 .firm__stage { position: absolute; right: -2vw; top: 50%; width: min(62vw, 1040px); transform: translateY(-50%) translateX(calc(var(--p, 0) * 7vw)); perspective: 2400px; --step: 2px; }
 .firm__model { position: relative; transform-style: preserve-3d; transform: rotateX(var(--ax, 0deg)) rotateZ(var(--az, -1.2deg)) scale(var(--sc, 1)); will-change: transform; }
 .firm__sheet { display: block; width: 100%; max-width: none; height: auto; background: #fff; will-change: opacity; box-shadow: 0 40px 90px rgba(0, 0, 0, .15), 0 2px 6px rgba(0, 0, 0, .06); }
+.firm__sheet * { fill: none; stroke: var(--brand); stroke-width: 1.2; stroke-linejoin: round; }
+.firm__sheet .fp * { stroke-width: 3; }
+.firm__sheet .hair { stroke-width: .7; }
+.firm__sheet .dash { stroke-dasharray: 7 6; }
+.firm__sheet .tint { fill: rgba(101, 15, 40, .07); }
+.firm__sheet .tint-2 { fill: rgba(101, 15, 40, .22); }
+.firm__sheet .col { fill: var(--brand); }
+.firm__sheet text { fill: var(--brand); stroke: none; font-family: var(--sans); letter-spacing: .14em; }
+
+/* lines draw themselves when the section enters; labels fade in */
+.firm__sheet .d { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s var(--ease-io); transition-delay: calc(min(var(--i), 190) * 14ms); }
+.firm.in-view .firm__sheet .d { stroke-dashoffset: 0; }
+.firm__sheet .f { opacity: 0; transition: opacity 1.4s var(--ease) 1.6s; }
+.firm.in-view .firm__sheet .f { opacity: 1; }
 .firm__hint { position: absolute; right: 4vw; top: -3.2rem; font-size: .64rem; letter-spacing: .26em; text-transform: uppercase; color: var(--mute); opacity: 0; transition: opacity .6s; pointer-events: none; }
 .firm.in-view .firm__hint { opacity: 1; transition-delay: 2.6s; }
 .firm__stage.is-3d .firm__hint { opacity: 0 !important; transition-delay: 0s; }

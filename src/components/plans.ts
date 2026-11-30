@@ -44,7 +44,7 @@ export function initPlanHover(): void {
   const section = qs('.firm');
   const stage = qs<HTMLElement>('.firm__stage');
   const model = qs<HTMLElement>('.firm__model');
-  const flatPlan = qs<HTMLImageElement>('.firm__sheet');
+  const flatPlan = qs<SVGSVGElement>('.firm__sheet');
   if (!section || !stage || !model || !flatPlan || prefersReducedMotion) return;
 
   let scene: HouseScene | null = null;
