@@ -9,6 +9,7 @@ import { initPageTransitions } from './components/transition';
 import { runLoader } from './components/loader';
 import { createMotion, createReveals, initCounters, initHeroPointer, initMagnetic } from './components/motion';
 import { initQuotes } from './components/quotes';
+import { initPlanHover } from './components/plans';
 import { initPicks, initWork } from './pages/work';
 import { initProject } from './pages/project';
 import { initContact } from './pages/contact';
@@ -35,6 +36,7 @@ function boot(): void {
   initHeroPointer();
   initCounters();
   initQuotes();
+  initPlanHover();
   initPageTransitions();
 
   createMotion(smooth);
