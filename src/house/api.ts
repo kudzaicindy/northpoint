@@ -6,6 +6,15 @@ export interface HouseFrame {
   readonly tiltDeg: number;
   readonly turnDeg: number;
   readonly scale: number;
+  /** Pointer position over the stage, -1 .. 1 (0 when idle); steers the camera swing. */
+  readonly lookX: number;
+  readonly lookY: number;
+}
+
+/** Where the render and its depth map live. */
+export interface HouseSources {
+  readonly image: string;
+  readonly depth: string;
 }
 
 export interface HouseScene {
@@ -17,7 +26,7 @@ export interface HouseScene {
 }
 
 export interface HouseModule {
-  create(): HouseScene;
+  create(sources: HouseSources): HouseScene;
 }
 
 declare global {
