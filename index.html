@@ -3,322 +3,168 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arcreate Design | Architecture, Town Planning &amp; 3D Visualisation</title>
-  <meta name="description" content="Arcreate Design is an architecture and town planning studio creating simple, sustainable, beautifully considered spaces — from first sketch to finished structure.">
-  <meta name="theme-color" content="#14150f">
+  <title>Arcreate Design | Architecture, Town Planning &amp; Construction</title>
+  <meta name="description" content="Arcreate Design: Town Planning | Architectural Design | Building Construction | GIS. We define organized simplicity.">
+  <meta name="theme-color" content="#1d1d1d">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@200;300&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <noscript><style>.loader{display:none}.split .char{transform:none}[data-reveal]{opacity:1;transform:none}.panel__media{clip-path:none}.hero__welcome,.hero .arrow-link{opacity:1;transform:none}.scrub .w{opacity:1}</style></noscript>
 </head>
-<body>
+<body data-page="home" class="is-locked">
 
-<a class="skip" href="#main">Skip to content</a>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__top"><span>Arcreate Design</span><span>Architecture &middot; Planning</span></div>
+  <div class="loader__num"><span id="loaderNum">0</span><i>%</i></div>
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+</div>
 
-<!-- ============ NAV ============ -->
-<header class="nav" id="nav">
-  <div class="nav__inner">
-    <a href="#top" class="logo" aria-label="Arcreate Design home">
-      <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M5 28V15a11 11 0 0 1 22 0v13"/><path d="M11 28V16a5 5 0 0 1 10 0v12"/><path d="M2 28h28"/>
-      </svg>
-      <span>Arcreate<em>Design</em></span>
-    </a>
-    <nav class="nav__links" id="navLinks" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#firm">The Firm</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#contact" class="btn btn--small">Start a project</a>
-    </nav>
-    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span>
-    </button>
-  </div>
-</header>
-
-<main id="main">
+<main>
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top">
-  <div class="hero__grid-bg" aria-hidden="true"></div>
-  <div class="container hero__inner">
-    <div class="hero__copy">
-      <p class="eyebrow reveal"><span class="dot"></span> Architecture · Town Planning · 3D Visualisation</p>
-      <h1 class="hero__title reveal">
-        <span class="line"><span>Simplicity,</span></span>
-        <span class="line"><span><em>designed</em> with</span></span>
-        <span class="line"><span>intent.</span></span>
-      </h1>
-      <p class="hero__lead reveal">We shape homes, workplaces and neighbourhoods that are easy on the eye, kind to the planet and clever in the details &mdash; from the first sketch to the final handover.</p>
-      <div class="hero__cta reveal">
-        <a href="#work" class="btn">See our work <span class="arrow">&rarr;</span></a>
-        <a href="#contact" class="btn btn--ghost">Let&rsquo;s talk</a>
-      </div>
-    </div>
-
-    <div class="hero__art reveal">
-      <div class="arch">
-        <img src="assets/img/hero-arch.jpg" alt="Contemporary house with warm glazing at dusk" fetchpriority="high">
-      </div>
-      <div class="hero__badge"><strong>Polokwane &middot; Sandton</strong>Architecture &amp; Planning</div>
-      <div class="hero__tag"><span>Fig. 01</span> Cantilever House &mdash; completed project</div>
-    </div>
+  <div class="hero__bg" data-parallax="0.18"><img src="assets/img/hero-arch.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__loc">Polokwane &middot; Sandton</div>
+  <div class="hero__content">
+    <p class="hero__pre"><span class="split" data-split>We Create</span></p>
+    <h1 class="hero__title" aria-label="Organized Simplicity.">
+      <span class="split" data-split data-thin>Organized</span>
+      <span class="split" data-split>Simplicity.</span>
+    </h1>
+    <p class="hero__welcome">welcome to <strong>Arcreate Design</strong></p>
+    <span data-arrow="Get to know us" data-href="about.html"></span>
   </div>
-
-  <div class="container hero__foot reveal">
-    <div class="scroll"><span></span> Scroll</div>
-    <ul class="hero__facts">
-      <li><strong>12+</strong> years of practice</li>
-      <li><strong>2</strong> studios, one team</li>
-      <li><strong>100%</strong> client-led design</li>
-    </ul>
-  </div>
+  <div class="hero__meta"><i></i>Scroll</div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>Architectural Design</span><i>✦</i><span>Town Planning</span><i>✦</i><span>3D Visualisation</span><i>✦</i><span>Site Acquisition</span><i>✦</i><span>Building Construction</span><i>✦</i><span>GIS Mapping</span><i>✦</i>
-    <span>Architectural Design</span><i>✦</i><span>Town Planning</span><i>✦</i><span>3D Visualisation</span><i>✦</i><span>Site Acquisition</span><i>✦</i><span>Building Construction</span><i>✦</i><span>GIS Mapping</span><i>✦</i>
-  </div>
-</div>
-
-<!-- ============ WORK ============ -->
+<!-- ============ FEATURED WORK ============ -->
 <section class="section" id="work">
-  <div class="container">
-    <div class="section__head">
-      <div>
-        <p class="eyebrow reveal"><span class="dot"></span> Featured work</p>
-        <h2 class="h2 reveal">We&rsquo;ve done some <em>pretty cool</em> stuff.</h2>
-      </div>
-      <div class="filters reveal" role="tablist" aria-label="Filter projects">
-        <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button class="chip" data-filter="residential" role="tab" aria-selected="false">Residential</button>
-        <button class="chip" data-filter="commercial" role="tab" aria-selected="false">Commercial</button>
-        <button class="chip" data-filter="planning" role="tab" aria-selected="false">Planning</button>
-      </div>
-    </div>
-
-    <div class="work" id="workGrid">
-
-      <!-- 1 -->
-      <a href="#contact" class="card card--lg reveal" data-cat="residential">
-        <div class="card__img">
-          <img src="assets/img/house-mokoena.jpg" alt="Modern timber and black-clad house at dusk" loading="lazy" decoding="async">
-        </div>
-        <div class="card__meta"><div><h3>House Mokoena</h3><p>Architectural Design · 3D Design</p></div><span class="card__go">&nearr;</span></div>
-      </a>
-
-      <!-- 2 -->
-      <a href="#contact" class="card card--sm reveal" data-cat="residential">
-        <div class="card__img">
-          <img src="assets/img/villa-nandoni.jpg" alt="White contemporary villa with garden" loading="lazy" decoding="async">
-        </div>
-        <div class="card__meta"><div><h3>Villa Nandoni</h3><p>Architectural Design · 3D Design</p></div><span class="card__go">&nearr;</span></div>
-      </a>
-
-      <!-- 3 -->
-      <a href="#contact" class="card card--sm reveal" data-cat="commercial">
-        <div class="card__img">
-          <img src="assets/img/minerva-offices.jpg" alt="Glass office towers viewed from below" loading="lazy" decoding="async">
-        </div>
-        <div class="card__meta"><div><h3>Minerva Offices</h3><p>Commercial · Construction</p></div><span class="card__go">&nearr;</span></div>
-      </a>
-
-      <!-- 4 -->
-      <a href="#contact" class="card card--lg reveal" data-cat="planning">
-        <div class="card__img">
-          <img src="assets/img/ridgeview-township.jpg" alt="Aerial view of a dense city skyline" loading="lazy" decoding="async">
-        </div>
-        <div class="card__meta"><div><h3>Ridgeview Township</h3><p>Town Planning · GIS</p></div><span class="card__go">&nearr;</span></div>
-      </a>
-
-      <!-- 5 -->
-      <a href="#contact" class="card card--md reveal" data-cat="residential">
-        <div class="card__img">
-          <img src="assets/img/house-phalane.jpg" alt="Contemporary house with landscaped garden" loading="lazy" decoding="async">
-        </div>
-        <div class="card__meta"><div><h3>House Phalane</h3><p>Design · Construction</p></div><span class="card__go">&nearr;</span></div>
-      </a>
-
-      <!-- 6 -->
-      <a href="#contact" class="card card--md reveal" data-cat="commercial">
-        <div class="card__img">
-          <img src="assets/img/arcade-retail.jpg" alt="Sculptural white and glass building" loading="lazy" decoding="async">
-        </div>
-        <div class="card__meta"><div><h3>Arcade Retail Hub</h3><p>Commercial · Site Acquisition</p></div><span class="card__go">&nearr;</span></div>
-      </a>
-
-    </div>
+  <div class="section-title">
+    <p class="small"><span class="split" data-split>Some</span></p>
+    <h2><span class="split" data-split>Featured Work</span></h2>
+    <p data-reveal>We&rsquo;ve done some pretty cool stuff. Check them out.</p>
   </div>
+
+  <article class="panel">
+    <div class="panel__media" data-cursor="view">
+      <a href="project.html?p=house-mokoena" aria-label="House Mokoena"><img src="assets/img/house-mokoena.jpg" alt="House Mokoena" data-parallax="0.06"></a>
+      <div class="panel__count">01<small>/ 03</small></div>
+    </div>
+    <div class="panel__card">
+      <span class="eyebrow">Residential</span>
+      <h3>House Mokoena</h3>
+      <p>Architectural Design | 3D Design</p>
+      <span data-arrow="Explore the design" data-href="project.html?p=house-mokoena" data-cls="arrow-link--dark"></span>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel__media" data-cursor="view">
+      <a href="project.html?p=villa-nandoni" aria-label="Villa Nandoni"><img src="assets/img/villa-nandoni.jpg" alt="Villa Nandoni" data-parallax="0.06"></a>
+      <div class="panel__count">02<small>/ 03</small></div>
+    </div>
+    <div class="panel__card">
+      <span class="eyebrow">Residential</span>
+      <h3>Villa Nandoni</h3>
+      <p>Architectural Design | 3D Design</p>
+      <span data-arrow="Explore the design" data-href="project.html?p=villa-nandoni" data-cls="arrow-link--dark"></span>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel__media" data-cursor="view">
+      <a href="project.html?p=minerva-offices" aria-label="Minerva Offices"><img src="assets/img/minerva-offices.jpg" alt="Minerva Offices" data-parallax="0.06"></a>
+      <div class="panel__count">03<small>/ 03</small></div>
+    </div>
+    <div class="panel__card">
+      <span class="eyebrow">Commercial</span>
+      <h3>Minerva Offices</h3>
+      <p>Architectural Design | Construction</p>
+      <span data-arrow="Explore the design" data-href="project.html?p=minerva-offices" data-cls="arrow-link--dark"></span>
+    </div>
+  </article>
+
+  <div class="more"><span data-arrow="See more work" data-href="work.html" data-cls="arrow-link--dark"></span></div>
 </section>
 
-<!-- ============ FIRM ============ -->
-<section class="section section--paper" id="firm">
-  <div class="container firm">
-    <div class="firm__label">
-      <p class="eyebrow reveal"><span class="dot"></span> The firm</p>
-    </div>
-    <div class="firm__body">
-      <p class="firm__statement reveal">We don&rsquo;t just cater to client whims. We channel our zeal for design into <em>eco-savvy</em> solutions that think ahead &mdash; spaces that are as kind to the planet as they are to the eye.</p>
-      <div class="firm__cols">
-        <p class="reveal">Our ethos marries sustainability with intellect. True elegance is about more than beauty: it&rsquo;s about brains and bravura that leave a minimal carbon footprint and a lasting impression.</p>
-        <p class="reveal">Working across architecture, planning, construction and GIS under one roof means fewer hand-offs, fewer surprises, and a design intent that survives all the way to site.</p>
-      </div>
-
-      <div class="firm__photos">
-        <figure class="reveal"><img src="assets/img/firm-drawing.jpg" alt="Architect sketching plans by hand" loading="lazy"><figcaption>Every project starts with a pencil.</figcaption></figure>
-        <figure class="reveal"><img src="assets/img/firm-interior.jpg" alt="Bright open-plan interior with timber and black steel" loading="lazy"><figcaption>And ends with a space you love living in.</figcaption></figure>
-      </div>
-
-      <div class="stats">
-        <div class="stat reveal"><span class="stat__n" data-count="120" data-suffix="+">0</span><span class="stat__l">Projects delivered</span></div>
-        <div class="stat reveal"><span class="stat__n" data-count="12" data-suffix="">0</span><span class="stat__l">Years of practice</span></div>
-        <div class="stat reveal"><span class="stat__n" data-count="5" data-suffix="">0</span><span class="stat__l">Integrated disciplines</span></div>
-        <div class="stat reveal"><span class="stat__n" data-count="4" data-suffix="">0</span><span class="stat__l">Provinces served</span></div>
-      </div>
-
-      <ul class="values">
-        <li class="reveal"><span class="values__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-5 0-8-3.5-8-8 5 0 8 3 8 8Zm0 0c5 0 8-3.5 8-8-5 0-8 3-8 8Z"/><path d="M12 21V8m0 0c0-3 2-5 4-5"/></svg></span><h4>Sustainable</h4><p>Passive design, smart orientation and honest materials &mdash; energy thrift built in from day one.</p></li>
-        <li class="reveal"><span class="values__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></span><h4>Integrated</h4><p>Architects, planners and builders in constant conversation, so ideas arrive on site intact.</p></li>
-        <li class="reveal"><span class="values__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12s3.5-7 9-7 9 7 9 7-3.5 7-9 7-9-7-9-7Z"/><circle cx="12" cy="12" r="3"/></svg></span><h4>Visual</h4><p>Photo-real 3D walkthroughs let you step inside your project long before the first brick.</p></li>
-      </ul>
-    </div>
+<!-- ============ THE FIRM ============ -->
+<section class="firm" id="firm">
+  <div class="firm__plan" data-parallax="0.16" aria-hidden="true">
+    <svg viewBox="0 0 1400 900">
+      <!-- walls -->
+      <rect x="100" y="100" width="1200" height="700"/><rect x="112" y="112" width="1176" height="676"/>
+      <path d="M600 112V380M600 460V500M112 500H700M700 500V788M1000 112V788M1000 450H1288M860 500H1000"/>
+      <!-- windows -->
+      <rect x="250" y="94" width="200" height="24"/><rect x="750" y="94" width="180" height="24"/>
+      <rect x="94" y="230" width="24" height="170"/><rect x="1282" y="200" width="24" height="200"/>
+      <rect x="1282" y="560" width="24" height="170"/><rect x="300" y="782" width="260" height="24"/>
+      <!-- doors -->
+      <path d="M600 380H680M680 380A80 80 0 0 1 600 460"/>
+      <path d="M700 620V700M700 700A80 80 0 0 0 780 620"/>
+      <path d="M1000 540V600M1000 600A60 60 0 0 1 940 540"/>
+      <!-- bed -->
+      <rect x="150" y="150" width="240" height="270"/><rect x="165" y="165" width="95" height="50"/><rect x="280" y="165" width="95" height="50"/><path d="M150 270H390"/>
+      <!-- wardrobe -->
+      <rect x="440" y="125" width="130" height="50"/>
+      <!-- sofa + table -->
+      <rect x="150" y="560" width="280" height="80"/><rect x="150" y="660" width="80" height="110"/><rect x="260" y="680" width="150" height="70"/>
+      <!-- dining -->
+      <circle cx="800" cy="300" r="70"/><circle cx="800" cy="190" r="22"/><circle cx="910" cy="300" r="22"/><circle cx="690" cy="300" r="22"/><circle cx="800" cy="410" r="22"/>
+      <!-- kitchen -->
+      <path d="M730 125H960V175H730Z"/><circle cx="780" cy="150" r="14"/><circle cx="840" cy="150" r="14"/>
+      <!-- bath -->
+      <rect x="1040" y="140" width="220" height="95"/><circle cx="1070" cy="188" r="20"/><rect x="1040" y="290" width="70" height="90"/><circle cx="1210" cy="330" r="26"/>
+      <!-- stairs -->
+      <rect x="1040" y="500" width="220" height="250"/>
+      <path d="M1040 530H1260M1040 560H1260M1040 590H1260M1040 620H1260M1040 650H1260M1040 680H1260M1040 710H1260"/>
+      <path d="M1150 740V520M1136 536l14-16 14 16"/>
+      <!-- garage / terrace -->
+      <path d="M720 520H980V780H720Z" stroke-dasharray="10 10"/>
+      <!-- dimension lines -->
+      <path d="M100 56H1300M100 44V68M1300 44V68"/><text x="660" y="44">14 000</text>
+      <path d="M56 100V800M44 100H68M44 800H68"/><text x="30" y="470" transform="rotate(-90 30 470)">8 000</text>
+      <text x="150" y="480">BEDROOM</text><text x="740" y="480">LIVING</text><text x="1050" y="480">STAIR</text>
+    </svg>
+  </div>
+  <div class="firm__box" data-reveal>
+    <span class="eyebrow">The Firm</span>
+    <p class="scrub">We don&rsquo;t just cater to client whims; we channel our zeal for design into eco-savvy solutions that think ahead, literally. Our ethos marries sustainability with intellect, crafting spaces that aren&rsquo;t just easy on the eyes but also a nod to smart, responsible living. After all, true elegance is about more than beauty; it&rsquo;s about brains and bravura that leave a minimal carbon footprint and a lasting impression.</p>
+    <span data-arrow="Our story" data-href="about.html"></span>
   </div>
 </section>
 
 <!-- ============ SERVICES ============ -->
-<section class="section section--dark" id="services">
-  <div class="container services">
-    <div class="services__intro">
-      <p class="eyebrow eyebrow--light reveal"><span class="dot"></span> What we do</p>
-      <h2 class="h2 reveal">What we do gets results, <em>all the time.</em></h2>
-      <p class="muted-light reveal">Five disciplines, one studio. Pick one, or let us run the whole journey.</p>
-      <a href="#contact" class="btn btn--light reveal">Discuss your project <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="acc">
-      <details class="acc__item reveal" open>
-        <summary><span class="acc__n">01</span><span class="acc__t">Architecture</span><span class="acc__plus" aria-hidden="true"></span></summary>
-        <div class="acc__body">
-          <p>Contemporary, minimalist buildings that are as functional as they are striking &mdash; designed around the way you actually live and work.</p>
-          <ul><li>3D visualisation &amp; photo-realistic rendering</li><li>Structural detailing</li><li>Contemporary buildings</li><li>Additions &amp; alterations</li><li>Commercial buildings</li></ul>
-        </div>
-      </details>
-      <details class="acc__item reveal">
-        <summary><span class="acc__n">02</span><span class="acc__t">Town Planning</span><span class="acc__plus" aria-hidden="true"></span></summary>
-        <div class="acc__body">
-          <p>Urban spaces that aren&rsquo;t just liveable, but lovable &mdash; preserving the old, enhancing the natural and cultural, and building the new with resilience.</p>
-          <ul><li>Township establishment &amp; site demarcation</li><li>Urban planning &amp; design</li><li>Strategic planning</li><li>Project management</li><li>Feasibility studies</li><li>Policy review &amp; development</li></ul>
-        </div>
-      </details>
-      <details class="acc__item reveal">
-        <summary><span class="acc__n">03</span><span class="acc__t">Site Acquisition</span><span class="acc__plus" aria-hidden="true"></span></summary>
-        <div class="acc__body">
-          <p>From a sleek new office to a factory, retail space or telecom tower &mdash; we find the right location and secure it end to end.</p>
-          <ul><li>Site permitting</li><li>Power application, connection &amp; maintenance</li><li>Lease negotiation &amp; renewal</li><li>Lease session management</li></ul>
-        </div>
-      </details>
-      <details class="acc__item reveal">
-        <summary><span class="acc__n">04</span><span class="acc__t">Building Construction</span><span class="acc__plus" aria-hidden="true"></span></summary>
-        <div class="acc__body">
-          <p>Craft on site that matches the craft on paper. We build what we design, on time and to detail.</p>
-          <ul><li>Building packages</li><li>Renovations</li><li>Additions &amp; alterations</li><li>Project management</li></ul>
-        </div>
-      </details>
-      <details class="acc__item reveal">
-        <summary><span class="acc__n">05</span><span class="acc__t">Geographical Information Systems</span><span class="acc__plus" aria-hidden="true"></span></summary>
-        <div class="acc__body">
-          <p>Complex spatial data, made brilliantly simple &mdash; maps and systems that help you decide with confidence.</p>
-          <ul><li>GIS-based management information systems</li><li>Data integration: aerial &amp; satellite imagery</li><li>GIS-based web applications</li><li>High-quality 3D maps</li></ul>
-        </div>
-      </details>
-    </div>
+<section class="section" id="services">
+  <div class="section-title">
+    <p class="small"><span class="split" data-split>What</span></p>
+    <h2><span class="split" data-split>We do</span></h2>
+    <p data-reveal>What we do gets results, all the time.</p>
   </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="section" id="process">
-  <div class="container">
-    <div class="section__head section__head--col">
-      <p class="eyebrow reveal"><span class="dot"></span> The process</p>
-      <h2 class="h2 reveal">From sketch to structure, <em>without the stress.</em></h2>
-      <p class="lead reveal">Active collaboration and relentless consultation &mdash; because two heads (or twenty) are better than one. We use modern virtual representation to turn complex ideas into something everyone can see.</p>
-    </div>
-
-    <ol class="steps">
-      <li class="step reveal"><span class="step__n">01</span><h3>Listen</h3><p>We dive into your vision, site, budget and timeline. No assumptions &mdash; just good questions.</p></li>
-      <li class="step reveal"><span class="step__n">02</span><h3>Concept</h3><p>Sketches, massing and mood boards that explore options and settle on a clear direction.</p></li>
-      <li class="step reveal"><span class="step__n">03</span><h3>Visualise</h3><p>Photo-real 3D renders and walkthroughs so you can feel the space before it exists.</p></li>
-      <li class="step reveal"><span class="step__n">04</span><h3>Deliver</h3><p>Approvals, technical drawings and construction &mdash; managed with the same care as the concept.</p></li>
-    </ol>
+  <div class="services-wrap">
+    <article class="svc">
+      <div class="svc__ic"><svg viewBox="0 0 64 64"><rect pathLength="1" style="--k:0" x="8" y="8" width="20" height="20"/><rect pathLength="1" style="--k:1" x="36" y="8" width="20" height="12"/><rect pathLength="1" style="--k:2" x="36" y="28" width="20" height="28"/><rect pathLength="1" style="--k:3" x="8" y="36" width="20" height="20"/><path pathLength="1" style="--k:4" d="M32 4v56M4 32h56"/></svg></div>
+      <h4>Town Planning</h4><p>Urban design, strategy and township establishment.</p>
+    </article>
+    <article class="svc">
+      <div class="svc__ic"><svg viewBox="0 0 64 64"><path pathLength="1" style="--k:0" d="M6 30 32 8l26 22"/><path pathLength="1" style="--k:1" d="M12 26v30h40V26"/><path pathLength="1" style="--k:2" d="M26 56V40h12v16"/><rect pathLength="1" style="--k:3" x="40" y="30" width="8" height="8"/><path pathLength="1" style="--k:4" d="M4 56h56"/></svg></div>
+      <h4>Architecture</h4><p>Contemporary buildings, visualised before they exist.</p>
+    </article>
+    <article class="svc">
+      <div class="svc__ic"><svg viewBox="0 0 64 64"><path pathLength="1" style="--k:0" d="M16 58V6"/><path pathLength="1" style="--k:1" d="M8 58h20M16 6h44M16 14 6 20M16 14l30-8"/><path pathLength="1" style="--k:2" d="M52 6v20"/><rect pathLength="1" style="--k:3" x="46" y="26" width="12" height="10"/><path pathLength="1" style="--k:4" d="M16 20h-4M16 28h-4M16 36h-4M16 44h-4M16 52h-4"/></svg></div>
+      <h4>Building Construction</h4><p>Craft on site that matches the craft on paper.</p>
+    </article>
+    <article class="svc">
+      <div class="svc__ic"><svg viewBox="0 0 64 64"><circle pathLength="1" style="--k:0" cx="32" cy="32" r="24"/><ellipse pathLength="1" style="--k:1" cx="32" cy="32" rx="10" ry="24"/><path pathLength="1" style="--k:2" d="M8 32h48M12 20h40M12 44h40"/><path pathLength="1" style="--k:3" d="M48 38c0 8-8 16-8 16s-8-8-8-16a8 8 0 0 1 16 0z"/><circle pathLength="1" style="--k:4" cx="40" cy="38" r="3"/></svg></div>
+      <h4>G.I.S</h4><p>Spatial data and 3D maps that help you decide.</p>
+    </article>
   </div>
-</section>
-
-<!-- ============ QUOTE ============ -->
-<section class="quote">
-  <div class="container">
-    <svg class="quote__mark" viewBox="0 0 48 36" fill="currentColor" aria-hidden="true"><path d="M0 36V20C0 8 6 1 18 0v7c-6 1-9 5-9 10h9v19H0Zm28 0V20C28 8 34 1 46 0v7c-6 1-9 5-9 10h9v19H28Z"/></svg>
-    <blockquote class="reveal">They took a loose idea and turned it into a home that feels like us &mdash; calm, light-filled and effortless. The 3D walkthrough alone sold the whole family.</blockquote>
-    <p class="quote__by reveal"><strong>Thandi M.</strong> &mdash; Homeowner, Polokwane</p>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="section section--dark contact" id="contact">
-  <div class="container contact__grid">
-    <div>
-      <p class="eyebrow eyebrow--light reveal"><span class="dot"></span> Let&rsquo;s work together</p>
-      <h2 class="mega reveal">Have a site,<br>an idea,<br>or <em>both?</em></h2>
-      <a class="mail reveal" href="mailto:info@arcreatedesign.co.za">info@arcreatedesign.co.za <span>&nearr;</span></a>
-
-      <div class="offices">
-        <div class="office reveal">
-          <h4>PLK.</h4>
-          <p>12 Example Street<br>Polokwane Central</p>
-          <a href="tel:+27000000000">+27 00 000 0000</a>
-        </div>
-        <div class="office reveal">
-          <h4>JHB.</h4>
-          <p>34 Sample Avenue<br>Sandton</p>
-          <a href="tel:+27000000001">+27 00 000 0001</a>
-        </div>
-      </div>
-    </div>
-
-    <form class="form reveal" id="contactForm" novalidate>
-      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Jane Doe" required autocomplete="name"></div>
-      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" placeholder="jane@email.com" required autocomplete="email"></div>
-      <div class="field">
-        <label for="type">I&rsquo;m interested in</label>
-        <select id="type" name="type">
-          <option>Architecture</option><option>Town Planning</option><option>Site Acquisition</option><option>Building Construction</option><option>GIS Mapping</option><option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="msg">Tell us about your project</label><textarea id="msg" name="msg" rows="4" placeholder="Location, size, budget, timeline..." required></textarea></div>
-      <button class="btn btn--accent" type="submit">Send enquiry <span class="arrow">&rarr;</span></button>
-      <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
-    </form>
-  </div>
+  <div class="svc__more"><span data-arrow="View more" data-href="services.html" data-cls="arrow-link--dark"></span></div>
 </section>
 
 </main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="container footer__inner">
-    <a href="#top" class="logo logo--light">
-      <svg class="logo__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 28V15a11 11 0 0 1 22 0v13"/><path d="M11 28V16a5 5 0 0 1 10 0v12"/><path d="M2 28h28"/></svg>
-      <span>Arcreate<em>Design</em></span>
-    </a>
-    <nav class="footer__links" aria-label="Footer">
-      <a href="#work">Work</a><a href="#firm">The Firm</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
-    </nav>
-    <p class="footer__copy">&copy; <span id="year">2026</span> Arcreate Design. All rights reserved.</p>
-  </div>
-</footer>
 
 <script src="script.js"></script>
 </body>
