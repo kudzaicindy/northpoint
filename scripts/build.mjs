@@ -1,7 +1,10 @@
-// Bundles src/main.ts -> assets/js/main.js with esbuild.
+// Bundles the site with esbuild.
 //   node scripts/build.mjs            one-off production build
 //   node scripts/build.mjs --watch    rebuild on change
 //   node scripts/build.mjs --serve    also start the preview server
+//
+// Two bundles: assets/js/main.js (the whole site) and assets/js/house.js (the
+// three.js model on the Firm section, fetched on demand because of its size).
 import * as esbuild from 'esbuild';
 import { serve } from './serve.mjs';
 
@@ -10,8 +13,8 @@ const withServer = process.argv.includes('--serve');
 
 /** @type {esbuild.BuildOptions} */
 const options = {
-  entryPoints: ['src/main.ts'],
-  outfile: 'assets/js/main.js',
+  entryPoints: { main: 'src/main.ts', house: 'src/house/index.ts' },
+  outdir: 'assets/js',
   bundle: true,
   format: 'iife',
   target: 'es2020',

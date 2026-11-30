@@ -211,9 +211,8 @@ ul, ol { list-style: none; }
 .firm__stage.is-3d .firm__hint { opacity: 0 !important; transition-delay: 0s; }
 @media (hover: none) { .firm__hint { display: none; } }
 
-/* extruded walls: each slice is the plan lifted by one step; --p (0..1) is how far the model has risen */
-.firm__walls { position: absolute; inset: 0; transform-style: preserve-3d; opacity: var(--wo, 0); visibility: var(--wv, hidden); pointer-events: none; }
-.firm__slice { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(calc(var(--k) * var(--step) * var(--p, 0))); }
+/* WebGL house: a transparent canvas centred on the stage, larger than the sheet so the walls and trees never clip */
+.firm__gl { position: absolute; left: -25%; top: -30%; width: 150%; height: 160%; z-index: 2; opacity: 0; pointer-events: none; }
 .firm__sheet .layer { will-change: opacity; }
 .firm__sheet * { fill: none; stroke: var(--dark); stroke-width: 1.3; stroke-linejoin: round; }
 .firm__sheet .fp * { stroke-width: 3; }
