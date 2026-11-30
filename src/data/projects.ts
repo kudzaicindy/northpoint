@@ -41,7 +41,7 @@ const SEEDS: readonly ProjectSeed[] = [
     period: '2022',
     image: 'ridgeview-apartments.jpg',
     description:
-      'A mid-rise apartment building where every unit gets cross-ventilation and a deep, shaded balcony. The facade rhythm was drawn first, then tuned to the plan and the council envelope.',
+      'A three-storey apartment building where every unit opens onto a deep, shaded balcony. Steel V-columns and stone-clad piers give the facade its rhythm, with parking and a landscaped sculpture court at the entrance.',
   },
   {
     slug: 'house-phalane',

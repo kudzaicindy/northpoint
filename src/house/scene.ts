@@ -137,7 +137,7 @@ function palette(): Record<string, MeshStandardMaterial> {
   const stairWood = planks('#c89a64', 4, 21);
   return {
     plaster: std({ color: '#f4efe6', map: plaster(3), roughness: 0.94 }),
-    coping: std({ color: '#44474c', roughness: 0.55 }),
+    coping: std({ color: '#650f28', roughness: 0.55 }),
     frame: std({ color: '#23272b', roughness: 0.4, metalness: 0.7 }),
     lawn: std({ color: '#ffffff', map: grass(5), roughness: 1 }),
     soil: std({ color: '#5b4632', roughness: 1 }),
@@ -426,7 +426,7 @@ function build(house: Group): void {
   box(house, [1034, 500, 1040, 750], FLOOR + 106, FLOOR + 110, m.frame!, 0, false);
 
   /* ---------- parked car ---------- */
-  const paint = new MeshPhysicalMaterial({ color: '#a8302b', roughness: 0.28, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.12 });
+  const paint = new MeshPhysicalMaterial({ color: '#7e1331', roughness: 0.28, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.12 });
   const carGlass = new MeshPhysicalMaterial({ color: '#1d2b34', roughness: 0.06, metalness: 0.1, transparent: true, opacity: 0.88 });
   const tyre = std({ color: '#161616', roughness: 0.9 });
   const lamp = std({ color: '#fff7e0', emissive: '#fff2c0', emissiveIntensity: 0.6, roughness: 0.2 });

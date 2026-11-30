@@ -9,6 +9,7 @@ import { initPageTransitions } from './components/transition';
 import { runLoader } from './components/loader';
 import { createMotion, createReveals, initCounters, initHeroPointer, initMagnetic } from './components/motion';
 import { initQuotes } from './components/quotes';
+import { initTopbarTone } from './components/topbar';
 import { initPlanHover } from './components/plans';
 import { initPicks, initWork } from './pages/work';
 import { initProject } from './pages/project';
@@ -32,6 +33,7 @@ function boot(): void {
   smooth.stop(); // locked until the loader finishes
   initMenu(smooth);
   initCursor();
+  initTopbarTone();
   initMagnetic();
   initHeroPointer();
   initCounters();
