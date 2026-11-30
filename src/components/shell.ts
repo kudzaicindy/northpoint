@@ -1,12 +1,21 @@
 import type { PageId } from '../types';
 import { html, qsa } from '../lib/dom';
 
-const NAV: ReadonlyArray<readonly [label: string, href: string, id: PageId]> = [
-  ['Home', 'index.html', 'home'],
-  ['Work', 'work.html', 'work'],
-  ['About', 'about.html', 'about'],
-  ['Services', 'services.html', 'services'],
-  ['Contact', 'contact.html', 'contact'],
+interface NavItem {
+  readonly label: string;
+  readonly href: string;
+  readonly id: PageId;
+  /** Short hint shown beside the link and over its preview image. */
+  readonly hint: string;
+  readonly image: string;
+}
+
+const NAV: readonly NavItem[] = [
+  { label: 'Home', href: 'index.html', id: 'home', hint: 'The studio', image: 'hero-arch.jpg' },
+  { label: 'Work', href: 'work.html', id: 'work', hint: 'Selected projects', image: 'villa-nandoni-1.jpg' },
+  { label: 'About', href: 'about.html', id: 'about', hint: 'The firm', image: 'firm-interior.jpg' },
+  { label: 'Services', href: 'services.html', id: 'services', hint: 'What we do', image: 'firm-drawing.jpg' },
+  { label: 'Contact', href: 'contact.html', id: 'contact', hint: 'Start a project', image: 'minerva-offices-1.jpg' },
 ];
 
 const LOGO = html`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 28V15a11 11 0 0 1 22 0v13"/><path d="M11 28V16a5 5 0 0 1 10 0v12"/><path d="M2 28h28"/></svg>`;
@@ -31,18 +40,27 @@ const header = (page: PageId): string => html`
       <span class="menu-btn__lines"><span></span><span></span></span>
     </button>
   </header>
-  <div class="menu" id="menu" aria-hidden="true">
+  <div class="menu" id="menu" aria-hidden="true" inert>
+    <div class="menu__veil"></div>
+    <div class="menu__panel"></div>
     <div class="menu__inner">
       <nav class="menu__links" aria-label="Primary">
         ${NAV.map(
-          ([label, href, id], i) =>
-            html`<div class="menu__link"><a href="${href}" ${id === page ? 'aria-current="page"' : ''}><small>0${i + 1}</small>${label}</a></div>`,
+          (item, i) =>
+            html`<div class="menu__link"><a href="${item.href}" data-index="${i}" ${item.id === page ? 'aria-current="page"' : ''}><small>0${i + 1}</small><span class="menu__label">${item.label}</span><em>${item.hint}</em>${ARROW}</a></div>`,
         ).join('')}
       </nav>
-      <div class="menu__side">
+      <div class="menu__preview" aria-hidden="true">
+        ${NAV.map(
+          (item, i) =>
+            html`<figure class="menu__frame${item.id === page ? ' is-active' : ''}" data-index="${i}"><img src="assets/img/${item.image}" alt="" loading="lazy"><figcaption><span>0${i + 1}</span>${item.label}</figcaption></figure>`,
+        ).join('')}
+      </div>
+      <div class="menu__foot">
         <div><h6>Say hello</h6><a class="menu__mail" href="mailto:info@arcreatedesign.co.za">info@arcreatedesign.co.za</a></div>
-        <div><h6>Polokwane</h6><p>12 Example Street, Polokwane Central<br>+27 00 000 0000</p></div>
-        <div><h6>Sandton</h6><p>34 Sample Avenue, Sandton<br>+27 00 000 0001</p></div>
+        <div><h6>Polokwane</h6><p>12 Example Street<br>+27 00 000 0000</p></div>
+        <div><h6>Sandton</h6><p>34 Sample Avenue<br>+27 00 000 0001</p></div>
+        <div><h6>Local time</h6><p class="menu__time"><span data-clock>--:--</span> SAST</p></div>
         <div class="socials">${SOCIAL}</div>
       </div>
     </div>
