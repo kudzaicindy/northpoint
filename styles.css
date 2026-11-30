@@ -253,7 +253,7 @@ ul, ol { list-style: none; }
   .firm { padding: 10vh 0 12vh; }
   .firm__bg { position: relative; inset: auto; transform: none !important; margin: 0 5vw 0; }
   .firm__stage { position: relative; right: auto; top: auto; width: 100%; transform: none; }
-  .firm__model { transform: rotate(-1deg); }
+  .firm__gl { left: -15%; top: -45%; width: 130%; height: 190%; }
   .firm__box { width: auto; margin: -.8rem 5vw 0; padding: 2.6rem 1.6rem; }
 }
 
