@@ -9,6 +9,8 @@ export interface Project {
   readonly service: string;
   readonly period: string;
   readonly image: string;
+  /** Three supporting images shown on the project page. */
+  readonly gallery: readonly [string, string, string];
   readonly description: string;
 }
 

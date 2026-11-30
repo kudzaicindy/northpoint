@@ -1,6 +1,8 @@
 import type { Category, Project } from '../types';
 
-export const PROJECTS: readonly Project[] = [
+type ProjectSeed = Omit<Project, 'gallery'>;
+
+const SEEDS: readonly ProjectSeed[] = [
   {
     slug: 'house-mokoena',
     name: 'House Mokoena',
@@ -62,6 +64,12 @@ export const PROJECTS: readonly Project[] = [
       'From site acquisition and lease negotiation to the final facade, a retail hub whose angular form makes it a landmark on a busy intersection.',
   },
 ];
+
+/** Gallery files follow the `<slug>-1.jpg … <slug>-3.jpg` naming convention. */
+export const PROJECTS: readonly Project[] = SEEDS.map((seed) => ({
+  ...seed,
+  gallery: [1, 2, 3].map((n) => `${seed.slug}-${n}.jpg`) as unknown as Project['gallery'],
+}));
 
 export const CATEGORY_LABELS: Record<Category | 'all', string> = {
   all: 'All',
