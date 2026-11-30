@@ -37,7 +37,7 @@ export function serve(port = 5173) {
       res.writeHead(404).end('Not found');
     }
   });
-  server.listen(port, () => console.log(`Arcreate Design preview: http://localhost:${port}`));
+  server.listen(port, () => console.log(`Northpoint Consultants preview: http://localhost:${port}`));
   return server;
 }
 

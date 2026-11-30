@@ -44,7 +44,7 @@ export function initPlanHover(): void {
   const section = qs('.firm');
   const stage = qs<HTMLElement>('.firm__stage');
   const model = qs<HTMLElement>('.firm__model');
-  const flatPlan = qs<SVGGElement>('.firm__sheet .layer');
+  const flatPlan = qs<HTMLImageElement>('.firm__sheet');
   if (!section || !stage || !model || !flatPlan || prefersReducedMotion) return;
 
   let scene: HouseScene | null = null;
@@ -69,7 +69,7 @@ export function initPlanHover(): void {
         })
         .catch((err: unknown) => {
           scene = null; // no WebGL or the file is missing: the drawing still tilts, just without the house
-          console.warn('[arcreate] 3D house unavailable:', err);
+          console.warn('[northpoint] 3D house unavailable:', err);
         });
     },
     { rootMargin: '600px 0px' },
@@ -105,7 +105,7 @@ export function initPlanHover(): void {
     stage.style.setProperty('--ax', `${tilt.toFixed(3)}deg`);
     stage.style.setProperty('--az', `${turn.toFixed(3)}deg`);
     stage.style.setProperty('--sc', scale.toFixed(4));
-    flatPlan.style.opacity = (1 - e * 0.85).toFixed(3);
+    flatPlan.style.opacity = (1 - e * 0.97).toFixed(3);
     stage.classList.toggle('is-3d', e > 0.05);
 
     try {
@@ -113,7 +113,7 @@ export function initPlanHover(): void {
     } catch (err) {
       scene?.dispose(); // a lost or broken GL context must not freeze the drawing's own motion
       scene = null;
-      console.warn('[arcreate] 3D house stopped:', err);
+      console.warn('[northpoint] 3D house stopped:', err);
     }
 
     const settled =

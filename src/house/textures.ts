@@ -237,3 +237,55 @@ export function leaves(seed: number): CanvasTexture {
     grain(ctx, size, 16, rand);
   });
 }
+
+/** Interlocking hexagonal paving, as in the car park. Seamless: 12 columns x 10 rows. */
+export function pavers(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    const cols = 12;
+    const rows = 10;
+    const radius = size / (cols * 1.5);
+    const rowStep = size / rows;
+    const k = rowStep / (Math.sqrt(3) * radius); // squash vertically so the tile repeats exactly
+    ctx.fillStyle = '#6e7176';
+    ctx.fillRect(0, 0, size, size);
+    for (let c = -1; c <= cols; c++) {
+      for (let r = -1; r <= rows; r++) {
+        const cx = c * 1.5 * radius;
+        const cy = r * rowStep + (((c % 2) + 2) % 2 ? rowStep / 2 : 0);
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i;
+          const px = cx + (radius - 1.4) * Math.cos(a);
+          const py = cy + (radius - 1.4) * k * Math.sin(a);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const v = 150 + (rand() - 0.5) * 26;
+        ctx.fillStyle = `rgb(${v},${v + 2},${v + 6})`;
+        ctx.fill();
+      }
+    }
+    grain(ctx, size, 14, rand);
+  });
+}
+
+/** Dark grey marble with pale veins, used for the feature piers. */
+export function marble(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    ctx.fillStyle = '#4b4f55';
+    ctx.fillRect(0, 0, size, size);
+    for (let i = 0; i < 46; i++) {
+      ctx.strokeStyle = `rgba(235,235,240,${0.08 + rand() * 0.3})`;
+      ctx.lineWidth = 0.6 + rand() * 2.4;
+      ctx.beginPath();
+      const x = rand() * size;
+      ctx.moveTo(x, 0);
+      ctx.bezierCurveTo(x + (rand() - 0.5) * 200, size * 0.3, x + (rand() - 0.5) * 220, size * 0.7, x + (rand() - 0.5) * 120, size);
+      ctx.stroke();
+    }
+    grain(ctx, size, 12, rand);
+  });
+}

@@ -4,50 +4,50 @@ type ProjectSeed = Omit<Project, 'gallery'>;
 
 const SEEDS: readonly ProjectSeed[] = [
   {
-    slug: 'house-mokoena',
-    name: 'House Mokoena',
-    category: 'residential',
-    service: 'Architectural Design | 3D Design | Site Supervision',
-    period: '2024',
-    image: 'house-mokoena.jpg',
-    description:
-      'A family home organised around light and a courtyard of mature trees. Timber cladding softens a strict black volume, while a cantilevered upper floor shades the glazing below.',
-  },
-  {
-    slug: 'villa-nandoni',
-    name: 'Villa Nandoni',
-    category: 'residential',
-    service: 'Architectural Design | 3D Design',
-    period: '2023',
-    image: 'villa-nandoni.jpg',
-    description:
-      'A sculptural white villa of stacked cubes, stepped to catch breezes and frame the garden. Thick walls and deep reveals keep the interior cool without mechanical help.',
-  },
-  {
-    slug: 'minerva-offices',
-    name: 'Minerva Offices',
-    category: 'commercial',
-    service: 'Architectural Design | Interior Architecture',
-    period: '2024',
-    image: 'minerva-offices.jpg',
-    description:
-      'A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face.',
-  },
-  {
     slug: 'ridgeview-apartments',
     name: 'Ridgeview Apartments',
     category: 'residential',
-    service: 'Architectural Design | Documentation | Approvals',
+    service: 'Design | Construction | Property Development',
     period: '2022',
     image: 'ridgeview-apartments.jpg',
     description:
       'A three-storey apartment building where every unit opens onto a deep, shaded balcony. Steel V-columns and stone-clad piers give the facade its rhythm, with parking and a landscaped sculpture court at the entrance.',
   },
   {
+    slug: 'house-mokoena',
+    name: 'House Mokoena',
+    category: 'residential',
+    service: 'Design | Construction',
+    period: '2024',
+    image: 'house-mokoena.jpg',
+    description:
+      'A family home organised around light and a courtyard of mature trees. Timber cladding softens a strict black volume, while a cantilevered upper floor shades the glazing below.',
+  },
+  {
+    slug: 'minerva-offices',
+    name: 'Minerva Offices',
+    category: 'commercial',
+    service: 'Design | Construction | Property Management',
+    period: '2024',
+    image: 'minerva-offices.jpg',
+    description:
+      'A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face.',
+  },
+  {
+    slug: 'villa-nandoni',
+    name: 'Villa Nandoni',
+    category: 'residential',
+    service: 'Design | Construction',
+    period: '2023',
+    image: 'villa-nandoni.jpg',
+    description:
+      'A sculptural white villa of stacked cubes, stepped to catch breezes and frame the garden. Thick walls and deep reveals keep the interior cool without mechanical help.',
+  },
+  {
     slug: 'house-phalane',
     name: 'House Phalane',
     category: 'residential',
-    service: 'Architectural Design | Site Supervision',
+    service: 'Design | Construction',
     period: '2023',
     image: 'house-phalane.jpg',
     description:
@@ -57,7 +57,7 @@ const SEEDS: readonly ProjectSeed[] = [
     slug: 'arcade-retail',
     name: 'Arcade Retail Hub',
     category: 'commercial',
-    service: 'Architectural Design | Interior Architecture',
+    service: 'Design | Property Development | Property Management',
     period: '2022',
     image: 'arcade-retail.jpg',
     description:

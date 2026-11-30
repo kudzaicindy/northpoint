@@ -1,8 +1,8 @@
 {
-  "name": "arcreate-design",
+  "name": "northpoint-consultants",
   "version": "1.0.0",
   "private": true,
-  "description": "Arcreate Design: architecture, town planning and construction studio website.",
+  "description": "Northpoint Consultants: design, construction, property development and property management website.",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",

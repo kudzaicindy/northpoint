@@ -1,6 +1,6 @@
 import { qs, qsa } from '../lib/dom';
 
-const CONTACT_EMAIL = 'info@arcreatedesign.co.za';
+const CONTACT_EMAIL = 'info@northpointconsultants.co.za';
 const isEmail = (value: string): boolean => /^\S+@\S+\.\S+$/.test(value);
 
 /** Validates the enquiry form and opens the visitor's mail client (no backend required). */

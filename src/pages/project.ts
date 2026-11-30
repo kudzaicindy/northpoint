@@ -8,7 +8,7 @@ export function initProject(): void {
   if (!host) return;
 
   const { project, next } = findProject(new URLSearchParams(location.search).get('p'));
-  document.title = `${project.name} | Arcreate Design`;
+  document.title = `${project.name} | Northpoint Consultants`;
 
   host.innerHTML = html`
     <section class="proj-hero">
