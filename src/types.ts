@@ -1,6 +1,6 @@
 export type PageId = 'home' | 'work' | 'about' | 'services' | 'contact';
 
-export type Category = 'residential' | 'commercial' | 'planning';
+export type Category = 'residential' | 'commercial';
 
 export interface Project {
   readonly slug: string;

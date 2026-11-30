@@ -4,7 +4,7 @@ import type { Smooth } from './smooth';
 import { createScrub } from './text';
 
 const REVEAL_SELECTOR =
-  '[data-split-lines], [data-reveal], .panel, .svc, .section-title, .pcard, .stat, .step, .row, .gallery, .firm';
+  '[data-split-lines], [data-reveal], .panel, .svc, .section-title, .pcard, .stat, .step, .row, .gallery, .firm, .craft__item';
 
 /** Adds `.in-view` to elements the first time they scroll into view. */
 export function createReveals(): { observe(root?: ParentNode): void } {

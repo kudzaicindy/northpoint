@@ -512,6 +512,28 @@ html.lenis, html.lenis body { height: auto; }
   .svc h4 { font-size: clamp(1.3rem, 1.8vw, 1.8rem); }
 }
 
+/* Craft: drawn, modelled, built. The photos move from monochrome to colour. */
+.craft { padding-bottom: 6vh; }
+.craft + .section { padding-top: 10vh; }
+.craft__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; padding: 0 7vw 8vh; }
+.craft__img { overflow: hidden; aspect-ratio: 4 / 5; background: #ddd; clip-path: inset(0 0 100% 0); transition: clip-path 1.4s var(--ease-io); }
+.craft__item.in-view .craft__img { clip-path: inset(0); }
+.craft__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); transition: transform 1.8s var(--ease), filter 1s; }
+.craft__item.in-view .craft__img img { transform: scale(1); }
+.craft__item:nth-child(1) .craft__img img { filter: grayscale(1) contrast(1.08); }
+.craft__item:nth-child(2) .craft__img img { filter: grayscale(.55); }
+.craft__item:nth-child(3) .craft__img img { filter: none; }
+.craft__item:hover .craft__img img { filter: none; transform: scale(1.04); }
+.craft__item:nth-child(2) .craft__img { transition-delay: .15s; }
+.craft__item:nth-child(3) .craft__img { transition-delay: .3s; }
+.craft__n { display: block; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line-d); font-size: .72rem; letter-spacing: .26em; color: var(--mute); }
+.craft__item h3 { margin: .3rem 0 .6rem; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 200; letter-spacing: -.02em; line-height: 1.1; }
+.craft__item p { max-width: 32ch; color: var(--mute); font-size: .95rem; }
+@media (max-width: 900px) {
+  .craft__grid { grid-template-columns: 1fr; gap: 6vh; padding: 0 6vw 6vh; }
+  .craft__img { aspect-ratio: 4 / 3; }
+}
+
 /* Testimonials (home) */
 .quotes { padding-top: 4vh; padding-bottom: 16vh; }
 .quotes__stage { display: grid; margin: 4vh 7vw 0; max-width: 78rem; }

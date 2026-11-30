@@ -7,7 +7,7 @@ const SEEDS: readonly ProjectSeed[] = [
     slug: 'house-mokoena',
     name: 'House Mokoena',
     category: 'residential',
-    service: 'Architectural Design | 3D Design | Construction',
+    service: 'Architectural Design | 3D Design | Site Supervision',
     period: '2024',
     image: 'house-mokoena.jpg',
     description:
@@ -27,27 +27,27 @@ const SEEDS: readonly ProjectSeed[] = [
     slug: 'minerva-offices',
     name: 'Minerva Offices',
     category: 'commercial',
-    service: 'Architectural Design | Construction',
+    service: 'Architectural Design | Interior Architecture',
     period: '2024',
     image: 'minerva-offices.jpg',
     description:
       'A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face.',
   },
   {
-    slug: 'ridgeview-township',
-    name: 'Ridgeview Township',
-    category: 'planning',
-    service: 'Town Planning | GIS | Feasibility',
+    slug: 'ridgeview-apartments',
+    name: 'Ridgeview Apartments',
+    category: 'residential',
+    service: 'Architectural Design | Documentation | Approvals',
     period: '2022',
-    image: 'ridgeview-township.jpg',
+    image: 'ridgeview-apartments.jpg',
     description:
-      'Township establishment and site demarcation for a mixed-use neighbourhood. GIS modelling guided street orientation, drainage and the placement of public space.',
+      'A mid-rise apartment building where every unit gets cross-ventilation and a deep, shaded balcony. The facade rhythm was drawn first, then tuned to the plan and the council envelope.',
   },
   {
     slug: 'house-phalane',
     name: 'House Phalane',
     category: 'residential',
-    service: 'Architectural Design | Construction',
+    service: 'Architectural Design | Site Supervision',
     period: '2023',
     image: 'house-phalane.jpg',
     description:
@@ -57,11 +57,11 @@ const SEEDS: readonly ProjectSeed[] = [
     slug: 'arcade-retail',
     name: 'Arcade Retail Hub',
     category: 'commercial',
-    service: 'Site Acquisition | Architectural Design',
+    service: 'Architectural Design | Interior Architecture',
     period: '2022',
     image: 'arcade-retail.jpg',
     description:
-      'From site acquisition and lease negotiation to the final facade, a retail hub whose angular form makes it a landmark on a busy intersection.',
+      'A retail hub whose angular form makes it a landmark on a busy intersection. Shopfronts, signage zones and circulation were designed together so the building reads as one gesture.',
   },
 ];
 
@@ -75,7 +75,6 @@ export const CATEGORY_LABELS: Record<Category | 'all', string> = {
   all: 'All',
   residential: 'Residential',
   commercial: 'Commercial',
-  planning: 'Planning',
 };
 
 export function findProject(slug: string | null): { project: Project; next: Project } {
