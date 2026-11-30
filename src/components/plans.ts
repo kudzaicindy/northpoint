@@ -23,10 +23,10 @@ function loadHouse(): Promise<HouseModule> {
   });
 }
 
-const TILT = 44; // degrees the sheet lies back at full height
+const TILT = 52; // degrees the sheet lies back at full height
 const TURN = -38; // base isometric turn
-const ORBIT_Z = 26; // extra turn from horizontal mouse position
-const ORBIT_X = 7; // extra tilt from vertical mouse position
+const ORBIT_Z = 34; // extra turn from horizontal mouse position
+const ORBIT_X = 10; // extra tilt from vertical mouse position
 const SHRINK = 0.2; // the rotated sheet is wider, so scale it down a little
 
 const smooth = (t: number): number => t * t * (3 - 2 * t);
@@ -62,10 +62,7 @@ export function initPlanHover(): void {
       loader.disconnect();
       loadHouse()
         .then((api) => {
-          scene = api.create({
-            image: stage.dataset.render ?? 'assets/img/northpoint-apartments.jpg',
-            depth: stage.dataset.depth ?? 'assets/img/northpoint-depth.png',
-          });
+          scene = api.create();
           stage.appendChild(scene.canvas);
           scene.resize(stageWidth);
           kick();
@@ -108,11 +105,11 @@ export function initPlanHover(): void {
     stage.style.setProperty('--ax', `${tilt.toFixed(3)}deg`);
     stage.style.setProperty('--az', `${turn.toFixed(3)}deg`);
     stage.style.setProperty('--sc', scale.toFixed(4));
-    flatPlan.style.opacity = (1 - smooth(clamp(e * 1.8, 0, 1))).toFixed(3);
+    flatPlan.style.opacity = (1 - e * 0.97).toFixed(3);
     stage.classList.toggle('is-3d', e > 0.05);
 
     try {
-      scene?.render({ rise: e, tiltDeg: tilt, turnDeg: turn, scale, lookX: x, lookY: y });
+      scene?.render({ rise: e, tiltDeg: tilt, turnDeg: turn, scale });
     } catch (err) {
       scene?.dispose(); // a lost or broken GL context must not freeze the drawing's own motion
       scene = null;

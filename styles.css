@@ -234,7 +234,7 @@ ul, ol { list-style: none; }
 @media (hover: none) { .firm__hint { display: none; } }
 
 /* WebGL house: a transparent canvas centred on the stage, larger than the sheet so the walls and trees never clip */
-.firm__gl { filter: drop-shadow(0 34px 50px rgba(30, 30, 34, .28)); position: absolute; left: -25%; top: -55%; width: 150%; height: 210%; z-index: 2; opacity: 0; pointer-events: none; }
+.firm__gl { position: absolute; left: -25%; top: -55%; width: 150%; height: 210%; z-index: 2; opacity: 0; pointer-events: none; }
 
 
 /* the statement box */
