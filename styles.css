@@ -343,7 +343,7 @@ ul, ol { list-style: none; }
   .menu__foot { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
   .menu__foot > div:first-child { grid-column: 1 / -1; }
   .panel { grid-template-columns: 1fr; height: auto; }
-  .panel__media { position: relative; height: 72vh; margin: 0 3vw; }
+  .panel__media { position: relative; height: 62vh; margin: 0 6vw; }
   .panel__card { position: relative; height: auto; padding: 3rem 6vw 6rem; }
   .services-wrap { grid-template-columns: 1fr; }
   .firm__box { margin: 0 5vw; padding: 3rem 1.6rem; }
@@ -436,6 +436,43 @@ html.lenis, html.lenis body { height: auto; }
 .footer__mark.in-view span { transform: none; opacity: 1; }
 .footer__mark:hover span { color: rgba(255, 255, 255, .16); }
 .footer__mark[data-reveal] { opacity: 1; transform: none; }
+
+/* Featured panels: framed, zig-zag, with a spec list */
+.panel__card p { margin-bottom: 1.8rem; }
+.panel__specs { display: grid; gap: .7rem; width: 100%; max-width: 21rem; margin: 0 0 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line-d); }
+.panel__specs div { display: flex; justify-content: space-between; gap: 1.5rem; font-size: .88rem; }
+.panel__specs dt { color: var(--mute); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; padding-top: .2em; }
+.panel__specs dd { margin: 0; font-weight: 500; }
+.panel.in-view .panel__card > :nth-child(5) { transition-delay: .75s; }
+
+@media (min-width: 901px) {
+  .panel { grid-template-columns: 62% 38%; height: 140vh; }
+  .panel__media { top: 11vh; height: 78vh; margin: 0 0 0 7vw; }
+  .panel__card { padding: 0 4vw 0 5vw; }
+  .panel--flip { grid-template-columns: 38% 62%; }
+  .panel--flip .panel__media { order: 2; margin: 0 7vw 0 0; }
+  .panel--flip .panel__card { order: 1; padding: 0 5vw 0 7vw; }
+}
+
+/* More work row: three equal cards on a shared baseline */
+.picks { padding: 6vh 7vw 0; background: var(--light); }
+.picks__head { display: flex; justify-content: space-between; align-items: baseline; padding-top: 1.6rem; margin-bottom: 3rem; border-top: 1px solid var(--line-d); }
+.picks__hint { color: var(--mute); }
+.picks__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3vw; }
+.picks .pcard__meta h3 { font-size: clamp(1.2rem, 1.8vw, 1.7rem); }
+.more { padding-top: 10vh; }
+@media (max-width: 900px) {
+  .picks { padding: 4vh 6vw 0; }
+  .picks__grid { grid-template-columns: 1fr; gap: 6vh; }
+}
+
+/* Services: four across on wide screens */
+@media (min-width: 1101px) {
+  .services-wrap { grid-template-columns: repeat(4, 1fr); gap: 1rem 2vw; margin: 0 7vw; }
+  .svc { padding: 3vh 0; }
+  .svc__ic { width: min(100%, 15rem); }
+  .svc h4 { font-size: clamp(1.3rem, 1.8vw, 1.8rem); }
+}
 
 /* Testimonials (home) */
 .quotes { padding-top: 4vh; padding-bottom: 16vh; }

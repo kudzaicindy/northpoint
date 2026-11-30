@@ -9,7 +9,7 @@ import { initPageTransitions } from './components/transition';
 import { runLoader } from './components/loader';
 import { createMotion, createReveals, initCounters, initHeroPointer, initMagnetic } from './components/motion';
 import { initQuotes } from './components/quotes';
-import { initWork } from './pages/work';
+import { initPicks, initWork } from './pages/work';
 import { initProject } from './pages/project';
 import { initContact } from './pages/contact';
 
@@ -21,6 +21,7 @@ function boot(): void {
 
   // 2. Page-specific rendering (before text splitting and observers).
   initWork();
+  initPicks();
   initProject();
   initContact();
 
