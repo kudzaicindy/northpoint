@@ -185,3 +185,55 @@ export function rug(field: string, border: string, seed: number): CanvasTexture 
     grain(ctx, size, 28, rand);
   });
 }
+
+/** Tarmac: dark, slightly mottled, no joints. */
+export function asphalt(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    ctx.fillStyle = '#3c3e42';
+    ctx.fillRect(0, 0, size, size);
+    for (let i = 0; i < 40; i++) {
+      ctx.fillStyle = `rgba(${rand() > 0.5 ? '255,255,255' : '0,0,0'},${0.01 + rand() * 0.014})`;
+      ctx.beginPath();
+      ctx.arc(rand() * size, rand() * size, 60 + rand() * 120, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    grain(ctx, size, 46, rand);
+  });
+}
+
+/** Rough bark with vertical fissures. */
+export function bark(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    ctx.fillStyle = '#5b4631';
+    ctx.fillRect(0, 0, size, size);
+    for (let i = 0; i < 260; i++) {
+      const x = rand() * size;
+      ctx.strokeStyle = `rgba(${rand() > 0.4 ? '25,16,8' : '150,120,85'},${0.18 + rand() * 0.3})`;
+      ctx.lineWidth = 1 + rand() * 3;
+      ctx.beginPath();
+      ctx.moveTo(x, rand() * size);
+      ctx.bezierCurveTo(x + 6, rand() * size, x - 6, rand() * size, x + (rand() - 0.5) * 8, rand() * size);
+      ctx.stroke();
+    }
+    grain(ctx, size, 22, rand);
+  });
+}
+
+/** Dense leaf cover for clipped hedges. */
+export function leaves(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    ctx.fillStyle = '#27441f';
+    ctx.fillRect(0, 0, size, size);
+    for (let i = 0; i < 3200; i++) {
+      const t = rand();
+      ctx.fillStyle = t < 0.3 ? '#1a3016' : t < 0.7 ? '#3d6a2e' : '#6a9a45';
+      ctx.beginPath();
+      ctx.ellipse(rand() * size, rand() * size, 3 + rand() * 5, 2 + rand() * 3, rand() * Math.PI, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    grain(ctx, size, 16, rand);
+  });
+}
