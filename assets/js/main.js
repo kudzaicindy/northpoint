@@ -1,11 +1,57 @@
-"use strict";(()=>{var kt=Object.defineProperty;var Pt=(e,t,i)=>t in e?kt(e,t,{enumerable:!0,configurable:!0,writable:!0,value:i}):e[t]=i;var r=(e,t,i)=>Pt(e,typeof t!="symbol"?t+"":t,i);function b(e,t=document){return t.querySelector(e)}function S(e,t=document){return Array.from(t.querySelectorAll(e))}function E(e,t=document){let i=t.querySelector(e);if(!i)throw new Error(`Required element not found: ${e}`);return i}var H=(e,t,i)=>Math.min(i,Math.max(t,e)),k=(e,t,i)=>e+(t-e)*i,$=e=>1-Math.pow(1-e,3),M=matchMedia("(prefers-reduced-motion: reduce)").matches,z=matchMedia("(hover: hover) and (pointer: fine)").matches,_=(e,...t)=>e.reduce((i,s,o)=>i+s+(o<t.length?String(t[o]):""),"");function C(e){return new Promise(t=>setTimeout(t,e))}function B(e){document.documentElement.classList.contains("is-ready")?e():document.addEventListener("arc:ready",()=>e(),{once:!0})}var Y=[{label:"Home",href:"index.html",id:"home",hint:"Design. Build. Deliver.",image:"hero-arch.jpg"},{label:"Work",href:"work.html",id:"work",hint:"Selected projects",image:"villa-nandoni-1.jpg"},{label:"About",href:"about.html",id:"about",hint:"Who we are",image:"firm-interior.jpg"},{label:"Services",href:"services.html",id:"services",hint:"What we do",image:"firm-drawing.jpg"},{label:"Contact",href:"contact.html",id:"contact",hint:"Start a project",image:"minerva-offices-1.jpg"}],V=_`<svg viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M16 1.5 30.5 27.5 26.5 30.5Q16 20 5.5 30.5L1.5 27.5ZM16 9.5 24.5 24Q16 17.5 7.5 24Z"/></svg>`,j=_`<svg viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></svg>`,X=_`
+"use strict";
+(() => {
+  var __defProp = Object.defineProperty;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+
+  // src/lib/dom.ts
+  function qs(selector, ctx = document) {
+    return ctx.querySelector(selector);
+  }
+  function qsa(selector, ctx = document) {
+    return Array.from(ctx.querySelectorAll(selector));
+  }
+  function must(selector, ctx = document) {
+    const el = ctx.querySelector(selector);
+    if (!el) throw new Error(`Required element not found: ${selector}`);
+    return el;
+  }
+  var clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  var prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasFinePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var html = (strings, ...values) => strings.reduce((out, s, i) => out + s + (i < values.length ? String(values[i]) : ""), "");
+  function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+  function whenReady(fn) {
+    if (document.documentElement.classList.contains("is-ready")) fn();
+    else document.addEventListener("arc:ready", () => fn(), { once: true });
+  }
+
+  // src/components/shell.ts
+  var NAV = [
+    { label: "Home", href: "index.html", id: "home", hint: "Design. Build. Deliver.", image: "hero-arch.jpg" },
+    { label: "Work", href: "work.html", id: "work", hint: "Selected projects", image: "villa-nandoni-1.jpg" },
+    { label: "About", href: "about.html", id: "about", hint: "Who we are", image: "firm-interior.jpg" },
+    { label: "Services", href: "services.html", id: "services", hint: "What we do", image: "firm-drawing.jpg" },
+    { label: "Contact", href: "contact.html", id: "contact", hint: "Start a project", image: "minerva-offices-1.jpg" }
+  ];
+  var LOGO = html`<svg viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M16 1.5 30.5 27.5 26.5 30.5Q16 20 5.5 30.5L1.5 27.5ZM16 9.5 24.5 24Q16 17.5 7.5 24Z"/></svg>`;
+  var ARROW = html`<svg viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></svg>`;
+  var SOCIAL = html`
   <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
   <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
-  <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>`;function D(e,t,i=""){return _`<a href="${e}" class="arrow-link ${i}" data-magnetic><span class="arrow-link__ic">${j}${j}</span><span class="roll"><span>${t}</span><span>${t}</span></span></a>`}var Rt=e=>_`
+  <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>`;
+  function arrowLink(href, text, modifier = "") {
+    return html`<a href="${href}" class="arrow-link ${modifier}" data-magnetic><span class="arrow-link__ic">${ARROW}${ARROW}</span><span class="roll"><span>${text}</span><span>${text}</span></span></a>`;
+  }
+  var header = (page) => html`
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="curtain" aria-hidden="true"></div>
   <header class="topbar">
-    <a href="index.html" class="brand" aria-label="Northpoint Consultants home">${V}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
+    <a href="index.html" class="brand" aria-label="Northpoint Consultants home">${LOGO}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-magnetic>
       <span class="menu-btn__label"><b>Menu</b><b>Close</b></span>
       <span class="menu-btn__lines"><span></span><span></span></span>
@@ -16,21 +62,26 @@
     <div class="menu__panel"></div>
     <div class="menu__inner">
       <nav class="menu__links" aria-label="Primary">
-        ${Y.map((t,i)=>_`<div class="menu__link"><a href="${t.href}" data-index="${i}" ${t.id===e?'aria-current="page"':""}><small>0${i+1}</small><span class="menu__label">${t.label}</span><em>${t.hint}</em>${j}</a></div>`).join("")}
+        ${NAV.map(
+    (item, i) => html`<div class="menu__link"><a href="${item.href}" data-index="${i}" ${item.id === page ? 'aria-current="page"' : ""}><small>0${i + 1}</small><span class="menu__label">${item.label}</span><em>${item.hint}</em>${ARROW}</a></div>`
+  ).join("")}
       </nav>
       <div class="menu__preview" aria-hidden="true">
-        ${Y.map((t,i)=>_`<figure class="menu__frame${t.id===e?" is-active":""}" data-index="${i}"><img src="assets/img/${t.image}" alt="" loading="lazy"><figcaption><span>0${i+1}</span>${t.label}</figcaption></figure>`).join("")}
+        ${NAV.map(
+    (item, i) => html`<figure class="menu__frame${item.id === page ? " is-active" : ""}" data-index="${i}"><img src="assets/img/${item.image}" alt="" loading="lazy"><figcaption><span>0${i + 1}</span>${item.label}</figcaption></figure>`
+  ).join("")}
       </div>
       <div class="menu__foot">
         <div><h6>Say hello</h6><a class="menu__mail" href="mailto:info@northpointconsultants.co.za">info@northpointconsultants.co.za</a></div>
         <div><h6>Head office</h6><p>12 Example Street<br>+27 00 000 0000</p></div>
         <div><h6>Tagline</h6><p>Design. Build. Deliver.</p></div>
         <div><h6>Local time</h6><p class="menu__time"><span data-clock>--:--</span> SAST</p></div>
-        <div class="socials">${X}</div>
+        <div class="socials">${SOCIAL}</div>
       </div>
     </div>
   </div>
-  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>View</span></div></div>`,At=()=>_`
+  <div class="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"><span>View</span></div></div>`;
+  var cta = () => html`
   <section class="cta grain" id="cta">
     <span class="eyebrow" data-reveal>Work with us</span>
     <h2 class="cta__title" data-split-lines>
@@ -39,12 +90,13 @@
     </h2>
     <div class="cta__row" data-reveal>
       <a class="cta__mail" href="mailto:info@northpointconsultants.co.za">info@northpointconsultants.co.za</a>
-      ${D("contact.html","Start a project")}
+      ${arrowLink("contact.html", "Start a project")}
     </div>
-  </section>`,Ct=()=>_`
+  </section>`;
+  var footer = () => html`
   <footer class="footer">
     <div class="footer__grid">
-      <a href="index.html" class="footer__brand">${V}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
+      <a href="index.html" class="footer__brand">${LOGO}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
       <div>
         <h5>Head office</h5>
         <p class="footer__addr">12 Example Street<br><a href="tel:+27000000000">+27 00 000 0000</a></p>
@@ -53,43 +105,1930 @@
       </div>
       <div>
         <h5>Ready to talk?</h5>
-        <div class="footer__cta">${D("contact.html","Get in touch")}</div>
-        <div class="socials">${X}</div>
+        <div class="footer__cta">${arrowLink("contact.html", "Get in touch")}</div>
+        <div class="socials">${SOCIAL}</div>
       </div>
     </div>
     <div class="footer__mark" aria-hidden="true" data-reveal><span>Northpoint</span></div>
     <div class="footer__bar">
-      <span>&copy; ${new Date().getFullYear()} Northpoint Consultants. All rights reserved.</span>
+      <span>&copy; ${(/* @__PURE__ */ new Date()).getFullYear()} Northpoint Consultants. All rights reserved.</span>
       <button id="toTop" type="button">Back to top &uarr;</button>
     </div>
-  </footer>`;function U(e,t){document.body.insertAdjacentHTML("afterbegin",Rt(e)),t&&document.body.insertAdjacentHTML("beforeend",At()),document.body.insertAdjacentHTML("beforeend",Ct());for(let i of S("[data-arrow]"))i.outerHTML=D(i.dataset.href??"#",i.dataset.arrow??"",i.dataset.cls??"")}var K="1.3.29";function Z(e,t,i){return Math.max(e,Math.min(t,i))}function zt(e,t,i){return(1-i)*e+i*t}function It(e,t,i,s){return zt(e,t,1-Math.exp(-i*s))}function $t(e,t){return(e%t+t)%t}var Ot=.5,jt=class{constructor(){r(this,"isRunning",!1);r(this,"value",0);r(this,"from",0);r(this,"to",0);r(this,"currentTime",0);r(this,"lerp");r(this,"duration");r(this,"easing");r(this,"onUpdate")}advance(e){if(!this.isRunning)return;let t=!1;if(this.duration&&this.easing){this.currentTime+=e;let i=Z(0,this.currentTime/this.duration,1);t=i>=1;let s=t?1:this.easing(i);this.value=this.from+(this.to-this.from)*s}else this.lerp?(this.value=It(this.value,this.to,this.lerp*60,e),Math.abs(this.to-this.value)<Ot&&(this.value=this.to,t=!0)):(this.value=this.to,t=!0);t&&this.stop(),this.onUpdate?.(this.value,t)}stop(){this.isRunning=!1}fromTo(e,t,{lerp:i,duration:s,easing:o,onStart:n,onUpdate:h}){this.from=this.value=e,this.to=t,this.lerp=i,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,n?.(),this.onUpdate=h}};function Dt(e,t){let i;return function(...s){clearTimeout(i),i=setTimeout(()=>{i=void 0,e.apply(this,s)},t)}}var qt=class{constructor(e,t,{autoResize:i=!0,debounce:s=250}={}){r(this,"wrapper");r(this,"content");r(this,"width",0);r(this,"height",0);r(this,"scrollHeight",0);r(this,"scrollWidth",0);r(this,"debouncedResize");r(this,"wrapperResizeObserver");r(this,"contentResizeObserver");r(this,"resize",()=>{this.onWrapperResize(),this.onContentResize()});r(this,"onWrapperResize",()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)});r(this,"onContentResize",()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)});this.wrapper=e,this.content=t,i&&(this.debouncedResize=Dt(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){this.wrapperResizeObserver?.disconnect(),this.contentResizeObserver?.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize)}get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}},J=class{constructor(){r(this,"events",{})}emit(e,...t){let i=this.events[e]||[];for(let s=0,o=i.length;s<o;s++)i[s]?.(...t)}on(e,t){return this.events[e]?this.events[e].push(t):this.events[e]=[t],()=>{this.events[e]=this.events[e]?.filter(i=>t!==i)}}off(e,t){this.events[e]=this.events[e]?.filter(i=>t!==i)}destroy(){this.events={}}},Wt=100/6,P={passive:!1};function G(e,t){return e===1?Wt:e===2?t:1}var Ft=class{constructor(e,t={wheelMultiplier:1,touchMultiplier:1}){r(this,"element");r(this,"options");r(this,"touchStart",{x:0,y:0});r(this,"lastDelta",{x:0,y:0});r(this,"window",{width:0,height:0});r(this,"emitter",new J);r(this,"onTouchStart",e=>{let{clientX:t,clientY:i}=e.targetTouches?e.targetTouches[0]:e;this.touchStart.x=t,this.touchStart.y=i,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:e})});r(this,"onTouchMove",e=>{let{clientX:t,clientY:i}=e.targetTouches?e.targetTouches[0]:e,s=-(t-this.touchStart.x)*this.options.touchMultiplier,o=-(i-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=t,this.touchStart.y=i,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:e})});r(this,"onTouchEnd",e=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:e})});r(this,"onWheel",e=>{let{deltaX:t,deltaY:i,deltaMode:s}=e,o=G(s,this.window.width),n=G(s,this.window.height);t*=o,i*=n,t*=this.options.wheelMultiplier,i*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:t,deltaY:i,event:e})});r(this,"onWindowResize",()=>{this.window={width:window.innerWidth,height:window.innerHeight}});this.element=e,this.options=t,window.addEventListener("resize",this.onWindowResize),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,P),this.element.addEventListener("touchstart",this.onTouchStart,P),this.element.addEventListener("touchmove",this.onTouchMove,P),this.element.addEventListener("touchend",this.onTouchEnd,P)}on(e,t){return this.emitter.on(e,t)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize),this.element.removeEventListener("wheel",this.onWheel,P),this.element.removeEventListener("touchstart",this.onTouchStart,P),this.element.removeEventListener("touchmove",this.onTouchMove,P),this.element.removeEventListener("touchend",this.onTouchEnd,P)}},Q=e=>Math.min(1,1.001-2**(-10*e)),I=new WeakMap,tt=class et{constructor({wrapper:t=window,content:i=document.documentElement,eventsTarget:s=t,smoothWheel:o=!0,syncTouch:n=!1,syncTouchLerp:h=.075,touchInertiaExponent:d=1.7,duration:a,easing:u,lerp:v=.1,infinite:m=!1,orientation:f="vertical",gestureOrientation:c=f==="horizontal"?"both":"vertical",touchMultiplier:y=1,wheelMultiplier:l=1,autoResize:g=!0,prevent:w,virtualScroll:p,overscroll:T=!0,autoRaf:x=!1,anchors:L=!1,autoToggle:A=!1,allowNestedScroll:N=!1,__experimental__naiveDimensions:Mt=!1,naiveDimensions:_t=Mt,stopInertiaOnNavigate:Ht=!1,respectReducedMotion:Nt=!0}={}){r(this,"_isScrolling",!1);r(this,"_isStopped",!1);r(this,"_isLocked",!1);r(this,"_preventNextNativeScrollEvent",!1);r(this,"_resetVelocityTimeout",null);r(this,"_rafId",null);r(this,"_isDraggingSelection",!1);r(this,"nestedInstances",new Set);r(this,"_nestedSweepFrame",0);r(this,"_isAdopted",!1);r(this,"reducedMotionMediaQuery",window.matchMedia("(prefers-reduced-motion: reduce)"));r(this,"isTouching");r(this,"isIos");r(this,"time",0);r(this,"userData",{});r(this,"lastVelocity",0);r(this,"velocity",0);r(this,"direction",0);r(this,"options");r(this,"targetScroll");r(this,"animatedScroll");r(this,"animate",new jt);r(this,"emitter",new J);r(this,"dimensions");r(this,"virtualScroll");r(this,"onScrollEnd",t=>{t instanceof CustomEvent||(this.isScrolling==="smooth"||this.isScrolling===!1)&&t.stopPropagation()});r(this,"dispatchScrollendEvent",()=>{this.options.wrapper.dispatchEvent(new CustomEvent("scrollend",{bubbles:this.options.wrapper===window,detail:{lenisScrollEnd:!0}}))});r(this,"onTransitionEnd",t=>{t.propertyName?.includes("overflow")&&t.target===this.rootElement&&this.checkOverflow()});r(this,"onClick",t=>{let i=t.composedPath().filter(o=>o instanceof HTMLAnchorElement&&o.href).map(o=>new URL(o.href)),s=new URL(window.location.href);if(this.options.anchors){let o=i.find(n=>s.host===n.host&&s.pathname===n.pathname&&n.hash);if(o){let n=typeof this.options.anchors=="object"&&this.options.anchors?this.options.anchors:void 0,h=decodeURIComponent(o.hash);this.scrollTo(h,n);return}}if(this.options.stopInertiaOnNavigate&&i.some(o=>s.host===o.host&&s.pathname!==o.pathname)){this.reset();return}});r(this,"onPointerDown",t=>{t.button===1&&this.reset()});r(this,"onVirtualScroll",t=>{if(typeof this.options.virtualScroll=="function"&&this.options.virtualScroll(t)===!1)return;let{deltaX:i,deltaY:s,event:o}=t;if(this.emitter.emit("virtual-scroll",{deltaX:i,deltaY:s,event:o}),o.ctrlKey||o.lenisStopPropagation)return;let n=o.type.includes("touch"),h=o.type.includes("wheel");if(n&&this.isIos&&(o.type==="touchstart"&&(this._isDraggingSelection=this.isTouchOnSelectionHandle(o)),this._isDraggingSelection)){o.type==="touchend"&&(this._isDraggingSelection=!1);return}this.isTouching=o.type==="touchstart"||o.type==="touchmove";let d=i===0&&s===0;if(this.options.syncTouch&&n&&o.type==="touchstart"&&d&&!this.isStopped&&!this.isLocked){this.reset();return}let a=this.options.gestureOrientation==="vertical"&&s===0||this.options.gestureOrientation==="horizontal"&&i===0,u=this.options.allowNestedScroll==="smooth";if(d||a&&!u)return;let v=Math.abs(i)>=Math.abs(s)?"horizontal":"vertical";if(this._isAdopted&&v!==(this.isHorizontal?"horizontal":"vertical"))return;let m=o.composedPath();m=m.slice(0,m.indexOf(this.rootElement));let f=this.options.prevent,c=p=>typeof f=="function"&&f?.(p)||p.hasAttribute?.("data-lenis-prevent")||v==="vertical"&&p.hasAttribute?.("data-lenis-prevent-vertical")||v==="horizontal"&&p.hasAttribute?.("data-lenis-prevent-horizontal")||n&&p.hasAttribute?.("data-lenis-prevent-touch")||h&&p.hasAttribute?.("data-lenis-prevent-wheel"),y=m.find(p=>p instanceof HTMLElement&&(c(p)||this.options.allowNestedScroll&&this.hasNestedScroll(p,{deltaX:i,deltaY:s})));if(y){u&&(h&&this.options.smoothWheel||n&&this.options.syncTouch)&&!m.slice(m.indexOf(y)).some(p=>p instanceof HTMLElement&&c(p))&&this.isNestedAdoptable(y)&&this.adoptNestedScroller(y,t);return}if(a)return;if(this.isStopped||this.isLocked){o.cancelable&&o.preventDefault();return}if(!(this.options.syncTouch&&n||this.options.smoothWheel&&h)){this.isScrolling="native",this.animate.stop(),this.settleNativeScrollLater(),o.lenisStopPropagation=!0;return}let l=s;this.options.gestureOrientation==="both"?l=Math.abs(s)>Math.abs(i)?s:i:this.options.gestureOrientation==="horizontal"&&(l=i),(!this.options.overscroll||this.options.infinite||this.options.wrapper!==window&&this.limit>0&&(this.animatedScroll>0&&this.animatedScroll<this.limit||this.animatedScroll===0&&(this._isAdopted?l:s)>0||this.animatedScroll===this.limit&&(this._isAdopted?l:s)<0))&&(o.lenisStopPropagation=!0),o.cancelable&&o.preventDefault();let g=n&&this.options.syncTouch,w=n&&o.type==="touchend";w&&(l=Math.sign(l)*Math.abs(this.velocity)**this.options.touchInertiaExponent),this.scrollTo(this.targetScroll+l,{programmatic:!1,...g?{lerp:w?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}})});r(this,"onNativeScroll",()=>{if(this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent){this._preventNextNativeScrollEvent=!1;return}if(this.isScrolling===!1||this.isScrolling==="native"){let t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isStopped||(this.isScrolling="native"),this.emit(),this.settleNativeScrollLater()}});r(this,"raf",t=>{let i=t-(this.time||t);if(this.time=t,this.animate.advance(i*.001),this.nestedInstances.size>0){for(let s of this.nestedInstances)s.raf(t);++this._nestedSweepFrame>=60&&(this._nestedSweepFrame=0,this.sweepNestedInstances())}this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))});window.lenisVersion=K,window.lenis||(window.lenis={}),window.lenis.version=K,f==="horizontal"&&(window.lenis.horizontal=!0),n===!0&&(window.lenis.touch=!0),this.isIos=/(iPad|iPhone|iPod)/g.test(navigator.userAgent),(!t||t===document.documentElement)&&(t=window),typeof a=="number"&&typeof u!="function"?u=Q:typeof u=="function"&&typeof a!="number"&&(a=1),this.options={wrapper:t,content:i,eventsTarget:s,smoothWheel:o,syncTouch:n,syncTouchLerp:h,touchInertiaExponent:d,duration:a,easing:u,lerp:v,infinite:m,gestureOrientation:c,orientation:f,touchMultiplier:y,wheelMultiplier:l,autoResize:g,prevent:w,virtualScroll:p,overscroll:T,autoRaf:x,anchors:L,autoToggle:A,allowNestedScroll:N,naiveDimensions:_t,stopInertiaOnNavigate:Ht,respectReducedMotion:Nt},this.dimensions=new qt(t,i,{autoResize:g}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll),this.options.wrapper.addEventListener("scrollend",this.onScrollEnd,{capture:!0}),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.addEventListener("click",this.onClick),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown),this.virtualScroll=new Ft(s,{touchMultiplier:y,wheelMultiplier:l}),this.virtualScroll.on("scroll",this.onVirtualScroll),this.options.autoToggle&&(this.checkOverflow(),this.rootElement.addEventListener("transitionend",this.onTransitionEnd)),I.set(this.rootElement,this),this.options.autoRaf&&(this._rafId=requestAnimationFrame(this.raf))}static get(t){return I.get(t)}destroy(){for(let t of this.nestedInstances)t.destroy();this.nestedInstances.clear(),I.get(this.rootElement)===this&&I.delete(this.rootElement),this.emitter.destroy(),this._resetVelocityTimeout!==null&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll),this.options.wrapper.removeEventListener("scrollend",this.onScrollEnd,{capture:!0}),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown),(this.options.anchors||this.options.stopInertiaOnNavigate)&&this.options.wrapper.removeEventListener("click",this.onClick),this.options.autoToggle&&this.rootElement.removeEventListener("transitionend",this.onTransitionEnd),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName(),this._rafId&&cancelAnimationFrame(this._rafId)}on(t,i){return this.emitter.on(t,i)}off(t,i){return this.emitter.off(t,i)}get overflow(){let t=this.isHorizontal?"overflow-x":"overflow-y";return getComputedStyle(this.rootElement)[t]}checkOverflow(){["hidden","clip"].includes(this.overflow)?this.internalStop():this.internalStart()}setScroll(t){this.isHorizontal?this.options.wrapper.scrollTo({left:t,behavior:"instant"}):this.options.wrapper.scrollTo({top:t,behavior:"instant"})}isTouchOnSelectionHandle(t){let i=window.getSelection();if(!i||i.isCollapsed||i.rangeCount===0)return!1;let s=t.targetTouches[0]??t.changedTouches[0];if(!s)return!1;let o=i.getRangeAt(0).getClientRects();if(o.length===0)return!1;let n=o[0],h=o[o.length-1],d=40,a=Math.hypot(s.clientX-n.left,s.clientY-n.top)<=d,u=Math.hypot(s.clientX-h.right,s.clientY-h.bottom)<=d;return a||u}resize(){this.sweepNestedInstances(),this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}settleNativeScrollLater(){this._resetVelocityTimeout!==null&&clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=setTimeout(()=>{this._resetVelocityTimeout=null,this.isScrolling!=="smooth"&&(this.isScrolling===!1&&this.velocity===0||(this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()))},400)}reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){if(this.isStopped){if(this.options.autoToggle){this.rootElement.style.removeProperty("overflow");return}this.internalStart()}}internalStart(){this.isStopped&&(this.reset(),this.isStopped=!1,this.emit())}stop(){if(!this.isStopped){if(this.options.autoToggle){this.rootElement.style.setProperty("overflow","clip");return}this.internalStop()}}internalStop(){this.isStopped||(this.reset(),this.isStopped=!0,this.emit())}scrollTo(t,{offset:i=0,immediate:s=!1,lock:o=!1,programmatic:n=!0,lerp:h=n?this.options.lerp:void 0,duration:d=n?this.options.duration:void 0,easing:a=n?this.options.easing:void 0,onStart:u,onComplete:v,force:m=!1,userData:f}={}){if(this.prefersReducedMotion&&(n?s=!0:(h=1,d=void 0,a=void 0)),(this.isStopped||this.isLocked)&&!m)return;let c=t,y=i;if(typeof c=="string"&&["top","left","start","#"].includes(c))c=0;else if(typeof c=="string"&&["bottom","right","end"].includes(c))c=this.limit;else{let l=null;if(typeof c=="string"?(l=c.startsWith("#")?document.getElementById(c.slice(1)):document.querySelector(c),l||(c==="#top"?c=0:console.warn("Lenis: Target not found",c))):c instanceof Element&&(l=c),l){if(this.options.wrapper!==window){let L=this.rootElement.getBoundingClientRect();y-=this.isHorizontal?L.left:L.top}let g=l.getBoundingClientRect(),w=getComputedStyle(l),p=this.isHorizontal?Number.parseFloat(w.scrollMarginLeft):Number.parseFloat(w.scrollMarginTop),T=getComputedStyle(this.rootElement),x=this.isHorizontal?Number.parseFloat(T.scrollPaddingLeft):Number.parseFloat(T.scrollPaddingTop);c=(this.isHorizontal?g.left:g.top)+this.animatedScroll-(Number.isNaN(p)?0:p)-(Number.isNaN(x)?0:x)}}if(typeof c=="number"){if(c+=y,this.options.infinite){if(n){this.targetScroll=this.animatedScroll=this.scroll;let l=c-this.animatedScroll;l>this.limit/2?c-=this.limit:l<-this.limit/2&&(c+=this.limit)}}else c=Z(0,c,this.limit);if(c===this.targetScroll){u?.(this),v?.(this);return}if(this.userData=f??{},s){this.animatedScroll=this.targetScroll=c,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),v?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()});return}n||(this.targetScroll=c),typeof d=="number"&&typeof a!="function"?a=Q:typeof a=="function"&&typeof d!="number"&&(d=1),this.animate.fromTo(this.animatedScroll,c,{duration:d,easing:a,lerp:h,onStart:()=>{o&&(this.isLocked=!0),this.isScrolling="smooth",u?.(this)},onUpdate:(l,g)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=l-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=l,this.setScroll(this.scroll),n&&(this.targetScroll=l),g||this.emit(),g&&(this.reset(),this.emit(),v?.(this),this.userData={},requestAnimationFrame(()=>{this.dispatchScrollendEvent()}),this.preventNextNativeScrollEvent())}})}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame(()=>{this._preventNextNativeScrollEvent=!1})}sweepNestedInstances(){for(let t of this.nestedInstances)t.rootElement.isConnected||(this.nestedInstances.delete(t),t.destroy())}isNestedAdoptable(t){return!(I.has(t)||t instanceof HTMLInputElement||t instanceof HTMLTextAreaElement||t instanceof HTMLSelectElement||t.isContentEditable)}adoptNestedScroller(t,i){let s=getComputedStyle(t),o=["auto","overlay","scroll"].includes(s.overflowX)&&t.scrollWidth>t.clientWidth,n=["auto","overlay","scroll"].includes(s.overflowY)&&t.scrollHeight>t.clientHeight,h=o&&!n?"horizontal":"vertical",d=window.lenis?.horizontal,a=new et({wrapper:t,content:t.firstElementChild??t,eventsTarget:t,orientation:h,gestureOrientation:h,smoothWheel:this.options.smoothWheel,syncTouch:this.options.syncTouch,syncTouchLerp:this.options.syncTouchLerp,touchInertiaExponent:this.options.touchInertiaExponent,duration:this.options.duration,easing:this.options.easing,lerp:this.options.lerp,touchMultiplier:this.options.touchMultiplier,wheelMultiplier:this.options.wheelMultiplier,autoResize:this.options.autoResize,prevent:this.options.prevent,overscroll:this.options.overscroll,allowNestedScroll:this.options.allowNestedScroll,naiveDimensions:this.options.naiveDimensions,respectReducedMotion:this.options.respectReducedMotion,infinite:!1,anchors:!1,autoToggle:!1,stopInertiaOnNavigate:!1,autoRaf:!1});a._isAdopted=!0,window.lenis&&(window.lenis.horizontal=d),this.nestedInstances.add(a),i.event.type.includes("touch")&&(a.virtualScroll.touchStart.x=this.virtualScroll.touchStart.x,a.virtualScroll.touchStart.y=this.virtualScroll.touchStart.y,a.virtualScroll.lastDelta.x=this.virtualScroll.lastDelta.x,a.virtualScroll.lastDelta.y=this.virtualScroll.lastDelta.y),a.onVirtualScroll(i)}hasNestedScroll(t,{deltaX:i,deltaY:s}){let o=Date.now();t._lenis||(t._lenis={});let n=t._lenis,h,d,a,u,v,m,f,c,y,l;if(o-(n.time??0)>2e3){n.time=Date.now();let N=window.getComputedStyle(t);if(n.computedStyle=N,h=["auto","overlay","scroll"].includes(N.overflowX),d=["auto","overlay","scroll"].includes(N.overflowY),v=["auto"].includes(N.overscrollBehaviorX),m=["auto"].includes(N.overscrollBehaviorY),n.hasOverflowX=h,n.hasOverflowY=d,!(h||d))return!1;f=t.scrollWidth,c=t.scrollHeight,y=t.clientWidth,l=t.clientHeight,a=f>y,u=c>l,n.isScrollableX=a,n.isScrollableY=u,n.scrollWidth=f,n.scrollHeight=c,n.clientWidth=y,n.clientHeight=l,n.hasOverscrollBehaviorX=v,n.hasOverscrollBehaviorY=m}else a=n.isScrollableX,u=n.isScrollableY,h=n.hasOverflowX,d=n.hasOverflowY,f=n.scrollWidth,c=n.scrollHeight,y=n.clientWidth,l=n.clientHeight,v=n.hasOverscrollBehaviorX,m=n.hasOverscrollBehaviorY;if(!(h&&a||d&&u))return!1;let g=Math.abs(i)>=Math.abs(s)?"horizontal":"vertical",w,p,T,x,L,A;if(g==="horizontal")w=Math.round(t.scrollLeft),p=f-y,T=i,x=h,L=a,A=v;else if(g==="vertical")w=Math.round(t.scrollTop),p=c-l,T=s,x=d,L=u,A=m;else return!1;return!A&&(w>=p||w<=0)?!0:(T>0?w<p:w>0)&&x&&L}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return this.options.orientation==="horizontal"}get actualScroll(){let t=this.options.wrapper;return this.isHorizontal?t.scrollX??t.scrollLeft:t.scrollY??t.scrollTop}get scroll(){return this.options.infinite?$t(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return this.limit===0?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return this.isScrolling==="smooth"}get prefersReducedMotion(){return this.options.respectReducedMotion&&this.reducedMotionMediaQuery.matches}get className(){let t="lenis";return this.options.autoToggle&&(t+=" lenis-autoToggle"),this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),this.isScrolling==="smooth"&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.className.split(" ").forEach(t=>{this.rootElement.classList.add(t)})}cleanUpClassName(){for(let t of Array.from(this.rootElement.classList))(t==="lenis"||t.startsWith("lenis-"))&&this.rootElement.classList.remove(t)}};function it(){let e={y:window.scrollY,velocity:0};if(M)return window.addEventListener("scroll",()=>{e.velocity=window.scrollY-e.y,e.y=window.scrollY},{passive:!0}),{state:e,stop:()=>{document.body.style.overflow="hidden"},start:()=>{document.body.style.overflow=""},scrollTo:(s,o)=>{typeof s=="number"?window.scrollTo({top:s,behavior:o?"auto":"smooth"}):typeof s=="string"?document.querySelector(s)?.scrollIntoView():s.scrollIntoView()}};let t=new tt({lerp:.085,smoothWheel:!0,wheelMultiplier:.95});t.on("scroll",s=>{e.y=s.scroll,e.velocity=s.velocity});let i=s=>{t.raf(s),requestAnimationFrame(i)};return requestAnimationFrame(i),{state:e,stop:()=>t.stop(),start:()=>t.start(),scrollTo:(s,o=!1)=>t.scrollTo(s,{immediate:o})}}function q(e){let t=e.textContent??"";e.setAttribute("aria-label",t),e.textContent="";let i=0;for(let s of t){let o=document.createElement("span");s===" "?o.className="sp":(o.className="char",o.style.setProperty("--i",String(i++)),o.textContent=s,o.setAttribute("aria-hidden","true")),e.appendChild(o)}}function st(e=document){for(let t of S("[data-split]",e))t.hasAttribute("data-thin")&&t.classList.add("thin"),q(t);for(let t of S("[data-split-lines], .section-title",e))S(".split",t).forEach((i,s)=>i.style.setProperty("--d",`${s*140}ms`))}function ot(e=document){let t=S(".scrub",e).map(i=>{let s=(i.textContent??"").trim();return i.setAttribute("aria-label",s),i.innerHTML=s.split(/\s+/).map(o=>`<span class="w" aria-hidden="true">${o}</span>`).join(" "),{el:i,words:S(".w",i)}});return{update(i){for(let{el:s,words:o}of t){let n=s.getBoundingClientRect(),h=H((i*.85-n.top)/(n.height+i*.25),0,1),d=Math.round(h*o.length*1.08);o.forEach((a,u)=>a.classList.toggle("on",u<d))}}}}function nt(e){let t=E("#menuBtn"),i=E("#menu"),s=S(".menu__link a",i),o=S(".menu__frame",i),n=E(".menu__links",i),h=b("[data-clock]",i),d=Math.max(0,s.findIndex(l=>l.hasAttribute("aria-current"))),a=l=>{o.forEach((g,w)=>g.classList.toggle("is-active",w===l))};a(d);for(let l of s){let g=Number(l.dataset.index);l.addEventListener("pointerenter",()=>a(g)),l.addEventListener("focus",()=>a(g))}n.addEventListener("pointerleave",()=>a(d));let u=new Intl.DateTimeFormat("en-ZA",{hour:"2-digit",minute:"2-digit",hour12:!1,timeZone:"Africa/Johannesburg"}),v=0,m=()=>{h&&(h.textContent=u.format(new Date))},f=(l,g=!1)=>{document.body.classList.toggle("menu-open",l),t.setAttribute("aria-expanded",String(l)),t.setAttribute("aria-label",l?"Close menu":"Open menu"),i.setAttribute("aria-hidden",String(!l)),i.toggleAttribute("inert",!l),window.clearInterval(v),l?(e.stop(),a(d),m(),v=window.setInterval(m,15e3),g&&s[d]?.focus({preventScroll:!0})):(e.start(),i.contains(document.activeElement)&&t.focus({preventScroll:!0}))},c=()=>document.body.classList.contains("menu-open");t.addEventListener("click",l=>f(!c(),l.detail===0)),window.addEventListener("keydown",l=>{l.key==="Escape"&&c()&&f(!1)});let y=location.pathname.split("/").pop()||"index.html";i.addEventListener("click",l=>{let g=l.target.closest("a[href]");g&&g.getAttribute("href")===y&&(l.preventDefault(),f(!1))})}function rt(){if(!z)return;document.documentElement.classList.add("has-cursor");let e=E(".cursor"),t=E(".cursor__dot",e),i=E(".cursor__ring",e),s=innerWidth/2,o=innerHeight/2,n=s,h=o;window.addEventListener("mousemove",a=>{s=a.clientX,o=a.clientY,t.style.transform=`translate(${s}px, ${o}px)`},{passive:!0});let d=()=>{n=k(n,s,.16),h=k(h,o,.16),i.style.transform=`translate(${n}px, ${h}px)`,requestAnimationFrame(d)};d(),document.addEventListener("mouseover",a=>{let u=a.target,v=u.closest('[data-cursor="view"]'),m=u.closest("a, button, summary, input, select, textarea, [data-cursor]");e.classList.toggle("is-view",v!==null),e.classList.toggle("is-hover",m!==null&&v===null)}),document.addEventListener("mouseleave",()=>{e.style.opacity="0"}),document.addEventListener("mouseenter",()=>{e.style.opacity="1"})}var at="arc-visited",W="arc-nav";function ct(){sessionStorage.setItem(W,"1")}function lt(){document.documentElement.classList.add("is-ready"),document.body.classList.remove("is-locked"),document.dispatchEvent(new CustomEvent("arc:ready"))}async function ht(){let e=document.getElementById("loader");if(!e||M){e?.classList.add("is-gone"),lt();return}let t=sessionStorage.getItem(W)==="1",i=sessionStorage.getItem(at)==="1";if(sessionStorage.removeItem(W),sessionStorage.setItem(at,"1"),document.body.classList.add("is-locked"),t)e.classList.add("is-nav"),await C(120);else{let s=E("#loaderNum",e),o=E("#loaderBar",e),n=i?70:0,h=i?700:2400;await new Promise(d=>{let a=performance.now(),u=v=>{let m=H((v-a)/h,0,1),f=n+(100-n)*$(m);s.textContent=String(Math.round(f)),o.style.width=`${f}%`,m<1?requestAnimationFrame(u):d()};requestAnimationFrame(u)})}e.classList.add("is-done"),await C(t?350:450),lt(),await C(900),e.classList.add("is-gone")}function dt(){M||(document.addEventListener("click",async e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;let t=e.target.closest("a[href]");if(!t||t.target==="_blank"||t.hasAttribute("download"))return;let i=new URL(t.href,location.href),s=i.origin===location.origin,o=i.pathname===location.pathname&&i.search===location.search;!s||o||i.protocol.startsWith("mailto")||i.protocol.startsWith("tel")||/\.html?$|\/$/.test(i.pathname)&&(e.preventDefault(),document.documentElement.classList.add("is-leaving"),ct(),await C(750),location.href=i.href)}),window.addEventListener("pageshow",e=>{e.persisted&&document.documentElement.classList.remove("is-leaving")}))}var Bt="[data-split-lines], [data-reveal], .panel, .svc, .section-title, .pcard, .stat, .step, .row, .gallery, .firm, .craft__item";function ut(){let e=new IntersectionObserver(t=>{for(let i of t)i.isIntersecting&&(i.target.classList.add("in-view"),e.unobserve(i.target))},{threshold:.18,rootMargin:"0px 0px -8% 0px"});for(let t of S("[data-reveal]")){let i=S("[data-reveal]",t.parentElement??document);t.style.setProperty("--d",`${Math.min(i.indexOf(t),6)*.1}s`)}return{observe(t=document){for(let i of S(Bt,t))i.classList.contains("in-view")||e.observe(i)}}}function pt(){let e=new IntersectionObserver(t=>{for(let i of t){if(!i.isIntersecting)continue;let s=i.target;e.unobserve(s);let o=Number(s.dataset.count??0),n=s.dataset.suffix??"",h=performance.now(),d=a=>{let u=H((a-h)/1800,0,1);s.textContent=String(Math.round(o*$(u)))+(u===1?n:""),u<1&&requestAnimationFrame(d)};requestAnimationFrame(d)}},{threshold:.6});S("[data-count]").forEach(t=>e.observe(t))}function mt(){if(!(!z||M))for(let e of S("[data-magnetic]"))e.addEventListener("mousemove",t=>{let i=e.getBoundingClientRect(),s=(t.clientX-(i.left+i.width/2))*.25,o=(t.clientY-(i.top+i.height/2))*.35;e.style.transition="transform .2s ease-out",e.style.transform=`translate(${s}px, ${o}px)`}),e.addEventListener("mouseleave",()=>{e.style.transition="transform .8s cubic-bezier(.19, 1, .22, 1)",e.style.transform=""})}function ft(){let e=b(".hero");!e||!z||M||e.addEventListener("mousemove",t=>{let i=e.getBoundingClientRect();e.style.setProperty("--mx",String(((t.clientX-i.left)/i.width-.5)*2)),e.style.setProperty("--my",String(((t.clientY-i.top)/i.height-.5)*2))},{passive:!0})}function Yt(){return S(".band__track").map(e=>{e.innerHTML+=e.innerHTML;let t=0;return i=>{let s=e.scrollWidth/2;t-=.6+Math.abs(i)*.18,t<=-s&&(t+=s);let o=H(i*-.25,-8,8);e.style.transform=`translate3d(${t}px, 0, 0) skewX(${o}deg)`}})}function vt(e){let t=[],i=ot(),s=Yt(),o=b(".progress span"),n=-1,h=0,d=(u,v=Number(u.dataset.parallax)||.1)=>{t.push({el:u,speed:v})};S("[data-parallax]").forEach(u=>d(u));let a=()=>{let u=innerHeight,v=e.state.y;if(h=k(h,e.state.velocity,.12),v!==n){n=v;let m=document.documentElement.scrollHeight-u;o&&(o.style.transform=`scaleX(${m>0?H(v/m,0,1):0})`);for(let{el:f,speed:c}of t){let y=f.parentElement;if(!y)continue;let l=y.getBoundingClientRect();if(l.bottom<-200||l.top>u+200)continue;let g=l.top+l.height/2-u/2;f.style.transform=`translate3d(0, ${(-g*c).toFixed(1)}px, 0)`}i.update(u)}M||s.forEach(m=>m(h)),requestAnimationFrame(a)};return requestAnimationFrame(a),{add:d}}var Vt=7e3;function gt(){let e=b("[data-quotes]"),t=b("[data-quotes-nav]");if(!e||!t)return;let i=S(".quote",e);if(i.length<2)return;let s=i.map((m,f)=>{let c=document.createElement("button");return c.type="button",c.className="quotes__dot",c.setAttribute("aria-label",`Show testimonial ${f+1}`),c.addEventListener("click",()=>{a(f),v()}),t.appendChild(c),c}),o=0,n=0,h=!1,d=!1;function a(m){o=(m+i.length)%i.length,i.forEach((f,c)=>f.classList.toggle("is-active",c===o)),s.forEach((f,c)=>{f.classList.toggle("is-active",c===o),c===o?f.setAttribute("aria-current","true"):f.removeAttribute("aria-current")})}function u(){window.clearInterval(n),n=0}function v(){u(),!(M||h||!d)&&(n=window.setInterval(()=>a(o+1),Vt))}e.addEventListener("pointerenter",()=>{h=!0,v()}),e.addEventListener("pointerleave",()=>{h=!1,v()}),new IntersectionObserver(([m])=>{d=!!m?.isIntersecting,v()},{threshold:.3}).observe(e),a(0)}var Xt=".hero, .page-hero, .proj-hero, .cta, .footer, .next, .firm__box, .menu, .loader";function wt(){let e=b(".topbar");if(!e)return;let t=Array.from(e.children),i=!1,s=()=>{i=!1;for(let n of t){let h=n.getBoundingClientRect(),d=document.elementsFromPoint(h.left+h.width/2,h.top+h.height/2).find(a=>!e.contains(a));n.classList.toggle("on-dark",!!d?.closest(Xt)||!d)}},o=()=>{i||(i=!0,requestAnimationFrame(s))};addEventListener("scroll",o,{passive:!0}),addEventListener("resize",o),document.addEventListener("arc:ready",o,{once:!0}),new MutationObserver(o).observe(document.body,{attributes:!0,attributeFilter:["class"]}),o()}var F=document.currentScript instanceof HTMLScriptElement?document.currentScript.src:"",Ut=F?new URL(`house.js${new URL(F).search}`,F).href:"assets/js/house.js";function Kt(){return new Promise((e,t)=>{if(window.ArcHouse){e(window.ArcHouse);return}let i=document.createElement("script");i.src=Ut,i.async=!0,i.onload=()=>window.ArcHouse?e(window.ArcHouse):t(new Error("house.js did not register")),i.onerror=()=>t(new Error("house.js failed to load")),document.head.appendChild(i)})}var Gt=52,Qt=-38,Zt=34,Jt=10,te=.2,ee=e=>e*e*(3-2*e),O=()=>innerWidth>900&&matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;function yt(){let e=b(".firm"),t=b(".firm__stage"),i=b(".firm__model"),s=b(".firm__sheet");if(!e||!t||!i||!s||M)return;let o=null,n=t.getBoundingClientRect().width;new ResizeObserver(([w])=>{w&&(n=w.contentRect.width,o?.resize(n))}).observe(t);let h=new IntersectionObserver(w=>{w.some(p=>p.isIntersecting)&&(h.disconnect(),Kt().then(p=>{o=p.create(),t.appendChild(o.canvas),o.resize(n),g()}).catch(p=>{o=null,console.warn("[northpoint] 3D house unavailable:",p)}))},{rootMargin:"600px 0px"});h.observe(e);let d=0,a=0,u=0,v=0,m=0,f=0,c=0,y=!1,l=(w=performance.now())=>{O()||(a=y?1:0,m=y?Math.sin(w/2600)*.9:0,f=y?Math.cos(w/3400)*.35:0),d=k(d,a,.06),u=k(u,m,.08),v=k(v,f,.08);let p=ee(H(d,0,1)),T=p*(Gt-v*Jt),x=-1.2*(1-p)+p*(Qt+u*Zt),L=1-p*te;t.style.setProperty("--p",p.toFixed(4)),t.style.setProperty("--ax",`${T.toFixed(3)}deg`),t.style.setProperty("--az",`${x.toFixed(3)}deg`),t.style.setProperty("--sc",L.toFixed(4)),s.style.opacity=(1-p*.97).toFixed(3),t.classList.toggle("is-3d",p>.05);try{o?.render({rise:p,tiltDeg:T,turnDeg:x,scale:L})}catch(N){o?.dispose(),o=null,console.warn("[northpoint] 3D house stopped:",N)}c=!(y&&!O())&&Math.abs(d-a)<8e-4&&Math.abs(u-m)<.001&&Math.abs(v-f)<.001?0:requestAnimationFrame(l)};function g(){c||(c=requestAnimationFrame(l))}new IntersectionObserver(([w])=>{y=!!w&&w.isIntersecting,g()},{threshold:.45}).observe(t),addEventListener("resize",g),e.addEventListener("pointermove",w=>{if(!O())return;let p=t.getBoundingClientRect(),T=(w.clientX-(p.left+p.width/2))/(p.width/2),x=(w.clientY-(p.top+p.height/2))/(p.height/2),L=Math.abs(T)<=1.05&&Math.abs(x)<=1.1;a=L?1:0,m=L?H(T,-1,1):0,f=L?H(x,-1,1):0,g()}),e.addEventListener("pointerleave",()=>{O()&&(a=0,m=0,f=0,g())})}var ie=[{slug:"ridgeview-apartments",name:"Ridgeview Apartments",category:"residential",service:"Design | Construction | Property Development",period:"2022",image:"ridgeview-apartments.jpg",description:"A three-storey apartment building where every unit opens onto a deep, shaded balcony. Steel V-columns and stone-clad piers give the facade its rhythm, with parking and a landscaped sculpture court at the entrance."},{slug:"house-mokoena",name:"House Mokoena",category:"residential",service:"Design | Construction",period:"2024",image:"house-mokoena.jpg",description:"A family home organised around light and a courtyard of mature trees. Timber cladding softens a strict black volume, while a cantilevered upper floor shades the glazing below."},{slug:"minerva-offices",name:"Minerva Offices",category:"commercial",service:"Design | Construction | Property Management",period:"2024",image:"minerva-offices.jpg",description:"A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face."},{slug:"villa-nandoni",name:"Villa Nandoni",category:"residential",service:"Design | Construction",period:"2023",image:"villa-nandoni.jpg",description:"A sculptural white villa of stacked cubes, stepped to catch breezes and frame the garden. Thick walls and deep reveals keep the interior cool without mechanical help."},{slug:"house-phalane",name:"House Phalane",category:"residential",service:"Design | Construction",period:"2023",image:"house-phalane.jpg",description:"A contemporary home that opens fully to its landscaped garden. Simple materials, a calm palette and a carefully proportioned roofline give it a quiet presence on the street."},{slug:"arcade-retail",name:"Arcade Retail Hub",category:"commercial",service:"Design | Property Development | Property Management",period:"2022",image:"arcade-retail.jpg",description:"A retail hub whose angular form makes it a landmark on a busy intersection. Shopfronts, signage zones and circulation were designed together so the building reads as one gesture."}],R=ie.map(e=>({...e,gallery:[1,2,3].map(t=>`${e.slug}-${t}.jpg`)}));function St(e){let t=Math.max(0,R.findIndex(o=>o.slug===e)),i=R[t],s=R[(t+1)%R.length];return{project:i,next:s}}var bt=(e,t)=>_`
-  <a class="pcard" href="project.html?p=${e.slug}" data-category="${e.category}" data-cursor="view">
-    <div class="pcard__img"><img src="assets/img/${e.image}" alt="${e.name}" loading="lazy" decoding="async"></div>
+  </footer>`;
+  function mountShell(page, withCta) {
+    document.body.insertAdjacentHTML("afterbegin", header(page));
+    if (withCta) document.body.insertAdjacentHTML("beforeend", cta());
+    document.body.insertAdjacentHTML("beforeend", footer());
+    for (const el of qsa("[data-arrow]")) {
+      el.outerHTML = arrowLink(el.dataset.href ?? "#", el.dataset.arrow ?? "", el.dataset.cls ?? "");
+    }
+  }
+
+  // node_modules/lenis/dist/lenis.mjs
+  var version = "1.3.29";
+  function clamp2(min, input, max) {
+    return Math.max(min, Math.min(input, max));
+  }
+  function lerp2(x, y, t) {
+    return (1 - t) * x + t * y;
+  }
+  function damp(x, y, lambda, deltaTime) {
+    return lerp2(x, y, 1 - Math.exp(-lambda * deltaTime));
+  }
+  function modulo(n, d) {
+    return (n % d + d) % d;
+  }
+  var EPSILON = 0.5;
+  var Animate = class {
+    constructor() {
+      __publicField(this, "isRunning", false);
+      __publicField(this, "value", 0);
+      __publicField(this, "from", 0);
+      __publicField(this, "to", 0);
+      __publicField(this, "currentTime", 0);
+      __publicField(this, "lerp");
+      __publicField(this, "duration");
+      __publicField(this, "easing");
+      __publicField(this, "onUpdate");
+    }
+    /**
+    * Advance the animation by the given delta time
+    *
+    * @param deltaTime - The time in seconds to advance the animation
+    */
+    advance(deltaTime) {
+      if (!this.isRunning) return;
+      let completed = false;
+      if (this.duration && this.easing) {
+        this.currentTime += deltaTime;
+        const linearProgress = clamp2(0, this.currentTime / this.duration, 1);
+        completed = linearProgress >= 1;
+        const easedProgress = completed ? 1 : this.easing(linearProgress);
+        this.value = this.from + (this.to - this.from) * easedProgress;
+      } else if (this.lerp) {
+        this.value = damp(this.value, this.to, this.lerp * 60, deltaTime);
+        if (Math.abs(this.to - this.value) < EPSILON) {
+          this.value = this.to;
+          completed = true;
+        }
+      } else {
+        this.value = this.to;
+        completed = true;
+      }
+      if (completed) this.stop();
+      this.onUpdate?.(this.value, completed);
+    }
+    /** Stop the animation */
+    stop() {
+      this.isRunning = false;
+    }
+    /**
+    * Set up the animation from a starting value to an ending value
+    * with optional parameters for lerping, duration, easing, and onUpdate callback
+    *
+    * @param from - The starting value
+    * @param to - The ending value
+    * @param options - Options for the animation
+    */
+    fromTo(from, to, { lerp: lerp3, duration, easing, onStart, onUpdate }) {
+      this.from = this.value = from;
+      this.to = to;
+      this.lerp = lerp3;
+      this.duration = duration;
+      this.easing = easing;
+      this.currentTime = 0;
+      this.isRunning = true;
+      onStart?.();
+      this.onUpdate = onUpdate;
+    }
+  };
+  function debounce(callback, delay) {
+    let timer;
+    return function(...args) {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        timer = void 0;
+        callback.apply(this, args);
+      }, delay);
+    };
+  }
+  var Dimensions = class {
+    constructor(wrapper, content, { autoResize = true, debounce: debounceValue = 250 } = {}) {
+      __publicField(this, "wrapper");
+      __publicField(this, "content");
+      __publicField(this, "width", 0);
+      __publicField(this, "height", 0);
+      __publicField(this, "scrollHeight", 0);
+      __publicField(this, "scrollWidth", 0);
+      __publicField(this, "debouncedResize");
+      __publicField(this, "wrapperResizeObserver");
+      __publicField(this, "contentResizeObserver");
+      __publicField(this, "resize", () => {
+        this.onWrapperResize();
+        this.onContentResize();
+      });
+      __publicField(this, "onWrapperResize", () => {
+        if (this.wrapper instanceof Window) {
+          this.width = window.innerWidth;
+          this.height = window.innerHeight;
+        } else {
+          this.width = this.wrapper.clientWidth;
+          this.height = this.wrapper.clientHeight;
+        }
+      });
+      __publicField(this, "onContentResize", () => {
+        if (this.wrapper instanceof Window) {
+          this.scrollHeight = this.content.scrollHeight;
+          this.scrollWidth = this.content.scrollWidth;
+        } else {
+          this.scrollHeight = this.wrapper.scrollHeight;
+          this.scrollWidth = this.wrapper.scrollWidth;
+        }
+      });
+      this.wrapper = wrapper;
+      this.content = content;
+      if (autoResize) {
+        this.debouncedResize = debounce(this.resize, debounceValue);
+        if (this.wrapper instanceof Window) window.addEventListener("resize", this.debouncedResize);
+        else {
+          this.wrapperResizeObserver = new ResizeObserver(this.debouncedResize);
+          this.wrapperResizeObserver.observe(this.wrapper);
+        }
+        this.contentResizeObserver = new ResizeObserver(this.debouncedResize);
+        this.contentResizeObserver.observe(this.content);
+      }
+      this.resize();
+    }
+    destroy() {
+      this.wrapperResizeObserver?.disconnect();
+      this.contentResizeObserver?.disconnect();
+      if (this.wrapper === window && this.debouncedResize) window.removeEventListener("resize", this.debouncedResize);
+    }
+    get limit() {
+      return {
+        x: this.scrollWidth - this.width,
+        y: this.scrollHeight - this.height
+      };
+    }
+  };
+  var Emitter = class {
+    constructor() {
+      __publicField(this, "events", {});
+    }
+    /**
+    * Emit an event with the given data
+    * @param event Event name
+    * @param args Data to pass to the event handlers
+    */
+    emit(event, ...args) {
+      const callbacks = this.events[event] || [];
+      for (let i = 0, length = callbacks.length; i < length; i++) callbacks[i]?.(...args);
+    }
+    /**
+    * Add a callback to the event
+    * @param event Event name
+    * @param cb Callback function
+    * @returns Unsubscribe function
+    */
+    on(event, cb) {
+      if (this.events[event]) this.events[event].push(cb);
+      else this.events[event] = [cb];
+      return () => {
+        this.events[event] = this.events[event]?.filter((i) => cb !== i);
+      };
+    }
+    /**
+    * Remove a callback from the event
+    * @param event Event name
+    * @param callback Callback function
+    */
+    off(event, callback) {
+      this.events[event] = this.events[event]?.filter((i) => callback !== i);
+    }
+    /**
+    * Remove all event listeners and clean up
+    */
+    destroy() {
+      this.events = {};
+    }
+  };
+  var LINE_HEIGHT = 100 / 6;
+  var listenerOptions = { passive: false };
+  function getDeltaMultiplier(deltaMode, size) {
+    if (deltaMode === 1) return LINE_HEIGHT;
+    if (deltaMode === 2) return size;
+    return 1;
+  }
+  var VirtualScroll = class {
+    constructor(element, options = {
+      wheelMultiplier: 1,
+      touchMultiplier: 1
+    }) {
+      __publicField(this, "element");
+      __publicField(this, "options");
+      __publicField(this, "touchStart", {
+        x: 0,
+        y: 0
+      });
+      __publicField(this, "lastDelta", {
+        x: 0,
+        y: 0
+      });
+      __publicField(this, "window", {
+        width: 0,
+        height: 0
+      });
+      __publicField(this, "emitter", new Emitter());
+      /**
+      * Event handler for 'touchstart' event
+      *
+      * @param event Touch event
+      */
+      __publicField(this, "onTouchStart", (event) => {
+        const { clientX, clientY } = event.targetTouches ? event.targetTouches[0] : event;
+        this.touchStart.x = clientX;
+        this.touchStart.y = clientY;
+        this.lastDelta = {
+          x: 0,
+          y: 0
+        };
+        this.emitter.emit("scroll", {
+          deltaX: 0,
+          deltaY: 0,
+          event
+        });
+      });
+      /** Event handler for 'touchmove' event */
+      __publicField(this, "onTouchMove", (event) => {
+        const { clientX, clientY } = event.targetTouches ? event.targetTouches[0] : event;
+        const deltaX = -(clientX - this.touchStart.x) * this.options.touchMultiplier;
+        const deltaY = -(clientY - this.touchStart.y) * this.options.touchMultiplier;
+        this.touchStart.x = clientX;
+        this.touchStart.y = clientY;
+        this.lastDelta = {
+          x: deltaX,
+          y: deltaY
+        };
+        this.emitter.emit("scroll", {
+          deltaX,
+          deltaY,
+          event
+        });
+      });
+      __publicField(this, "onTouchEnd", (event) => {
+        this.emitter.emit("scroll", {
+          deltaX: this.lastDelta.x,
+          deltaY: this.lastDelta.y,
+          event
+        });
+      });
+      /** Event handler for 'wheel' event */
+      __publicField(this, "onWheel", (event) => {
+        let { deltaX, deltaY, deltaMode } = event;
+        const multiplierX = getDeltaMultiplier(deltaMode, this.window.width);
+        const multiplierY = getDeltaMultiplier(deltaMode, this.window.height);
+        deltaX *= multiplierX;
+        deltaY *= multiplierY;
+        deltaX *= this.options.wheelMultiplier;
+        deltaY *= this.options.wheelMultiplier;
+        this.emitter.emit("scroll", {
+          deltaX,
+          deltaY,
+          event
+        });
+      });
+      __publicField(this, "onWindowResize", () => {
+        this.window = {
+          width: window.innerWidth,
+          height: window.innerHeight
+        };
+      });
+      this.element = element;
+      this.options = options;
+      window.addEventListener("resize", this.onWindowResize);
+      this.onWindowResize();
+      this.element.addEventListener("wheel", this.onWheel, listenerOptions);
+      this.element.addEventListener("touchstart", this.onTouchStart, listenerOptions);
+      this.element.addEventListener("touchmove", this.onTouchMove, listenerOptions);
+      this.element.addEventListener("touchend", this.onTouchEnd, listenerOptions);
+    }
+    /**
+    * Add an event listener for the given event and callback
+    *
+    * @param event Event name
+    * @param callback Callback function
+    */
+    on(event, callback) {
+      return this.emitter.on(event, callback);
+    }
+    /** Remove all event listeners and clean up */
+    destroy() {
+      this.emitter.destroy();
+      window.removeEventListener("resize", this.onWindowResize);
+      this.element.removeEventListener("wheel", this.onWheel, listenerOptions);
+      this.element.removeEventListener("touchstart", this.onTouchStart, listenerOptions);
+      this.element.removeEventListener("touchmove", this.onTouchMove, listenerOptions);
+      this.element.removeEventListener("touchend", this.onTouchEnd, listenerOptions);
+    }
+  };
+  var defaultEasing = (t) => Math.min(1, 1.001 - 2 ** (-10 * t));
+  var instancesRegistry = /* @__PURE__ */ new WeakMap();
+  var Lenis = class Lenis2 {
+    constructor({ wrapper = window, content = document.documentElement, eventsTarget = wrapper, smoothWheel = true, syncTouch = false, syncTouchLerp = 0.075, touchInertiaExponent = 1.7, duration, easing, lerp: lerp3 = 0.1, infinite = false, orientation = "vertical", gestureOrientation = orientation === "horizontal" ? "both" : "vertical", touchMultiplier = 1, wheelMultiplier = 1, autoResize = true, prevent, virtualScroll, overscroll = true, autoRaf = false, anchors = false, autoToggle = false, allowNestedScroll = false, __experimental__naiveDimensions = false, naiveDimensions = __experimental__naiveDimensions, stopInertiaOnNavigate = false, respectReducedMotion = true } = {}) {
+      __publicField(this, "_isScrolling", false);
+      __publicField(this, "_isStopped", false);
+      __publicField(this, "_isLocked", false);
+      __publicField(this, "_preventNextNativeScrollEvent", false);
+      __publicField(this, "_resetVelocityTimeout", null);
+      __publicField(this, "_rafId", null);
+      __publicField(this, "_isDraggingSelection", false);
+      __publicField(this, "nestedInstances", /* @__PURE__ */ new Set());
+      __publicField(this, "_nestedSweepFrame", 0);
+      __publicField(this, "_isAdopted", false);
+      __publicField(this, "reducedMotionMediaQuery", window.matchMedia("(prefers-reduced-motion: reduce)"));
+      /**
+      * Whether or not the user is touching the screen
+      */
+      __publicField(this, "isTouching");
+      /**
+      * Whether or not the device is running iOS
+      */
+      __publicField(this, "isIos");
+      /**
+      * The time in ms since the lenis instance was created
+      */
+      __publicField(this, "time", 0);
+      /**
+      * User data that will be forwarded through the scroll event
+      *
+      * @example
+      * lenis.scrollTo(100, {
+      *   userData: {
+      *     foo: 'bar'
+      *   }
+      * })
+      */
+      __publicField(this, "userData", {});
+      /**
+      * The last velocity of the scroll
+      */
+      __publicField(this, "lastVelocity", 0);
+      /**
+      * The current velocity of the scroll
+      */
+      __publicField(this, "velocity", 0);
+      /**
+      * The direction of the scroll
+      */
+      __publicField(this, "direction", 0);
+      /**
+      * The options passed to the lenis instance
+      */
+      __publicField(this, "options");
+      /**
+      * The target scroll value
+      */
+      __publicField(this, "targetScroll");
+      /**
+      * The animated scroll value
+      */
+      __publicField(this, "animatedScroll");
+      __publicField(this, "animate", new Animate());
+      __publicField(this, "emitter", new Emitter());
+      __publicField(this, "dimensions");
+      __publicField(this, "virtualScroll");
+      __publicField(this, "onScrollEnd", (e) => {
+        if (!(e instanceof CustomEvent)) {
+          if (this.isScrolling === "smooth" || this.isScrolling === false) e.stopPropagation();
+        }
+      });
+      __publicField(this, "dispatchScrollendEvent", () => {
+        this.options.wrapper.dispatchEvent(new CustomEvent("scrollend", {
+          bubbles: this.options.wrapper === window,
+          detail: { lenisScrollEnd: true }
+        }));
+      });
+      __publicField(this, "onTransitionEnd", (event) => {
+        if (event.propertyName?.includes("overflow") && event.target === this.rootElement) this.checkOverflow();
+      });
+      __publicField(this, "onClick", (event) => {
+        const linkElementsUrls = event.composedPath().filter((node) => node instanceof HTMLAnchorElement && node.href).map((element) => new URL(element.href));
+        const currentUrl = new URL(window.location.href);
+        if (this.options.anchors) {
+          const anchorElementUrl = linkElementsUrls.find((targetUrl) => currentUrl.host === targetUrl.host && currentUrl.pathname === targetUrl.pathname && targetUrl.hash);
+          if (anchorElementUrl) {
+            const options = typeof this.options.anchors === "object" && this.options.anchors ? this.options.anchors : void 0;
+            const target = decodeURIComponent(anchorElementUrl.hash);
+            this.scrollTo(target, options);
+            return;
+          }
+        }
+        if (this.options.stopInertiaOnNavigate) {
+          if (linkElementsUrls.some((targetUrl) => currentUrl.host === targetUrl.host && currentUrl.pathname !== targetUrl.pathname)) {
+            this.reset();
+            return;
+          }
+        }
+      });
+      __publicField(this, "onPointerDown", (event) => {
+        if (event.button === 1) this.reset();
+      });
+      __publicField(this, "onVirtualScroll", (data) => {
+        if (typeof this.options.virtualScroll === "function" && this.options.virtualScroll(data) === false) return;
+        const { deltaX, deltaY, event } = data;
+        this.emitter.emit("virtual-scroll", {
+          deltaX,
+          deltaY,
+          event
+        });
+        if (event.ctrlKey) return;
+        if (event.lenisStopPropagation) return;
+        const isTouch = event.type.includes("touch");
+        const isWheel = event.type.includes("wheel");
+        if (isTouch && this.isIos) {
+          if (event.type === "touchstart") this._isDraggingSelection = this.isTouchOnSelectionHandle(event);
+          if (this._isDraggingSelection) {
+            if (event.type === "touchend") this._isDraggingSelection = false;
+            return;
+          }
+        }
+        this.isTouching = event.type === "touchstart" || event.type === "touchmove";
+        const isClickOrTap = deltaX === 0 && deltaY === 0;
+        if (this.options.syncTouch && isTouch && event.type === "touchstart" && isClickOrTap && !this.isStopped && !this.isLocked) {
+          this.reset();
+          return;
+        }
+        const isUnknownGesture = this.options.gestureOrientation === "vertical" && deltaY === 0 || this.options.gestureOrientation === "horizontal" && deltaX === 0;
+        const isSmoothNested = this.options.allowNestedScroll === "smooth";
+        if (isClickOrTap) return;
+        if (isUnknownGesture && !isSmoothNested) return;
+        const gestureOrientation = Math.abs(deltaX) >= Math.abs(deltaY) ? "horizontal" : "vertical";
+        if (this._isAdopted && gestureOrientation !== (this.isHorizontal ? "horizontal" : "vertical")) return;
+        let composedPath = event.composedPath();
+        composedPath = composedPath.slice(0, composedPath.indexOf(this.rootElement));
+        const prevent = this.options.prevent;
+        const isPrevented = (node) => typeof prevent === "function" && prevent?.(node) || node.hasAttribute?.("data-lenis-prevent") || gestureOrientation === "vertical" && node.hasAttribute?.("data-lenis-prevent-vertical") || gestureOrientation === "horizontal" && node.hasAttribute?.("data-lenis-prevent-horizontal") || isTouch && node.hasAttribute?.("data-lenis-prevent-touch") || isWheel && node.hasAttribute?.("data-lenis-prevent-wheel");
+        const nestedNode = composedPath.find((node) => node instanceof HTMLElement && (isPrevented(node) || this.options.allowNestedScroll && this.hasNestedScroll(node, {
+          deltaX,
+          deltaY
+        })));
+        if (nestedNode) {
+          if (isSmoothNested && (isWheel && this.options.smoothWheel || isTouch && this.options.syncTouch) && !composedPath.slice(composedPath.indexOf(nestedNode)).some((node) => node instanceof HTMLElement && isPrevented(node)) && this.isNestedAdoptable(nestedNode)) this.adoptNestedScroller(nestedNode, data);
+          return;
+        }
+        if (isUnknownGesture) return;
+        if (this.isStopped || this.isLocked) {
+          if (event.cancelable) event.preventDefault();
+          return;
+        }
+        if (!(this.options.syncTouch && isTouch || this.options.smoothWheel && isWheel)) {
+          this.isScrolling = "native";
+          this.animate.stop();
+          this.settleNativeScrollLater();
+          event.lenisStopPropagation = true;
+          return;
+        }
+        let delta = deltaY;
+        if (this.options.gestureOrientation === "both") delta = Math.abs(deltaY) > Math.abs(deltaX) ? deltaY : deltaX;
+        else if (this.options.gestureOrientation === "horizontal") delta = deltaX;
+        if (!this.options.overscroll || this.options.infinite || this.options.wrapper !== window && this.limit > 0 && (this.animatedScroll > 0 && this.animatedScroll < this.limit || this.animatedScroll === 0 && (this._isAdopted ? delta : deltaY) > 0 || this.animatedScroll === this.limit && (this._isAdopted ? delta : deltaY) < 0)) event.lenisStopPropagation = true;
+        if (event.cancelable) event.preventDefault();
+        const isSyncTouch = isTouch && this.options.syncTouch;
+        const hasTouchInertia = isTouch && event.type === "touchend";
+        if (hasTouchInertia) delta = Math.sign(delta) * Math.abs(this.velocity) ** this.options.touchInertiaExponent;
+        this.scrollTo(this.targetScroll + delta, {
+          programmatic: false,
+          ...isSyncTouch ? { lerp: hasTouchInertia ? this.options.syncTouchLerp : 1 } : {
+            lerp: this.options.lerp,
+            duration: this.options.duration,
+            easing: this.options.easing
+          }
+        });
+      });
+      __publicField(this, "onNativeScroll", () => {
+        if (this._resetVelocityTimeout !== null) {
+          clearTimeout(this._resetVelocityTimeout);
+          this._resetVelocityTimeout = null;
+        }
+        if (this._preventNextNativeScrollEvent) {
+          this._preventNextNativeScrollEvent = false;
+          return;
+        }
+        if (this.isScrolling === false || this.isScrolling === "native") {
+          const lastScroll = this.animatedScroll;
+          this.animatedScroll = this.targetScroll = this.actualScroll;
+          this.lastVelocity = this.velocity;
+          this.velocity = this.animatedScroll - lastScroll;
+          this.direction = Math.sign(this.animatedScroll - lastScroll);
+          if (!this.isStopped) this.isScrolling = "native";
+          this.emit();
+          this.settleNativeScrollLater();
+        }
+      });
+      /**
+      * RequestAnimationFrame for lenis
+      *
+      * @param time The time in ms from an external clock like `requestAnimationFrame` or Tempus
+      */
+      __publicField(this, "raf", (time) => {
+        const deltaTime = time - (this.time || time);
+        this.time = time;
+        this.animate.advance(deltaTime * 1e-3);
+        if (this.nestedInstances.size > 0) {
+          for (const child of this.nestedInstances) child.raf(time);
+          if (++this._nestedSweepFrame >= 60) {
+            this._nestedSweepFrame = 0;
+            this.sweepNestedInstances();
+          }
+        }
+        if (this.options.autoRaf) this._rafId = requestAnimationFrame(this.raf);
+      });
+      window.lenisVersion = version;
+      if (!window.lenis) window.lenis = {};
+      window.lenis.version = version;
+      if (orientation === "horizontal") window.lenis.horizontal = true;
+      if (syncTouch === true) window.lenis.touch = true;
+      this.isIos = /(iPad|iPhone|iPod)/g.test(navigator.userAgent);
+      if (!wrapper || wrapper === document.documentElement) wrapper = window;
+      if (typeof duration === "number" && typeof easing !== "function") easing = defaultEasing;
+      else if (typeof easing === "function" && typeof duration !== "number") duration = 1;
+      this.options = {
+        wrapper,
+        content,
+        eventsTarget,
+        smoothWheel,
+        syncTouch,
+        syncTouchLerp,
+        touchInertiaExponent,
+        duration,
+        easing,
+        lerp: lerp3,
+        infinite,
+        gestureOrientation,
+        orientation,
+        touchMultiplier,
+        wheelMultiplier,
+        autoResize,
+        prevent,
+        virtualScroll,
+        overscroll,
+        autoRaf,
+        anchors,
+        autoToggle,
+        allowNestedScroll,
+        naiveDimensions,
+        stopInertiaOnNavigate,
+        respectReducedMotion
+      };
+      this.dimensions = new Dimensions(wrapper, content, { autoResize });
+      this.updateClassName();
+      this.targetScroll = this.animatedScroll = this.actualScroll;
+      this.options.wrapper.addEventListener("scroll", this.onNativeScroll);
+      this.options.wrapper.addEventListener("scrollend", this.onScrollEnd, { capture: true });
+      if (this.options.anchors || this.options.stopInertiaOnNavigate) this.options.wrapper.addEventListener("click", this.onClick);
+      this.options.wrapper.addEventListener("pointerdown", this.onPointerDown);
+      this.virtualScroll = new VirtualScroll(eventsTarget, {
+        touchMultiplier,
+        wheelMultiplier
+      });
+      this.virtualScroll.on("scroll", this.onVirtualScroll);
+      if (this.options.autoToggle) {
+        this.checkOverflow();
+        this.rootElement.addEventListener("transitionend", this.onTransitionEnd);
+      }
+      instancesRegistry.set(this.rootElement, this);
+      if (this.options.autoRaf) this._rafId = requestAnimationFrame(this.raf);
+    }
+    /**
+    * The Lenis instance mounted on `element`, created manually or adopted via
+    * `allowNestedScroll: 'smooth'`, if any
+    *
+    * @param element The wrapper element (use `document.documentElement` for the window instance)
+    */
+    static get(element) {
+      return instancesRegistry.get(element);
+    }
+    /**
+    * Destroy the lenis instance, remove all event listeners and clean up the class name
+    */
+    destroy() {
+      for (const child of this.nestedInstances) child.destroy();
+      this.nestedInstances.clear();
+      if (instancesRegistry.get(this.rootElement) === this) instancesRegistry.delete(this.rootElement);
+      this.emitter.destroy();
+      if (this._resetVelocityTimeout !== null) {
+        clearTimeout(this._resetVelocityTimeout);
+        this._resetVelocityTimeout = null;
+      }
+      this.options.wrapper.removeEventListener("scroll", this.onNativeScroll);
+      this.options.wrapper.removeEventListener("scrollend", this.onScrollEnd, { capture: true });
+      this.options.wrapper.removeEventListener("pointerdown", this.onPointerDown);
+      if (this.options.anchors || this.options.stopInertiaOnNavigate) this.options.wrapper.removeEventListener("click", this.onClick);
+      if (this.options.autoToggle) this.rootElement.removeEventListener("transitionend", this.onTransitionEnd);
+      this.virtualScroll.destroy();
+      this.dimensions.destroy();
+      this.cleanUpClassName();
+      if (this._rafId) cancelAnimationFrame(this._rafId);
+    }
+    on(event, callback) {
+      return this.emitter.on(event, callback);
+    }
+    off(event, callback) {
+      return this.emitter.off(event, callback);
+    }
+    get overflow() {
+      const property = this.isHorizontal ? "overflow-x" : "overflow-y";
+      return getComputedStyle(this.rootElement)[property];
+    }
+    checkOverflow() {
+      if (["hidden", "clip"].includes(this.overflow)) this.internalStop();
+      else this.internalStart();
+    }
+    setScroll(scroll) {
+      if (this.isHorizontal) this.options.wrapper.scrollTo({
+        left: scroll,
+        behavior: "instant"
+      });
+      else this.options.wrapper.scrollTo({
+        top: scroll,
+        behavior: "instant"
+      });
+    }
+    isTouchOnSelectionHandle(event) {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return false;
+      const touch = event.targetTouches[0] ?? event.changedTouches[0];
+      if (!touch) return false;
+      const rects = selection.getRangeAt(0).getClientRects();
+      if (rects.length === 0) return false;
+      const first = rects[0];
+      const last = rects[rects.length - 1];
+      const HANDLE_RADIUS = 40;
+      const nearStart = Math.hypot(touch.clientX - first.left, touch.clientY - first.top) <= HANDLE_RADIUS;
+      const nearEnd = Math.hypot(touch.clientX - last.right, touch.clientY - last.bottom) <= HANDLE_RADIUS;
+      return nearStart || nearEnd;
+    }
+    /**
+    * Force lenis to recalculate the dimensions
+    */
+    resize() {
+      this.sweepNestedInstances();
+      this.dimensions.resize();
+      this.animatedScroll = this.targetScroll = this.actualScroll;
+      this.emit();
+    }
+    emit() {
+      this.emitter.emit("scroll", this);
+    }
+    /**
+    * End a native scroll 400ms after the last native scroll event or
+    * non-smoothed gesture
+    */
+    settleNativeScrollLater() {
+      if (this._resetVelocityTimeout !== null) clearTimeout(this._resetVelocityTimeout);
+      this._resetVelocityTimeout = setTimeout(() => {
+        this._resetVelocityTimeout = null;
+        if (this.isScrolling === "smooth") return;
+        if (this.isScrolling === false && this.velocity === 0) return;
+        this.lastVelocity = this.velocity;
+        this.velocity = 0;
+        this.isScrolling = false;
+        this.emit();
+      }, 400);
+    }
+    reset() {
+      this.isLocked = false;
+      this.isScrolling = false;
+      this.animatedScroll = this.targetScroll = this.actualScroll;
+      this.lastVelocity = this.velocity = 0;
+      this.animate.stop();
+    }
+    /**
+    * Start lenis scroll after it has been stopped
+    */
+    start() {
+      if (!this.isStopped) return;
+      if (this.options.autoToggle) {
+        this.rootElement.style.removeProperty("overflow");
+        return;
+      }
+      this.internalStart();
+    }
+    internalStart() {
+      if (!this.isStopped) return;
+      this.reset();
+      this.isStopped = false;
+      this.emit();
+    }
+    /**
+    * Stop lenis scroll
+    */
+    stop() {
+      if (this.isStopped) return;
+      if (this.options.autoToggle) {
+        this.rootElement.style.setProperty("overflow", "clip");
+        return;
+      }
+      this.internalStop();
+    }
+    internalStop() {
+      if (this.isStopped) return;
+      this.reset();
+      this.isStopped = true;
+      this.emit();
+    }
+    /**
+    * Scroll to a target value
+    *
+    * @param target The target value to scroll to
+    * @param options The options for the scroll
+    *
+    * @example
+    * lenis.scrollTo(100, {
+    *   offset: 100,
+    *   duration: 1,
+    *   easing: (t) => 1 - Math.cos((t * Math.PI) / 2),
+    *   lerp: 0.1,
+    *   onStart: () => {
+    *     console.log('onStart')
+    *   },
+    *   onComplete: () => {
+    *     console.log('onComplete')
+    *   },
+    * })
+    */
+    scrollTo(_target, { offset = 0, immediate = false, lock = false, programmatic = true, lerp: lerp3 = programmatic ? this.options.lerp : void 0, duration = programmatic ? this.options.duration : void 0, easing = programmatic ? this.options.easing : void 0, onStart, onComplete, force = false, userData } = {}) {
+      if (this.prefersReducedMotion) {
+        if (programmatic) immediate = true;
+        else {
+          lerp3 = 1;
+          duration = void 0;
+          easing = void 0;
+        }
+      }
+      if ((this.isStopped || this.isLocked) && !force) return;
+      let target = _target;
+      let adjustedOffset = offset;
+      if (typeof target === "string" && [
+        "top",
+        "left",
+        "start",
+        "#"
+      ].includes(target)) target = 0;
+      else if (typeof target === "string" && [
+        "bottom",
+        "right",
+        "end"
+      ].includes(target)) target = this.limit;
+      else {
+        let node = null;
+        if (typeof target === "string") {
+          node = target.startsWith("#") ? document.getElementById(target.slice(1)) : document.querySelector(target);
+          if (!node) {
+            if (target === "#top") target = 0;
+            else console.warn("Lenis: Target not found", target);
+          }
+        } else if (target instanceof Element) node = target;
+        if (node) {
+          if (this.options.wrapper !== window) {
+            const wrapperRect = this.rootElement.getBoundingClientRect();
+            adjustedOffset -= this.isHorizontal ? wrapperRect.left : wrapperRect.top;
+          }
+          const rect = node.getBoundingClientRect();
+          const targetStyle = getComputedStyle(node);
+          const scrollMargin = this.isHorizontal ? Number.parseFloat(targetStyle.scrollMarginLeft) : Number.parseFloat(targetStyle.scrollMarginTop);
+          const containerStyle = getComputedStyle(this.rootElement);
+          const scrollPadding = this.isHorizontal ? Number.parseFloat(containerStyle.scrollPaddingLeft) : Number.parseFloat(containerStyle.scrollPaddingTop);
+          target = (this.isHorizontal ? rect.left : rect.top) + this.animatedScroll - (Number.isNaN(scrollMargin) ? 0 : scrollMargin) - (Number.isNaN(scrollPadding) ? 0 : scrollPadding);
+        }
+      }
+      if (typeof target !== "number") return;
+      target += adjustedOffset;
+      if (this.options.infinite) {
+        if (programmatic) {
+          this.targetScroll = this.animatedScroll = this.scroll;
+          const distance = target - this.animatedScroll;
+          if (distance > this.limit / 2) target -= this.limit;
+          else if (distance < -this.limit / 2) target += this.limit;
+        }
+      } else target = clamp2(0, target, this.limit);
+      if (target === this.targetScroll) {
+        onStart?.(this);
+        onComplete?.(this);
+        return;
+      }
+      this.userData = userData ?? {};
+      if (immediate) {
+        this.animatedScroll = this.targetScroll = target;
+        this.setScroll(this.scroll);
+        this.reset();
+        this.preventNextNativeScrollEvent();
+        this.emit();
+        onComplete?.(this);
+        this.userData = {};
+        requestAnimationFrame(() => {
+          this.dispatchScrollendEvent();
+        });
+        return;
+      }
+      if (!programmatic) this.targetScroll = target;
+      if (typeof duration === "number" && typeof easing !== "function") easing = defaultEasing;
+      else if (typeof easing === "function" && typeof duration !== "number") duration = 1;
+      this.animate.fromTo(this.animatedScroll, target, {
+        duration,
+        easing,
+        lerp: lerp3,
+        onStart: () => {
+          if (lock) this.isLocked = true;
+          this.isScrolling = "smooth";
+          onStart?.(this);
+        },
+        onUpdate: (value, completed) => {
+          this.isScrolling = "smooth";
+          this.lastVelocity = this.velocity;
+          this.velocity = value - this.animatedScroll;
+          this.direction = Math.sign(this.velocity);
+          this.animatedScroll = value;
+          this.setScroll(this.scroll);
+          if (programmatic) this.targetScroll = value;
+          if (!completed) this.emit();
+          if (completed) {
+            this.reset();
+            this.emit();
+            onComplete?.(this);
+            this.userData = {};
+            requestAnimationFrame(() => {
+              this.dispatchScrollendEvent();
+            });
+            this.preventNextNativeScrollEvent();
+          }
+        }
+      });
+    }
+    preventNextNativeScrollEvent() {
+      this._preventNextNativeScrollEvent = true;
+      requestAnimationFrame(() => {
+        this._preventNextNativeScrollEvent = false;
+      });
+    }
+    /**
+    * Destroy adopted instances whose element left the DOM. `destroy` cascades,
+    * so the adopted instances of an unmounted subtree go with it.
+    */
+    sweepNestedInstances() {
+      for (const child of this.nestedInstances) if (!child.rootElement.isConnected) {
+        this.nestedInstances.delete(child);
+        child.destroy();
+      }
+    }
+    /** Whether a nested scroller can be adopted by `allowNestedScroll: 'smooth'` */
+    isNestedAdoptable(element) {
+      if (instancesRegistry.has(element)) return false;
+      if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement || element instanceof HTMLSelectElement || element.isContentEditable) return false;
+      return true;
+    }
+    /**
+    * `allowNestedScroll: 'smooth'`: mount a Lenis instance on the nested scroller
+    * the user just scrolled, with this instance's config (including
+    * `allowNestedScroll`, so it recurses), and hand it the in-flight gesture.
+    * The child is advanced by this instance's raf and destroyed with it.
+    */
+    adoptNestedScroller(element, data) {
+      const style = getComputedStyle(element);
+      const isScrollableX = [
+        "auto",
+        "overlay",
+        "scroll"
+      ].includes(style.overflowX) && element.scrollWidth > element.clientWidth;
+      const isScrollableY = [
+        "auto",
+        "overlay",
+        "scroll"
+      ].includes(style.overflowY) && element.scrollHeight > element.clientHeight;
+      const orientation = isScrollableX && !isScrollableY ? "horizontal" : "vertical";
+      const isPageHorizontal = window.lenis?.horizontal;
+      const child = new Lenis2({
+        wrapper: element,
+        content: element.firstElementChild ?? element,
+        eventsTarget: element,
+        orientation,
+        gestureOrientation: orientation,
+        smoothWheel: this.options.smoothWheel,
+        syncTouch: this.options.syncTouch,
+        syncTouchLerp: this.options.syncTouchLerp,
+        touchInertiaExponent: this.options.touchInertiaExponent,
+        duration: this.options.duration,
+        easing: this.options.easing,
+        lerp: this.options.lerp,
+        touchMultiplier: this.options.touchMultiplier,
+        wheelMultiplier: this.options.wheelMultiplier,
+        autoResize: this.options.autoResize,
+        prevent: this.options.prevent,
+        overscroll: this.options.overscroll,
+        allowNestedScroll: this.options.allowNestedScroll,
+        naiveDimensions: this.options.naiveDimensions,
+        respectReducedMotion: this.options.respectReducedMotion,
+        infinite: false,
+        anchors: false,
+        autoToggle: false,
+        stopInertiaOnNavigate: false,
+        autoRaf: false
+      });
+      child._isAdopted = true;
+      if (window.lenis) window.lenis.horizontal = isPageHorizontal;
+      this.nestedInstances.add(child);
+      if (data.event.type.includes("touch")) {
+        child.virtualScroll.touchStart.x = this.virtualScroll.touchStart.x;
+        child.virtualScroll.touchStart.y = this.virtualScroll.touchStart.y;
+        child.virtualScroll.lastDelta.x = this.virtualScroll.lastDelta.x;
+        child.virtualScroll.lastDelta.y = this.virtualScroll.lastDelta.y;
+      }
+      child.onVirtualScroll(data);
+    }
+    hasNestedScroll(node, { deltaX, deltaY }) {
+      const time = Date.now();
+      if (!node._lenis) node._lenis = {};
+      const cache = node._lenis;
+      let hasOverflowX;
+      let hasOverflowY;
+      let isScrollableX;
+      let isScrollableY;
+      let hasOverscrollBehaviorX;
+      let hasOverscrollBehaviorY;
+      let scrollWidth;
+      let scrollHeight;
+      let clientWidth;
+      let clientHeight;
+      if (time - (cache.time ?? 0) > 2e3) {
+        cache.time = Date.now();
+        const computedStyle = window.getComputedStyle(node);
+        cache.computedStyle = computedStyle;
+        hasOverflowX = [
+          "auto",
+          "overlay",
+          "scroll"
+        ].includes(computedStyle.overflowX);
+        hasOverflowY = [
+          "auto",
+          "overlay",
+          "scroll"
+        ].includes(computedStyle.overflowY);
+        hasOverscrollBehaviorX = ["auto"].includes(computedStyle.overscrollBehaviorX);
+        hasOverscrollBehaviorY = ["auto"].includes(computedStyle.overscrollBehaviorY);
+        cache.hasOverflowX = hasOverflowX;
+        cache.hasOverflowY = hasOverflowY;
+        if (!(hasOverflowX || hasOverflowY)) return false;
+        scrollWidth = node.scrollWidth;
+        scrollHeight = node.scrollHeight;
+        clientWidth = node.clientWidth;
+        clientHeight = node.clientHeight;
+        isScrollableX = scrollWidth > clientWidth;
+        isScrollableY = scrollHeight > clientHeight;
+        cache.isScrollableX = isScrollableX;
+        cache.isScrollableY = isScrollableY;
+        cache.scrollWidth = scrollWidth;
+        cache.scrollHeight = scrollHeight;
+        cache.clientWidth = clientWidth;
+        cache.clientHeight = clientHeight;
+        cache.hasOverscrollBehaviorX = hasOverscrollBehaviorX;
+        cache.hasOverscrollBehaviorY = hasOverscrollBehaviorY;
+      } else {
+        isScrollableX = cache.isScrollableX;
+        isScrollableY = cache.isScrollableY;
+        hasOverflowX = cache.hasOverflowX;
+        hasOverflowY = cache.hasOverflowY;
+        scrollWidth = cache.scrollWidth;
+        scrollHeight = cache.scrollHeight;
+        clientWidth = cache.clientWidth;
+        clientHeight = cache.clientHeight;
+        hasOverscrollBehaviorX = cache.hasOverscrollBehaviorX;
+        hasOverscrollBehaviorY = cache.hasOverscrollBehaviorY;
+      }
+      if (!(hasOverflowX && isScrollableX || hasOverflowY && isScrollableY)) return false;
+      const orientation = Math.abs(deltaX) >= Math.abs(deltaY) ? "horizontal" : "vertical";
+      let scroll;
+      let maxScroll;
+      let delta;
+      let hasOverflow;
+      let isScrollable;
+      let hasOverscrollBehavior;
+      if (orientation === "horizontal") {
+        scroll = Math.round(node.scrollLeft);
+        maxScroll = scrollWidth - clientWidth;
+        delta = deltaX;
+        hasOverflow = hasOverflowX;
+        isScrollable = isScrollableX;
+        hasOverscrollBehavior = hasOverscrollBehaviorX;
+      } else if (orientation === "vertical") {
+        scroll = Math.round(node.scrollTop);
+        maxScroll = scrollHeight - clientHeight;
+        delta = deltaY;
+        hasOverflow = hasOverflowY;
+        isScrollable = isScrollableY;
+        hasOverscrollBehavior = hasOverscrollBehaviorY;
+      } else return false;
+      if (!hasOverscrollBehavior && (scroll >= maxScroll || scroll <= 0)) return true;
+      return (delta > 0 ? scroll < maxScroll : scroll > 0) && hasOverflow && isScrollable;
+    }
+    /**
+    * The root element on which lenis is instanced
+    */
+    get rootElement() {
+      return this.options.wrapper === window ? document.documentElement : this.options.wrapper;
+    }
+    /**
+    * The limit which is the maximum scroll value
+    */
+    get limit() {
+      if (this.options.naiveDimensions) {
+        if (this.isHorizontal) return this.rootElement.scrollWidth - this.rootElement.clientWidth;
+        return this.rootElement.scrollHeight - this.rootElement.clientHeight;
+      }
+      return this.dimensions.limit[this.isHorizontal ? "x" : "y"];
+    }
+    /**
+    * Whether or not the scroll is horizontal
+    */
+    get isHorizontal() {
+      return this.options.orientation === "horizontal";
+    }
+    /**
+    * The actual scroll value
+    */
+    get actualScroll() {
+      const wrapper = this.options.wrapper;
+      return this.isHorizontal ? wrapper.scrollX ?? wrapper.scrollLeft : wrapper.scrollY ?? wrapper.scrollTop;
+    }
+    /**
+    * The current scroll value
+    */
+    get scroll() {
+      return this.options.infinite ? modulo(this.animatedScroll, this.limit) : this.animatedScroll;
+    }
+    /**
+    * The progress of the scroll relative to the limit
+    */
+    get progress() {
+      return this.limit === 0 ? 1 : this.scroll / this.limit;
+    }
+    /**
+    * Current scroll state
+    */
+    get isScrolling() {
+      return this._isScrolling;
+    }
+    set isScrolling(value) {
+      if (this._isScrolling !== value) {
+        this._isScrolling = value;
+        this.updateClassName();
+      }
+    }
+    /**
+    * Check if lenis is stopped
+    */
+    get isStopped() {
+      return this._isStopped;
+    }
+    set isStopped(value) {
+      if (this._isStopped !== value) {
+        this._isStopped = value;
+        this.updateClassName();
+      }
+    }
+    /**
+    * Check if lenis is locked
+    */
+    get isLocked() {
+      return this._isLocked;
+    }
+    set isLocked(value) {
+      if (this._isLocked !== value) {
+        this._isLocked = value;
+        this.updateClassName();
+      }
+    }
+    /**
+    * Check if lenis is smooth scrolling
+    */
+    get isSmooth() {
+      return this.isScrolling === "smooth";
+    }
+    /**
+    * Whether the user prefers reduced motion and lenis is honoring it (see `respectReducedMotion` option)
+    */
+    get prefersReducedMotion() {
+      return this.options.respectReducedMotion && this.reducedMotionMediaQuery.matches;
+    }
+    /**
+    * The class name applied to the wrapper element
+    */
+    get className() {
+      let className = "lenis";
+      if (this.options.autoToggle) className += " lenis-autoToggle";
+      if (this.isStopped) className += " lenis-stopped";
+      if (this.isLocked) className += " lenis-locked";
+      if (this.isScrolling) className += " lenis-scrolling";
+      if (this.isScrolling === "smooth") className += " lenis-smooth";
+      return className;
+    }
+    updateClassName() {
+      this.cleanUpClassName();
+      this.className.split(" ").forEach((className) => {
+        this.rootElement.classList.add(className);
+      });
+    }
+    cleanUpClassName() {
+      for (const className of Array.from(this.rootElement.classList)) if (className === "lenis" || className.startsWith("lenis-")) this.rootElement.classList.remove(className);
+    }
+  };
+
+  // src/components/smooth.ts
+  function createSmooth() {
+    const state = { y: window.scrollY, velocity: 0 };
+    if (prefersReducedMotion) {
+      window.addEventListener("scroll", () => {
+        state.velocity = window.scrollY - state.y;
+        state.y = window.scrollY;
+      }, { passive: true });
+      return {
+        state,
+        stop: () => {
+          document.body.style.overflow = "hidden";
+        },
+        start: () => {
+          document.body.style.overflow = "";
+        },
+        scrollTo: (target, immediate) => {
+          if (typeof target === "number") window.scrollTo({ top: target, behavior: immediate ? "auto" : "smooth" });
+          else if (typeof target === "string") document.querySelector(target)?.scrollIntoView();
+          else target.scrollIntoView();
+        }
+      };
+    }
+    const lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.95 });
+    lenis.on("scroll", (e) => {
+      state.y = e.scroll;
+      state.velocity = e.velocity;
+    });
+    const raf = (time) => {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+    return {
+      state,
+      stop: () => lenis.stop(),
+      start: () => lenis.start(),
+      scrollTo: (target, immediate = false) => lenis.scrollTo(target, { immediate })
+    };
+  }
+
+  // src/components/text.ts
+  function splitChars(el) {
+    const text = el.textContent ?? "";
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    let index = 0;
+    for (const ch of text) {
+      const span = document.createElement("span");
+      if (ch === " ") {
+        span.className = "sp";
+      } else {
+        span.className = "char";
+        span.style.setProperty("--i", String(index++));
+        span.textContent = ch;
+        span.setAttribute("aria-hidden", "true");
+      }
+      el.appendChild(span);
+    }
+  }
+  function prepareSplits(root = document) {
+    for (const el of qsa("[data-split]", root)) {
+      if (el.hasAttribute("data-thin")) el.classList.add("thin");
+      splitChars(el);
+    }
+    for (const group of qsa("[data-split-lines], .section-title", root)) {
+      qsa(".split", group).forEach((line, i) => line.style.setProperty("--d", `${i * 140}ms`));
+    }
+  }
+  function createScrub(root = document) {
+    const scrubs = qsa(".scrub", root).map((el) => {
+      const label = (el.textContent ?? "").trim();
+      el.setAttribute("aria-label", label);
+      el.innerHTML = label.split(/\s+/).map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
+      return { el, words: qsa(".w", el) };
+    });
+    return {
+      update(vh) {
+        for (const { el, words } of scrubs) {
+          const r = el.getBoundingClientRect();
+          const progress = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.25), 0, 1);
+          const lit = Math.round(progress * words.length * 1.08);
+          words.forEach((w, i) => w.classList.toggle("on", i < lit));
+        }
+      }
+    };
+  }
+
+  // src/components/menu.ts
+  function initMenu(smooth2) {
+    const button = must("#menuBtn");
+    const menu = must("#menu");
+    const links = qsa(".menu__link a", menu);
+    const frames = qsa(".menu__frame", menu);
+    const nav = must(".menu__links", menu);
+    const clock = qs("[data-clock]", menu);
+    const restingIndex = Math.max(0, links.findIndex((a) => a.hasAttribute("aria-current")));
+    const showFrame = (index) => {
+      frames.forEach((frame, i) => frame.classList.toggle("is-active", i === index));
+    };
+    showFrame(restingIndex);
+    for (const link of links) {
+      const index = Number(link.dataset.index);
+      link.addEventListener("pointerenter", () => showFrame(index));
+      link.addEventListener("focus", () => showFrame(index));
+    }
+    nav.addEventListener("pointerleave", () => showFrame(restingIndex));
+    const formatter = new Intl.DateTimeFormat("en-ZA", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+      timeZone: "Africa/Johannesburg"
+    });
+    let clockTimer = 0;
+    const tick = () => {
+      if (clock) clock.textContent = formatter.format(/* @__PURE__ */ new Date());
+    };
+    const setOpen = (open, viaKeyboard = false) => {
+      document.body.classList.toggle("menu-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menu.setAttribute("aria-hidden", String(!open));
+      menu.toggleAttribute("inert", !open);
+      window.clearInterval(clockTimer);
+      if (open) {
+        smooth2.stop();
+        showFrame(restingIndex);
+        tick();
+        clockTimer = window.setInterval(tick, 15e3);
+        if (viaKeyboard) links[restingIndex]?.focus({ preventScroll: true });
+      } else {
+        smooth2.start();
+        if (menu.contains(document.activeElement)) button.focus({ preventScroll: true });
+      }
+    };
+    const isOpen = () => document.body.classList.contains("menu-open");
+    button.addEventListener("click", (e) => setOpen(!isOpen(), e.detail === 0));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) setOpen(false);
+    });
+    const here = location.pathname.split("/").pop() || "index.html";
+    menu.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href]");
+      if (link && link.getAttribute("href") === here) {
+        e.preventDefault();
+        setOpen(false);
+      }
+    });
+  }
+
+  // src/components/cursor.ts
+  function initCursor() {
+    if (!hasFinePointer) return;
+    document.documentElement.classList.add("has-cursor");
+    const root = must(".cursor");
+    const dot = must(".cursor__dot", root);
+    const ring = must(".cursor__ring", root);
+    let mx = innerWidth / 2;
+    let my = innerHeight / 2;
+    let rx = mx;
+    let ry = my;
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = `translate(${mx}px, ${my}px)`;
+    }, { passive: true });
+    const loop = () => {
+      rx = lerp(rx, mx, 0.16);
+      ry = lerp(ry, my, 0.16);
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+    document.addEventListener("mouseover", (e) => {
+      const target = e.target;
+      const view = target.closest('[data-cursor="view"]');
+      const hover = target.closest("a, button, summary, input, select, textarea, [data-cursor]");
+      root.classList.toggle("is-view", view !== null);
+      root.classList.toggle("is-hover", hover !== null && view === null);
+    });
+    document.addEventListener("mouseleave", () => {
+      root.style.opacity = "0";
+    });
+    document.addEventListener("mouseenter", () => {
+      root.style.opacity = "1";
+    });
+  }
+
+  // src/components/loader.ts
+  var VISITED_KEY = "arc-visited";
+  var NAV_KEY = "arc-nav";
+  function markInternalNavigation() {
+    sessionStorage.setItem(NAV_KEY, "1");
+  }
+  function reveal() {
+    document.documentElement.classList.add("is-ready");
+    document.body.classList.remove("is-locked");
+    document.dispatchEvent(new CustomEvent("arc:ready"));
+  }
+  async function runLoader() {
+    const loader = document.getElementById("loader");
+    if (!loader || prefersReducedMotion) {
+      loader?.classList.add("is-gone");
+      reveal();
+      return;
+    }
+    const viaLink = sessionStorage.getItem(NAV_KEY) === "1";
+    const visited = sessionStorage.getItem(VISITED_KEY) === "1";
+    sessionStorage.removeItem(NAV_KEY);
+    sessionStorage.setItem(VISITED_KEY, "1");
+    document.body.classList.add("is-locked");
+    if (viaLink) {
+      loader.classList.add("is-nav");
+      await sleep(120);
+    } else {
+      const num = must("#loaderNum", loader);
+      const bar = must("#loaderBar", loader);
+      const from = visited ? 70 : 0;
+      const duration = visited ? 700 : 2400;
+      await new Promise((resolve) => {
+        const t0 = performance.now();
+        const tick = (now) => {
+          const p = clamp((now - t0) / duration, 0, 1);
+          const value = from + (100 - from) * easeOutCubic(p);
+          num.textContent = String(Math.round(value));
+          bar.style.width = `${value}%`;
+          if (p < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+    loader.classList.add("is-done");
+    await sleep(viaLink ? 350 : 450);
+    reveal();
+    await sleep(900);
+    loader.classList.add("is-gone");
+  }
+
+  // src/components/transition.ts
+  function initPageTransitions() {
+    if (prefersReducedMotion) return;
+    document.addEventListener("click", async (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest("a[href]");
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const url = new URL(link.href, location.href);
+      const sameSite = url.origin === location.origin;
+      const samePage = url.pathname === location.pathname && url.search === location.search;
+      if (!sameSite || samePage || url.protocol.startsWith("mailto") || url.protocol.startsWith("tel")) return;
+      if (!/\.html?$|\/$/.test(url.pathname)) return;
+      e.preventDefault();
+      document.documentElement.classList.add("is-leaving");
+      markInternalNavigation();
+      await sleep(750);
+      location.href = url.href;
+    });
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) document.documentElement.classList.remove("is-leaving");
+    });
+  }
+
+  // src/components/motion.ts
+  var REVEAL_SELECTOR = "[data-split-lines], [data-reveal], .panel, .svc, .section-title, .pcard, .stat, .step, .row, .gallery, .firm, .craft__item";
+  function createReveals() {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
+    );
+    for (const el of qsa("[data-reveal]")) {
+      const siblings = qsa("[data-reveal]", el.parentElement ?? document);
+      el.style.setProperty("--d", `${Math.min(siblings.indexOf(el), 6) * 0.1}s`);
+    }
+    return {
+      observe(root = document) {
+        for (const el of qsa(REVEAL_SELECTOR, root)) {
+          if (!el.classList.contains("in-view")) io.observe(el);
+        }
+      }
+    };
+  }
+  function initCounters() {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          io.unobserve(el);
+          const end = Number(el.dataset.count ?? 0);
+          const suffix = el.dataset.suffix ?? "";
+          const t0 = performance.now();
+          const tick = (now) => {
+            const p = clamp((now - t0) / 1800, 0, 1);
+            el.textContent = String(Math.round(end * easeOutCubic(p))) + (p === 1 ? suffix : "");
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.6 }
+    );
+    qsa("[data-count]").forEach((el) => io.observe(el));
+  }
+  function initMagnetic() {
+    if (!hasFinePointer || prefersReducedMotion) return;
+    for (const el of qsa("[data-magnetic]")) {
+      el.addEventListener("mousemove", (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * 0.25;
+        const y = (e.clientY - (r.top + r.height / 2)) * 0.35;
+        el.style.transition = "transform .2s ease-out";
+        el.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      el.addEventListener("mouseleave", () => {
+        el.style.transition = "transform .8s cubic-bezier(.19, 1, .22, 1)";
+        el.style.transform = "";
+      });
+    }
+  }
+  function initHeroPointer() {
+    const hero = qs(".hero");
+    if (!hero || !hasFinePointer || prefersReducedMotion) return;
+    hero.addEventListener("mousemove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", String(((e.clientX - r.left) / r.width - 0.5) * 2));
+      hero.style.setProperty("--my", String(((e.clientY - r.top) / r.height - 0.5) * 2));
+    }, { passive: true });
+  }
+  function createMarquees() {
+    return qsa(".band__track").map((track) => {
+      track.innerHTML += track.innerHTML;
+      let x = 0;
+      return (velocity) => {
+        const half = track.scrollWidth / 2;
+        x -= 0.6 + Math.abs(velocity) * 0.18;
+        if (x <= -half) x += half;
+        const skew = clamp(velocity * -0.25, -8, 8);
+        track.style.transform = `translate3d(${x}px, 0, 0) skewX(${skew}deg)`;
+      };
+    });
+  }
+  function createMotion(smooth2) {
+    const targets = [];
+    const scrub = createScrub();
+    const marquees = createMarquees();
+    const progress = qs(".progress span");
+    let lastY = -1;
+    let smoothVelocity = 0;
+    const add = (el, speed = Number(el.dataset.parallax) || 0.1) => {
+      targets.push({ el, speed });
+    };
+    qsa("[data-parallax]").forEach((el) => add(el));
+    const frame = () => {
+      const vh = innerHeight;
+      const y = smooth2.state.y;
+      smoothVelocity = lerp(smoothVelocity, smooth2.state.velocity, 0.12);
+      if (y !== lastY) {
+        lastY = y;
+        const max = document.documentElement.scrollHeight - vh;
+        if (progress) progress.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1) : 0})`;
+        for (const { el, speed } of targets) {
+          const host = el.parentElement;
+          if (!host) continue;
+          const r = host.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          const offset = r.top + r.height / 2 - vh / 2;
+          el.style.transform = `translate3d(0, ${(-offset * speed).toFixed(1)}px, 0)`;
+        }
+        scrub.update(vh);
+      }
+      if (!prefersReducedMotion) marquees.forEach((tick) => tick(smoothVelocity));
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+    return { add };
+  }
+
+  // src/components/quotes.ts
+  var INTERVAL_MS = 7e3;
+  function initQuotes() {
+    const stage = qs("[data-quotes]");
+    const nav = qs("[data-quotes-nav]");
+    if (!stage || !nav) return;
+    const slides = qsa(".quote", stage);
+    if (slides.length < 2) return;
+    const dots = slides.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "quotes__dot";
+      dot.setAttribute("aria-label", `Show testimonial ${i + 1}`);
+      dot.addEventListener("click", () => {
+        show(i);
+        restart();
+      });
+      nav.appendChild(dot);
+      return dot;
+    });
+    let current = 0;
+    let timer = 0;
+    let paused = false;
+    let visible = false;
+    function show(index) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === current);
+        if (i === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+    function stop() {
+      window.clearInterval(timer);
+      timer = 0;
+    }
+    function restart() {
+      stop();
+      if (prefersReducedMotion || paused || !visible) return;
+      timer = window.setInterval(() => show(current + 1), INTERVAL_MS);
+    }
+    stage.addEventListener("pointerenter", () => {
+      paused = true;
+      restart();
+    });
+    stage.addEventListener("pointerleave", () => {
+      paused = false;
+      restart();
+    });
+    new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      restart();
+    }, { threshold: 0.3 }).observe(stage);
+    show(0);
+  }
+
+  // src/components/topbar.ts
+  var DARK_SURFACES = ".hero, .page-hero, .proj-hero, .cta, .footer, .next, .firm__box, .menu, .loader";
+  function initTopbarTone() {
+    const bar = qs(".topbar");
+    if (!bar) return;
+    const items = Array.from(bar.children);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      for (const item of items) {
+        const r = item.getBoundingClientRect();
+        const under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((el) => !bar.contains(el));
+        item.classList.toggle("on-dark", !!under?.closest(DARK_SURFACES) || !under);
+      }
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+    document.addEventListener("arc:ready", queue, { once: true });
+    new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    queue();
+  }
+
+  // src/components/plans.ts
+  var SELF = document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : "";
+  var HOUSE_URL = SELF ? new URL(`house.js${new URL(SELF).search}`, SELF).href : "assets/js/house.js";
+  function loadHouse() {
+    return new Promise((resolve, reject) => {
+      if (window.ArcHouse) {
+        resolve(window.ArcHouse);
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = HOUSE_URL;
+      script.async = true;
+      script.onload = () => window.ArcHouse ? resolve(window.ArcHouse) : reject(new Error("house.js did not register"));
+      script.onerror = () => reject(new Error("house.js failed to load"));
+      document.head.appendChild(script);
+    });
+  }
+  var TILT = 52;
+  var TURN = -38;
+  var ORBIT_Z = 34;
+  var ORBIT_X = 10;
+  var SHRINK = 0.2;
+  var smooth = (t) => t * t * (3 - 2 * t);
+  var pointerDriven = () => innerWidth > 900 && matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
+  function initPlanHover() {
+    const section = qs(".firm");
+    const stage = qs(".firm__stage");
+    const model = qs(".firm__model");
+    const flatPlan = qs(".firm__sheet");
+    if (!section || !stage || !model || !flatPlan || prefersReducedMotion) return;
+    let scene = null;
+    let stageWidth = stage.getBoundingClientRect().width;
+    new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      stageWidth = entry.contentRect.width;
+      scene?.resize(stageWidth);
+    }).observe(stage);
+    const loader = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        loader.disconnect();
+        loadHouse().then((api) => {
+          scene = api.create();
+          stage.appendChild(scene.canvas);
+          scene.resize(stageWidth);
+          kick();
+        }).catch((err) => {
+          scene = null;
+          console.warn("[northpoint] 3D house unavailable:", err);
+        });
+      },
+      { rootMargin: "600px 0px" }
+    );
+    loader.observe(section);
+    let rise = 0;
+    let targetRise = 0;
+    let x = 0;
+    let y = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let raf = 0;
+    let onScreen = false;
+    const render = (now = performance.now()) => {
+      if (!pointerDriven()) {
+        targetRise = onScreen ? 1 : 0;
+        targetX = onScreen ? Math.sin(now / 2600) * 0.9 : 0;
+        targetY = onScreen ? Math.cos(now / 3400) * 0.35 : 0;
+      }
+      rise = lerp(rise, targetRise, 0.06);
+      x = lerp(x, targetX, 0.08);
+      y = lerp(y, targetY, 0.08);
+      const e = smooth(clamp(rise, 0, 1));
+      const tilt = e * (TILT - y * ORBIT_X);
+      const turn = -1.2 * (1 - e) + e * (TURN + x * ORBIT_Z);
+      const scale = 1 - e * SHRINK;
+      stage.style.setProperty("--p", e.toFixed(4));
+      stage.style.setProperty("--ax", `${tilt.toFixed(3)}deg`);
+      stage.style.setProperty("--az", `${turn.toFixed(3)}deg`);
+      stage.style.setProperty("--sc", scale.toFixed(4));
+      flatPlan.style.opacity = (1 - e * 0.97).toFixed(3);
+      stage.classList.toggle("is-3d", e > 0.05);
+      try {
+        scene?.render({ rise: e, tiltDeg: tilt, turnDeg: turn, scale });
+      } catch (err) {
+        scene?.dispose();
+        scene = null;
+        console.warn("[northpoint] 3D house stopped:", err);
+      }
+      const settled = !(onScreen && !pointerDriven()) && Math.abs(rise - targetRise) < 8e-4 && Math.abs(x - targetX) < 1e-3 && Math.abs(y - targetY) < 1e-3;
+      raf = settled ? 0 : requestAnimationFrame(render);
+    };
+    function kick() {
+      if (!raf) raf = requestAnimationFrame(render);
+    }
+    new IntersectionObserver(
+      ([entry]) => {
+        onScreen = !!entry && entry.isIntersecting;
+        kick();
+      },
+      { threshold: 0.45 }
+    ).observe(stage);
+    addEventListener("resize", kick);
+    section.addEventListener("pointermove", (e) => {
+      if (!pointerDriven()) return;
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      const over = Math.abs(nx) <= 1.05 && Math.abs(ny) <= 1.1;
+      targetRise = over ? 1 : 0;
+      targetX = over ? clamp(nx, -1, 1) : 0;
+      targetY = over ? clamp(ny, -1, 1) : 0;
+      kick();
+    });
+    section.addEventListener("pointerleave", () => {
+      if (!pointerDriven()) return;
+      targetRise = 0;
+      targetX = 0;
+      targetY = 0;
+      kick();
+    });
+  }
+
+  // src/data/projects.ts
+  var SEEDS = [
+    {
+      slug: "ridgeview-apartments",
+      name: "Ridgeview Apartments",
+      category: "residential",
+      service: "Design | Construction | Property Development",
+      period: "2022",
+      image: "ridgeview-apartments.jpg",
+      description: "A three-storey apartment building where every unit opens onto a deep, shaded balcony. Steel V-columns and stone-clad piers give the facade its rhythm, with parking and a landscaped sculpture court at the entrance."
+    },
+    {
+      slug: "house-mokoena",
+      name: "House Mokoena",
+      category: "residential",
+      service: "Design | Construction",
+      period: "2024",
+      image: "house-mokoena.jpg",
+      description: "A family home organised around light and a courtyard of mature trees. Timber cladding softens a strict black volume, while a cantilevered upper floor shades the glazing below."
+    },
+    {
+      slug: "minerva-offices",
+      name: "Minerva Offices",
+      category: "commercial",
+      service: "Design | Construction | Property Management",
+      period: "2024",
+      image: "minerva-offices.jpg",
+      description: "A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face."
+    },
+    {
+      slug: "villa-nandoni",
+      name: "Villa Nandoni",
+      category: "residential",
+      service: "Design | Construction",
+      period: "2023",
+      image: "villa-nandoni.jpg",
+      description: "A sculptural white villa of stacked cubes, stepped to catch breezes and frame the garden. Thick walls and deep reveals keep the interior cool without mechanical help."
+    },
+    {
+      slug: "house-phalane",
+      name: "House Phalane",
+      category: "residential",
+      service: "Design | Construction",
+      period: "2023",
+      image: "house-phalane.jpg",
+      description: "A contemporary home that opens fully to its landscaped garden. Simple materials, a calm palette and a carefully proportioned roofline give it a quiet presence on the street."
+    },
+    {
+      slug: "arcade-retail",
+      name: "Arcade Retail Hub",
+      category: "commercial",
+      service: "Design | Property Development | Property Management",
+      period: "2022",
+      image: "arcade-retail.jpg",
+      description: "A retail hub whose angular form makes it a landmark on a busy intersection. Shopfronts, signage zones and circulation were designed together so the building reads as one gesture."
+    }
+  ];
+  var PROJECTS = SEEDS.map((seed) => ({
+    ...seed,
+    gallery: [1, 2, 3].map((n) => `${seed.slug}-${n}.jpg`)
+  }));
+  function findProject(slug) {
+    const index = Math.max(0, PROJECTS.findIndex((p) => p.slug === slug));
+    const project = PROJECTS[index];
+    const next = PROJECTS[(index + 1) % PROJECTS.length];
+    return { project, next };
+  }
+
+  // src/pages/work.ts
+  var card = (p, i) => html`
+  <a class="pcard" href="project.html?p=${p.slug}" data-category="${p.category}" data-cursor="view">
+    <div class="pcard__img"><img src="assets/img/${p.image}" alt="${p.name}" loading="lazy" decoding="async"></div>
     <div class="pcard__meta">
-      <div><h3>${e.name}</h3><p>${e.service.split(" | ").slice(0,2).join(" | ")}</p></div>
-      <span>0${t+1}</span>
+      <div><h3>${p.name}</h3><p>${p.service.split(" | ").slice(0, 2).join(" | ")}</p></div>
+      <span>0${i + 1}</span>
     </div>
-  </a>`;function Et(e=3){let t=b("#picks");t&&(t.innerHTML=R.slice(e,e+3).map((i,s)=>bt(i,e+s)).join(""))}function Lt(){let e=b("#workGrid");if(!e)return;e.innerHTML=R.map(bt).join("");let t=S(".chip");for(let i of t)i.addEventListener("click",()=>{let s=i.dataset.filter??"all";t.forEach(o=>{o.classList.toggle("is-active",o===i),o.setAttribute("aria-selected",String(o===i))});for(let o of S(".pcard",e)){let n=s!=="all"&&o.dataset.category!==s;o.classList.toggle("is-hidden",n),n||o.classList.add("in-view")}})}function Tt(){let e=b("#project");if(!e)return;let{project:t,next:i}=St(new URLSearchParams(location.search).get("p"));document.title=`${t.name} | Northpoint Consultants`,e.innerHTML=_`
+  </a>`;
+  function initPicks(featured = 3) {
+    const host = qs("#picks");
+    if (!host) return;
+    host.innerHTML = PROJECTS.slice(featured, featured + 3).map((p, i) => card(p, featured + i)).join("");
+  }
+  function initWork() {
+    const grid = qs("#workGrid");
+    if (!grid) return;
+    grid.innerHTML = PROJECTS.map(card).join("");
+    const chips = qsa(".chip");
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        const filter = chip.dataset.filter ?? "all";
+        chips.forEach((c) => {
+          c.classList.toggle("is-active", c === chip);
+          c.setAttribute("aria-selected", String(c === chip));
+        });
+        for (const card2 of qsa(".pcard", grid)) {
+          const hide = filter !== "all" && card2.dataset.category !== filter;
+          card2.classList.toggle("is-hidden", hide);
+          if (!hide) card2.classList.add("in-view");
+        }
+      });
+    }
+  }
+
+  // src/pages/project.ts
+  function initProject() {
+    const host = qs("#project");
+    if (!host) return;
+    const { project, next } = findProject(new URLSearchParams(location.search).get("p"));
+    document.title = `${project.name} | Northpoint Consultants`;
+    host.innerHTML = html`
     <section class="proj-hero">
-      <img src="assets/img/${t.image}" alt="${t.name}" data-parallax="0.12">
-      <h1 data-split-lines><span class="split" id="projTitle">${t.name}</span></h1>
+      <img src="assets/img/${project.image}" alt="${project.name}" data-parallax="0.12">
+      <h1 data-split-lines><span class="split" id="projTitle">${project.name}</span></h1>
     </section>
     <section class="meta">
-      <div><h6>Client</h6><p>${t.name}</p></div>
-      <div><h6>Service</h6><p>${t.service.replace(/ \| /g,"<br>")}</p></div>
-      <div><h6>Period</h6><p>${t.period}</p></div>
-      <div class="desc-wrap"><h6>The brief</h6><p class="desc">${t.description}</p></div>
+      <div><h6>Client</h6><p>${project.name}</p></div>
+      <div><h6>Service</h6><p>${project.service.replace(/ \| /g, "<br>")}</p></div>
+      <div><h6>Period</h6><p>${project.period}</p></div>
+      <div class="desc-wrap"><h6>The brief</h6><p class="desc">${project.description}</p></div>
     </section>
     <section class="gallery">
-      <figure><img src="assets/img/${t.gallery[0]}" alt="${t.name}, view 1" loading="lazy"></figure>
-      <figure><img src="assets/img/${t.gallery[1]}" alt="${t.name}, view 2" loading="lazy"></figure>
-      <figure class="wide"><img src="assets/img/${t.gallery[2]}" alt="${t.name}, view 3" loading="lazy"></figure>
+      <figure><img src="assets/img/${project.gallery[0]}" alt="${project.name}, view 1" loading="lazy"></figure>
+      <figure><img src="assets/img/${project.gallery[1]}" alt="${project.name}, view 2" loading="lazy"></figure>
+      <figure class="wide"><img src="assets/img/${project.gallery[2]}" alt="${project.name}, view 3" loading="lazy"></figure>
     </section>
-    <a class="next" href="project.html?p=${i.slug}" data-cursor="view">
+    <a class="next" href="project.html?p=${next.slug}" data-cursor="view">
       <small>Next project</small>
-      <h2>${i.name}</h2>
-    </a>`,q(E("#projTitle",e));let s=E(".proj-hero h1",e);B(()=>s.classList.add("in-view"))}var se="info@northpointconsultants.co.za",oe=e=>/^\S+@\S+\.\S+$/.test(e);function xt(){let e=b("#contactForm"),t=b("#formNote");if(!e||!t)return;let i=S("input[required], textarea[required]",e);e.addEventListener("submit",s=>{s.preventDefault();let o=!0;for(let a of i){let u=!a.value.trim()||a.type==="email"&&!oe(a.value);a.classList.toggle("is-invalid",u),u&&(o=!1)}if(!o){t.textContent="Please complete the highlighted fields.";return}let n=new FormData(e),h=encodeURIComponent(`Project enquiry: ${String(n.get("type"))}`),d=encodeURIComponent(`Name: ${String(n.get("name"))}
-Email: ${String(n.get("email"))}
+      <h2>${next.name}</h2>
+    </a>`;
+    splitChars(must("#projTitle", host));
+    const title = must(".proj-hero h1", host);
+    whenReady(() => title.classList.add("in-view"));
+  }
 
-${String(n.get("msg"))}`);location.href=`mailto:${se}?subject=${h}&body=${d}`,t.textContent="Thank you. Your email app should open with your enquiry.",e.reset()});for(let s of i)s.addEventListener("input",()=>s.classList.remove("is-invalid"))}function ne(){let e=document.body.dataset.page??"home";U(e,document.body.dataset.cta!=="false"),Lt(),Et(),Tt(),xt(),st();let t=it();t.stop(),nt(t),rt(),wt(),mt(),ft(),pt(),gt(),yt(),dt(),vt(t);let i=ut();document.addEventListener("arc:ready",()=>{t.start(),i.observe()},{once:!0}),E("#toTop").addEventListener("click",()=>t.scrollTo(0)),ht()}ne();})();
+  // src/pages/contact.ts
+  var CONTACT_EMAIL = "info@northpointconsultants.co.za";
+  var isEmail = (value) => /^\S+@\S+\.\S+$/.test(value);
+  function initContact() {
+    const form = qs("#contactForm");
+    const note = qs("#formNote");
+    if (!form || !note) return;
+    const required = qsa("input[required], textarea[required]", form);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let valid = true;
+      for (const field of required) {
+        const bad = !field.value.trim() || field.type === "email" && !isEmail(field.value);
+        field.classList.toggle("is-invalid", bad);
+        if (bad) valid = false;
+      }
+      if (!valid) {
+        note.textContent = "Please complete the highlighted fields.";
+        return;
+      }
+      const data = new FormData(form);
+      const subject = encodeURIComponent(`Project enquiry: ${String(data.get("type"))}`);
+      const body = encodeURIComponent(
+        `Name: ${String(data.get("name"))}
+Email: ${String(data.get("email"))}
+
+${String(data.get("msg"))}`
+      );
+      location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      note.textContent = "Thank you. Your email app should open with your enquiry.";
+      form.reset();
+    });
+    for (const field of required) field.addEventListener("input", () => field.classList.remove("is-invalid"));
+  }
+
+  // src/main.ts
+  function boot() {
+    const page = document.body.dataset.page ?? "home";
+    mountShell(page, document.body.dataset.cta !== "false");
+    initWork();
+    initPicks();
+    initProject();
+    initContact();
+    prepareSplits();
+    const smooth2 = createSmooth();
+    smooth2.stop();
+    initMenu(smooth2);
+    initCursor();
+    initTopbarTone();
+    initMagnetic();
+    initHeroPointer();
+    initCounters();
+    initQuotes();
+    initPlanHover();
+    initPageTransitions();
+    createMotion(smooth2);
+    const reveals = createReveals();
+    document.addEventListener("arc:ready", () => {
+      smooth2.start();
+      reveals.observe();
+    }, { once: true });
+    must("#toTop").addEventListener("click", () => smooth2.scrollTo(0));
+    void runLoader();
+  }
+  boot();
+})();
 //# sourceMappingURL=main.js.map
