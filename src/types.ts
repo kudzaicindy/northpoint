@@ -2,15 +2,27 @@ export type PageId = 'home' | 'work' | 'about' | 'services' | 'contact';
 
 export type Category = 'residential' | 'commercial';
 
+export type ProjectStatus = 'Complete' | 'Under Construction';
+
+export interface ProjectJourney {
+  /** Architectural floor-plan drawing (SVG or image). */
+  readonly plan: string;
+  /** 3D visualisation / render. */
+  readonly model: string;
+  /** Finished photo, or latest render when still under construction. */
+  readonly outcome: string;
+}
+
 export interface Project {
   readonly slug: string;
   readonly name: string;
   readonly category: Category;
   readonly service: string;
-  readonly period: string;
+  readonly location: string;
+  readonly status: ProjectStatus;
   readonly image: string;
-  /** Three supporting images shown on the project page. */
-  readonly gallery: readonly [string, string, string];
+  /** Plan → 3D → Outcome demo stages. */
+  readonly journey: ProjectJourney;
   readonly description: string;
 }
 

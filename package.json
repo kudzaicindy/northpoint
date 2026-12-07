@@ -2,7 +2,7 @@
   "name": "northpoint-consultants",
   "version": "1.0.0",
   "private": true,
-  "description": "Northpoint Consultants: design, construction, property development and property management website.",
+  "description": "North Point Consultants: architectural practice website. Driven by design excellence.",
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",

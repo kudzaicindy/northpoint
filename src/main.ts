@@ -14,7 +14,6 @@ import { initPlanHover } from './components/plans';
 import { initPicks, initWork } from './pages/work';
 import { initProject } from './pages/project';
 import { initContact } from './pages/contact';
-
 function boot(): void {
   const page = (document.body.dataset.page ?? 'home') as PageId;
 

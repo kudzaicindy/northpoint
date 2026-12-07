@@ -3,8 +3,7 @@
 //   node scripts/build.mjs --watch    rebuild on change
 //   node scripts/build.mjs --serve    also start the preview server
 //
-// Two bundles: assets/js/main.js (the whole site) and assets/js/house.js (the
-// three.js model on the Firm section, fetched on demand because of its size).
+// Bundles: assets/js/main.js (site) and house.js (Firm apartment WebGL).
 import * as esbuild from 'esbuild';
 import { serve } from './serve.mjs';
 
@@ -13,7 +12,10 @@ const withServer = process.argv.includes('--serve');
 
 /** @type {esbuild.BuildOptions} */
 const options = {
-  entryPoints: { main: 'src/main.ts', house: 'src/house/index.ts' },
+  entryPoints: {
+    main: 'src/main.ts',
+    house: 'src/house/index.ts',
+  },
   outdir: 'assets/js',
   bundle: true,
   format: 'iife',

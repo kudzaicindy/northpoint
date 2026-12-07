@@ -271,6 +271,58 @@ export function pavers(seed: number): CanvasTexture {
   });
 }
 
+/** Stacked stone cladding blocks (Arlington pier, etc.). */
+export function stone(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    ctx.fillStyle = '#8a8e94';
+    ctx.fillRect(0, 0, size, size);
+    const rows = 10;
+    const h = size / rows;
+    for (let r = 0; r < rows; r++) {
+      let x = r % 2 ? -h * 0.4 : 0;
+      while (x < size) {
+        const w = h * (1.4 + rand() * 1.1);
+        const tone = 120 + rand() * 50;
+        ctx.fillStyle = `rgb(${tone},${tone + 2},${tone + 6})`;
+        ctx.fillRect(x + 1, r * h + 1, w - 2, h - 2);
+        ctx.strokeStyle = 'rgba(40,42,46,.45)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(x + 1, r * h + 1, w - 2, h - 2);
+        x += w;
+      }
+    }
+    grain(ctx, size, 18, rand);
+  });
+}
+
+/** Interlocking cobble driveway (light / mid / charcoal diamonds). */
+export function cobble(seed: number): CanvasTexture {
+  return make((ctx, size) => {
+    const rand = rng(seed);
+    ctx.fillStyle = '#6e7278';
+    ctx.fillRect(0, 0, size, size);
+    const step = size / 16;
+    for (let y = -1; y < 18; y++) {
+      for (let x = -1; x < 18; x++) {
+        const cx = x * step + (y % 2 ? step / 2 : 0);
+        const cy = y * step;
+        const v = rand();
+        const c = v < 0.33 ? 210 : v < 0.66 ? 150 : 70;
+        ctx.fillStyle = `rgb(${c},${c + 2},${c + 4})`;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - step * 0.42);
+        ctx.lineTo(cx + step * 0.42, cy);
+        ctx.lineTo(cx, cy + step * 0.42);
+        ctx.lineTo(cx - step * 0.42, cy);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+    grain(ctx, size, 12, rand);
+  });
+}
+
 /** Dark grey marble with pale veins, used for the feature piers. */
 export function marble(seed: number): CanvasTexture {
   return make((ctx, size) => {

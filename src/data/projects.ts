@@ -1,74 +1,87 @@
-import type { Category, Project } from '../types';
+import type { Category, Project, ProjectJourney } from '../types';
 
-type ProjectSeed = Omit<Project, 'gallery'>;
+type ProjectSeed = Omit<Project, 'journey'>;
 
 const SEEDS: readonly ProjectSeed[] = [
   {
-    slug: 'ridgeview-apartments',
-    name: 'Ridgeview Apartments',
-    category: 'residential',
-    service: 'Design | Construction | Property Development',
-    period: '2022',
-    image: 'ridgeview-apartments.jpg',
-    description:
-      'A three-storey apartment building where every unit opens onto a deep, shaded balcony. Steel V-columns and stone-clad piers give the facade its rhythm, with parking and a landscaped sculpture court at the entrance.',
-  },
-  {
-    slug: 'house-mokoena',
-    name: 'House Mokoena',
-    category: 'residential',
-    service: 'Design | Construction',
-    period: '2024',
-    image: 'house-mokoena.jpg',
-    description:
-      'A family home organised around light and a courtyard of mature trees. Timber cladding softens a strict black volume, while a cantilevered upper floor shades the glazing below.',
-  },
-  {
-    slug: 'minerva-offices',
-    name: 'Minerva Offices',
+    slug: 'turf-warehouse',
+    name: 'Turf Warehouse',
     category: 'commercial',
-    service: 'Design | Construction | Property Management',
-    period: '2024',
-    image: 'minerva-offices.jpg',
+    service: 'Architectural Design',
+    location: 'Harare',
+    status: 'Under Construction',
+    image: 'turf-warehouse.jpg',
     description:
-      'A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face.',
+      'An agile building that is multi-faceted, it is a warehouse that has offices on the first floor to house the administrative arm of the company. The building combines the fundamentals of office and industrial design to come up with a hybrid building that showcases both these facets. The facade for the administrative arm showcases modern architectural principles through the use of glass and recessed surfaces. The warehouse arm takes use of portal frames to make a functional industrial area. This building when completed will show a flexible approach to industrial and office design.',
   },
   {
-    slug: 'villa-nandoni',
-    name: 'Villa Nandoni',
-    category: 'residential',
-    service: 'Design | Construction',
-    period: '2023',
-    image: 'villa-nandoni.jpg',
-    description:
-      'A sculptural white villa of stacked cubes, stepped to catch breezes and frame the garden. Thick walls and deep reveals keep the interior cool without mechanical help.',
-  },
-  {
-    slug: 'house-phalane',
-    name: 'House Phalane',
-    category: 'residential',
-    service: 'Design | Construction',
-    period: '2023',
-    image: 'house-phalane.jpg',
-    description:
-      'A contemporary home that opens fully to its landscaped garden. Simple materials, a calm palette and a carefully proportioned roofline give it a quiet presence on the street.',
-  },
-  {
-    slug: 'arcade-retail',
-    name: 'Arcade Retail Hub',
+    slug: 'nash-paints-hq',
+    name: 'Nash Paints HQ',
     category: 'commercial',
-    service: 'Design | Property Development | Property Management',
-    period: '2022',
-    image: 'arcade-retail.jpg',
+    service: 'Architectural Design',
+    location: 'Graniteside, Harare',
+    status: 'Complete',
+    image: 'nash-paints-hq.jpg',
     description:
-      'A retail hub whose angular form makes it a landmark on a busy intersection. Shopfronts, signage zones and circulation were designed together so the building reads as one gesture.',
+      'The project provided a facelift to the architectural fabric of Graniteside industrial area. The Nash Paints Headquarters set a precedence in the industrial area on how to facelift an existing building and give it elements that transcended it into modern times.',
+  },
+  {
+    slug: 'arlington-residence',
+    name: 'Arlington Private Residence',
+    category: 'residential',
+    service: 'Architectural Design',
+    location: 'Harare',
+    status: 'Complete',
+    image: 'arlington-residence.jpg',
+    description:
+      'The aim of the design was to achieve a modern family home. The house inspired by the H plan allows the setup to be split into two wings and the center of the house allows the merger of space in the interior. The exterior architectural build allows light in whilst the use of white and timber cladding allows the house to have an array of saturated colors.',
+  },
+  {
+    slug: 'nash-furnishers',
+    name: 'Nash Furnishers',
+    category: 'commercial',
+    service: 'Architectural Design',
+    location: 'Simon Mazorodze, Harare',
+    status: 'Under Construction',
+    image: 'nash-furnishers.jpg',
+    description:
+      'Located along Simon Mazorodze, this building is set to become a part of the architectural fabric that welcomes people who are coming from the South of the capital. The main purpose of the building is to be a showroom for furniture hence the facades have a huge composition of glass. The showroom will be showcasing the catalog furniture that will be in stock hence the necessity for high volumes of light. The facade, however, is also punctuated by grey solid elements which give the showroom some character.',
+  },
+  {
+    slug: 'borrowdale-residence',
+    name: 'Borrowdale Private Residence',
+    category: 'residential',
+    service: 'Architectural Design',
+    location: 'Borrowdale, Harare',
+    status: 'Complete',
+    image: 'borrowdale-residence.jpg',
+    description:
+      'Located in the lustrous residential suburb of Borrowdale the Mutarisi residence is the epitome of design elegance. Built on top of a hill, the house presented a design challenge that we managed to tackle successfully. Sitting on 10000 square metres of land, the house has a combination of indoor and outdoor spaces that interact with each other well. The lounges tend to open up into the outdoor spaces giving views of the hill whilst also allowing for the easy hosting of functions.',
+  },
+  {
+    slug: 'chisi-mall',
+    name: 'Chisi Mall',
+    category: 'commercial',
+    service: 'Architectural Design',
+    location: 'Chisipite, Harare',
+    status: 'Under Construction',
+    image: 'chisi-mall.jpg',
+    description:
+      'The mall is located in close proximity to the Chisipite shops. It is set to redefine and reinvigorate the urban space of Chisipite Shopping center. Equipped with state-of-the-art architectural elements, it pushes the bounds of architectural design in Harare. The mall is set to reserve space for the flea market in one wing and the other wing is set to accommodate traditional shops and restaurants.',
   },
 ];
 
-/** Gallery files follow the `<slug>-1.jpg … <slug>-3.jpg` naming convention. */
+function journeyFor(slug: string): ProjectJourney {
+  return {
+    plan: `${slug}-plan.svg`,
+    model: `${slug}-3d.jpg`,
+    outcome: `${slug}-outcome.jpg`,
+  };
+}
+
 export const PROJECTS: readonly Project[] = SEEDS.map((seed) => ({
   ...seed,
-  gallery: [1, 2, 3].map((n) => `${seed.slug}-${n}.jpg`) as unknown as Project['gallery'],
+  journey: journeyFor(seed.slug),
 }));
 
 export const CATEGORY_LABELS: Record<Category | 'all', string> = {

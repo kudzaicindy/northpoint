@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Arlington Private Residence floor plan">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c4a8ae" stroke-width="1"/>
+    </pattern>
+    <pattern id="deck" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10h10" stroke="#c4a8ae" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="700" fill="#f4f1ee"/>
+  <rect x="28" y="28" width="944" height="644" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  <rect x="34" y="34" width="932" height="632" fill="none" stroke="#650f28" stroke-width="0.5"/>
+
+  <rect x="70" y="110" width="860" height="480" fill="url(#deck)" stroke="none"/>
+  <rect x="70" y="200" width="160" height="220" fill="#f4f1ee" stroke="#650f28" stroke-width="2.4"/>
+  <rect x="78" y="208" width="144" height="204" fill="none" stroke="#650f28" stroke-width="1"/>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M100 200h50" stroke-width="3.2"/>
+    <path d="M100 197h50M100 203h50" stroke-width="0.7"/>
+  </g>
+  <path d="M95 420h110" stroke="#650f28" stroke-width="3" fill="none"/>
+  <text x="150" y="310" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">GARAGE</text>
+  <rect x="230" y="160" width="280" height="300" fill="#f4f1ee" stroke="#650f28" stroke-width="2.4"/>
+  <rect x="238" y="168" width="264" height="284" fill="none" stroke="#650f28" stroke-width="1"/>
+  <path d="M230 300h280" fill="none" stroke="#650f28" stroke-width="1.4"/>
+  <path d="M370 160v140" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M270 160h80" stroke-width="3.2"/>
+    <path d="M270 157h80M270 163h80" stroke-width="0.7"/>
+  </g>
+  <g fill="none" stroke="#650f28">
+    <path d="M400 160h70" stroke-width="3.2"/>
+    <path d="M400 157h70M400 163h70" stroke-width="0.7"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M230 200v60" stroke-width="3.2"/>
+    <path d="M227 200v60M233 200v60" stroke-width="0.7"/>
+  </g>
+  <g fill="none" stroke="#650f28">
+    <path d="M510 340v70" stroke-width="3.2"/>
+    <path d="M507 340v70M513 340v70" stroke-width="0.7"/>
+  </g>
+  <rect x="250" y="200" width="100" height="38" fill="none" stroke="#650f28" stroke-width="1"/>
+  <rect x="280" y="250" width="50" height="30" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="300" y="280" text-anchor="middle" font-size="11" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">LIVING</text>
+  <text x="440" y="230" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">DINING</text>
+  <rect x="400" y="200" width="80" height="45" fill="none" stroke="#650f28" stroke-width="1"/>
+  <rect x="250" y="308" width="100" height="40" fill="none" stroke="#650f28" stroke-width="1"/>
+  <rect x="250" y="360" width="40" height="70" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="320" y="400" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">KITCHEN</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M370 300h36"/>
+    <path d="M370 300a36 36 0 0 1 36 36" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="510" y="250" width="100" height="120" fill="#f4f1ee" stroke="#650f28" stroke-width="2.4"/>
+  <rect x="518" y="258" width="84" height="104" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1"/>
+  <text x="560" y="315" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">GALLERY</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M510 290v32"/>
+    <path d="M510 290a32 32 0 0 0 32 32" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M610 290v32"/>
+    <path d="M610 290a32 32 0 0 1 -32 32" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="610" y="160" width="320" height="300" fill="#f4f1ee" stroke="#650f28" stroke-width="2.4"/>
+  <rect x="618" y="168" width="304" height="284" fill="none" stroke="#650f28" stroke-width="1"/>
+  <path d="M610 300h320M770 160v300" fill="none" stroke="#650f28" stroke-width="1.3"/>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M650 160h70" stroke-width="3.2"/>
+    <path d="M650 157h70M650 163h70" stroke-width="0.7"/>
+  </g>
+  <g fill="none" stroke="#650f28">
+    <path d="M820 160h70" stroke-width="3.2"/>
+    <path d="M820 157h70M820 163h70" stroke-width="0.7"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M930 200v60" stroke-width="3.2"/>
+    <path d="M927 200v60M933 200v60" stroke-width="0.7"/>
+  </g>
+  <g fill="none" stroke="#650f28">
+    <path d="M930 360v50" stroke-width="3.2"/>
+    <path d="M927 360v50M933 360v50" stroke-width="0.7"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="640" y="185" width="70" height="90"/>
+    <rect x="646" y="191" width="58" height="18"/>
+  </g>
+  <text x="700" y="270" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">BED 01</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="800" y="185" width="70" height="90"/>
+    <rect x="806" y="191" width="58" height="18"/>
+  </g>
+  <text x="860" y="270" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">BED 02</text>
+  <rect x="630" y="320" width="120" height="120" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1.2"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="650" y="340" width="28" height="18"/>
+    <circle cx="664" cy="376" r="10"/>
+    <rect x="686" y="340" width="22" height="40"/>
+  </g>
+  <text x="690" y="420" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">WC</text>
+  <rect x="790" y="320" width="120" height="120" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1.2"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="810" y="340" width="28" height="18"/>
+    <circle cx="824" cy="376" r="10"/>
+    <rect x="846" y="340" width="22" height="40"/>
+  </g>
+  <text x="850" y="420" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">EN-SUITE</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M670 300h30"/>
+    <path d="M670 300a30 30 0 0 1 30 30" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M830 300h30"/>
+    <path d="M830 300a30 30 0 0 1 30 30" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="460" y="390" width="50" height="90" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1.2"/>
+<path d="M460 402.85714285714283h50" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M460 415.7142857142857h50" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M460 428.57142857142856h50" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M460 441.42857142857144h50" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M460 454.2857142857143h50" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M460 467.1428571428571h50" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M480.0 404l5 -8 5 8" fill="none" stroke="#650f28" stroke-width="1.1"/>
+  <text x="485" y="500" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">UP</text>
+  <rect x="230" y="470" width="280" height="100" fill="url(#deck)" stroke="#650f28" stroke-width="1.2"/>
+  <text x="370" y="530" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">COVERED PATIO</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="0.7">
+    <path d="M230 134v12M510 134v12M230 140h280"/>
+  </g>
+  <text x="370.0" y="132" text-anchor="middle" font-size="9" fill="#8a6a72" font-family="Montserrat, Arial, sans-serif">9800</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="0.7">
+    <path d="M610 134v12M930 134v12M610 140h320"/>
+  </g>
+  <text x="770.0" y="132" text-anchor="middle" font-size="9" fill="#8a6a72" font-family="Montserrat, Arial, sans-serif">11200</text>
+
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="34" y="612" width="932" height="54"/>
+    <path d="M220 612v54M520 612v54M760 612v54M880 612v54"/>
+  </g>
+  <g fill="#650f28" font-family="Montserrat, Arial, sans-serif">
+    <text x="42" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">PROJECT</text>
+    <text x="42" y="652" font-size="13" letter-spacing="1.5" font-weight="600">ARLINGTON RESIDENCE</text>
+    <text x="232" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">DRAWING</text>
+    <text x="232" y="652" font-size="12" letter-spacing="1.2">GROUND FLOOR PLAN</text>
+    <text x="532" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">SCALE</text>
+    <text x="532" y="652" font-size="12" letter-spacing="1">1 : 100</text>
+    <text x="772" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">DATE</text>
+    <text x="772" y="652" font-size="12">2024</text>
+    <text x="900" y="640" font-size="11" letter-spacing="2">N</text>
+  </g>
+  <g fill="none" stroke="#650f28" stroke-width="1.3">
+    <path d="M922 650l0 -22M912 638l10 -10 10 10"/>
+  </g>
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <path d="M60 90h120"/>
+    <path d="M60 86v8M120 86v8M180 86v8"/>
+    <rect x="60" y="88" width="30" height="4" fill="#650f28" stroke="none"/>
+    <rect x="120" y="88" width="30" height="4" fill="#650f28" stroke="none"/>
+  </g>
+  <g fill="#8a6a72" font-family="Montserrat, Arial, sans-serif" font-size="9" letter-spacing="1">
+    <text x="60" y="82">0</text>
+    <text x="112" y="82">5</text>
+    <text x="172" y="82">10m</text>
+  </g>
+</svg>

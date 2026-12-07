@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Chisi Mall floor plan">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c4a8ae" stroke-width="1"/>
+    </pattern>
+    <pattern id="deck" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10h10" stroke="#c4a8ae" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="700" fill="#f4f1ee"/>
+  <rect x="28" y="28" width="944" height="644" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  <rect x="34" y="34" width="932" height="632" fill="none" stroke="#650f28" stroke-width="0.5"/>
+
+  <rect x="60" y="160" width="260" height="380" fill="#f4f1ee" stroke="#650f28" stroke-width="2.4"/>
+  <path d="M60 280h260M60 400h260M190 160v360" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  <text x="125" y="230" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">UNIT A</text>
+  <text x="255" y="230" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">UNIT B</text>
+  <text x="125" y="350" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">UNIT C</text>
+  <text x="255" y="350" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">CAFE</text>
+  <text x="170" y="480" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">FLEA MARKET</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M100 540h36"/>
+    <path d="M100 540a36 36 0 0 1 36 36" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M220 540h36"/>
+    <path d="M220 540a36 36 0 0 1 36 36" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="320" y="160" width="160" height="380" fill="rgba(101,15,40,0.11)" stroke="#650f28" stroke-width="2.4"/>
+  <text x="400" y="280" text-anchor="middle" font-size="12" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">MALL</text>
+  <text x="400" y="305" text-anchor="middle" font-size="12" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">SPINE</text>
+  <rect x="360" y="360" width="80" height="110" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1.2"/>
+<path d="M370.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M380.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M390.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M400.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M410.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M420.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M430.0 360v110" fill="none" stroke="#650f28" stroke-width="0.8"/>
+  <text x="400" y="500" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">VERTICAL CIRC.</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M320 240v40"/>
+    <path d="M320 240a40 40 0 0 0 40 40" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M480 240v40"/>
+    <path d="M480 240a40 40 0 0 1 -40 40" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="480" y="160" width="460" height="380" fill="#f4f1ee" stroke="#650f28" stroke-width="2.4"/>
+  <path d="M480 280h460M480 400h460M630 160v360M780 160v240" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  <text x="555" y="230" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">SHOP 01</text>
+  <text x="705" y="230" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">SHOP 02</text>
+  <text x="870" y="230" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">SHOP 03</text>
+  <text x="555" y="350" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">RESTAURANT</text>
+  <text x="705" y="350" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">RETAIL</text>
+  <text x="700" y="480" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">SERVICES / BACK OF HOUSE</text>
+  <rect x="500" y="420" width="200" height="100" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="520" y="440" width="28" height="18"/>
+    <circle cx="534" cy="476" r="10"/>
+    <rect x="556" y="440" width="22" height="40"/>
+  </g>
+  <text x="620" y="490" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">PUBLIC W.C.</text>
+  <rect x="60" y="110" width="880" height="40" fill="url(#deck)" stroke="#650f28" stroke-width="1"/>
+  <text x="500" y="135" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">CANOPY  ·  DROP-OFF</text>
+  <path d="M100 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M150 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M200 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M250 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M300 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M350 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M400 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M450 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M500 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M550 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M600 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M650 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M700 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M750 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M800 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/><path d="M850 560v20" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="0.7">
+    <path d="M60 89v12M940 89v12M60 95h880"/>
+  </g>
+  <text x="500.0" y="87" text-anchor="middle" font-size="9" fill="#8a6a72" font-family="Montserrat, Arial, sans-serif">48000</text>
+
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="34" y="612" width="932" height="54"/>
+    <path d="M220 612v54M520 612v54M760 612v54M880 612v54"/>
+  </g>
+  <g fill="#650f28" font-family="Montserrat, Arial, sans-serif">
+    <text x="42" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">PROJECT</text>
+    <text x="42" y="652" font-size="13" letter-spacing="1.5" font-weight="600">CHISI MALL</text>
+    <text x="232" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">DRAWING</text>
+    <text x="232" y="652" font-size="12" letter-spacing="1.2">GROUND FLOOR PLAN</text>
+    <text x="532" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">SCALE</text>
+    <text x="532" y="652" font-size="12" letter-spacing="1">1 : 250</text>
+    <text x="772" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">DATE</text>
+    <text x="772" y="652" font-size="12">2024</text>
+    <text x="900" y="640" font-size="11" letter-spacing="2">N</text>
+  </g>
+  <g fill="none" stroke="#650f28" stroke-width="1.3">
+    <path d="M922 650l0 -22M912 638l10 -10 10 10"/>
+  </g>
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <path d="M60 90h120"/>
+    <path d="M60 86v8M120 86v8M180 86v8"/>
+    <rect x="60" y="88" width="30" height="4" fill="#650f28" stroke="none"/>
+    <rect x="120" y="88" width="30" height="4" fill="#650f28" stroke="none"/>
+  </g>
+  <g fill="#8a6a72" font-family="Montserrat, Arial, sans-serif" font-size="9" letter-spacing="1">
+    <text x="60" y="82">0</text>
+    <text x="112" y="82">5</text>
+    <text x="172" y="82">10m</text>
+  </g>
+</svg>

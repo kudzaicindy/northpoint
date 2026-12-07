@@ -33,7 +33,7 @@ export function initMenu(smooth: Smooth): void {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
-    timeZone: 'Africa/Johannesburg',
+    timeZone: 'Africa/Harare',
   });
   let clockTimer = 0;
   const tick = (): void => {

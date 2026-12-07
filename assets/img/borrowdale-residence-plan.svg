@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" role="img" aria-label="Borrowdale Private Residence floor plan">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#c4a8ae" stroke-width="1"/>
+    </pattern>
+    <pattern id="deck" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10h10" stroke="#c4a8ae" stroke-width="0.7"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="700" fill="#f4f1ee"/>
+  <rect x="28" y="28" width="944" height="644" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  <rect x="34" y="34" width="932" height="632" fill="none" stroke="#650f28" stroke-width="0.5"/>
+
+  <rect x="60" y="120" width="880" height="460" fill="url(#hatch)" stroke="none"/>
+  <rect x="180" y="150" width="520" height="340" fill="#f4f1ee" stroke="#650f28" stroke-width="2.6"/>
+  <rect x="190" y="160" width="500" height="320" fill="none" stroke="#650f28" stroke-width="1"/>
+  <rect x="360" y="150" width="160" height="90" fill="rgba(101,15,40,0.11)" stroke="#650f28" stroke-width="1.4"/>
+  <text x="440" y="205" text-anchor="middle" font-size="11" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">FOYER</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M420 240h40"/>
+    <path d="M420 240a40 40 0 0 1 40 40" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <path d="M180 300h520M340 240v260M520 240v260" fill="none" stroke="#650f28" stroke-width="1.3"/>
+  <rect x="200" y="260" width="110" height="42" fill="none" stroke="#650f28" stroke-width="1"/>
+  <rect x="230" y="320" width="55" height="35" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="260" y="380" text-anchor="middle" font-size="11" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">LOUNGE</text>
+  <rect x="360" y="310" width="120" height="40" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="440" y="370" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">FAMILY</text>
+  <rect x="560" y="270" width="90" height="50" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="605" y="345" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">DINING</text>
+  <rect x="540" y="400" width="140" height="70" fill="none" stroke="#650f28" stroke-width="1"/>
+  <rect x="540" y="400" width="30" height="70" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="620" y="445" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">KITCHEN</text>
+  <rect x="60" y="200" width="120" height="200" fill="#f4f1ee" stroke="#650f28" stroke-width="2.2"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="75" y="220" width="60" height="85"/>
+    <rect x="81" y="226" width="48" height="18"/>
+  </g>
+  <text x="120" y="340" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">BED 03</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M180 260v32"/>
+    <path d="M180 292a32 32 0 0 1 32 -32" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="700" y="180" width="200" height="260" fill="#f4f1ee" stroke="#650f28" stroke-width="2.2"/>
+  <path d="M700 320h200" fill="none" stroke="#650f28" stroke-width="1.2"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="740" y="200" width="80" height="100"/>
+    <rect x="746" y="206" width="68" height="18"/>
+  </g>
+  <text x="800" y="290" text-anchor="middle" font-size="11" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">MASTER</text>
+  <rect x="720" y="340" width="80" height="80" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1"/>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="735" y="350" width="28" height="18"/>
+    <circle cx="749" cy="386" r="10"/>
+    <rect x="771" y="350" width="22" height="40"/>
+  </g>
+  <text x="760" y="430" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">EN-SUITE</text>
+  <rect x="820" y="340" width="60" height="80" fill="none" stroke="#650f28" stroke-width="1"/>
+  <text x="850" y="390" text-anchor="middle" font-size="9" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">DRESS</text>
+  
+  <g fill="none" stroke="#650f28" stroke-width="1.2">
+    <path d="M700 250v36"/>
+    <path d="M700 250a36 36 0 0 0 36 36" stroke-width="0.9" stroke-dasharray="2 2"/>
+  </g>
+  <rect x="80" y="440" width="200" height="120" fill="#f4f1ee" stroke="#650f28" stroke-width="2.2"/>
+  <path d="M100 560h70M190 560h70" stroke="#650f28" stroke-width="3" fill="none"/>
+  <text x="180" y="510" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">TRIPLE GARAGE</text>
+  <rect x="720" y="460" width="200" height="100" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1.3"/>
+  <rect x="740" y="480" width="120" height="55" fill="#d5e8f2" stroke="#650f28" stroke-width="1"/>
+  <text x="800" y="515" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">POOL</text>
+  <rect x="340" y="490" width="200" height="70" fill="url(#deck)" stroke="#650f28" stroke-width="1.2"/>
+  <text x="440" y="535" text-anchor="middle" font-size="10" letter-spacing="1.6" fill="#650f28" font-family="Montserrat, Arial, sans-serif">TERRACE</text>
+  <rect x="300" y="400" width="40" height="80" fill="rgba(101,15,40,0.05)" stroke="#650f28" stroke-width="1.2"/>
+<path d="M300 413.3333333333333h40" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M300 426.6666666666667h40" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M300 440.0h40" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M300 453.3333333333333h40" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M300 466.6666666666667h40" fill="none" stroke="#650f28" stroke-width="0.8"/>
+<path d="M315.0 414l5 -8 5 8" fill="none" stroke="#650f28" stroke-width="1.1"/>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M220 150h80" stroke-width="3.2"/>
+    <path d="M220 147h80M220 153h80" stroke-width="0.7"/>
+  </g>
+  <g fill="none" stroke="#650f28">
+    <path d="M560 150h80" stroke-width="3.2"/>
+    <path d="M560 147h80M560 153h80" stroke-width="0.7"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28">
+    <path d="M180 340v70" stroke-width="3.2"/>
+    <path d="M177 340v70M183 340v70" stroke-width="0.7"/>
+  </g>
+  <g fill="none" stroke="#650f28">
+    <path d="M700 200v70" stroke-width="3.2"/>
+    <path d="M697 200v70M703 200v70" stroke-width="0.7"/>
+  </g>
+  
+  <g fill="none" stroke="#650f28" stroke-width="0.7">
+    <path d="M180 124v12M700 124v12M180 130h520"/>
+  </g>
+  <text x="440.0" y="122" text-anchor="middle" font-size="9" fill="#8a6a72" font-family="Montserrat, Arial, sans-serif">18500</text>
+
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <rect x="34" y="612" width="932" height="54"/>
+    <path d="M220 612v54M520 612v54M760 612v54M880 612v54"/>
+  </g>
+  <g fill="#650f28" font-family="Montserrat, Arial, sans-serif">
+    <text x="42" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">PROJECT</text>
+    <text x="42" y="652" font-size="13" letter-spacing="1.5" font-weight="600">BORROWDALE RESIDENCE</text>
+    <text x="232" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">DRAWING</text>
+    <text x="232" y="652" font-size="12" letter-spacing="1.2">GROUND FLOOR PLAN</text>
+    <text x="532" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">SCALE</text>
+    <text x="532" y="652" font-size="12" letter-spacing="1">1 : 150</text>
+    <text x="772" y="632" font-size="9" letter-spacing="2" fill="#8a6a72">DATE</text>
+    <text x="772" y="652" font-size="12">2024</text>
+    <text x="900" y="640" font-size="11" letter-spacing="2">N</text>
+  </g>
+  <g fill="none" stroke="#650f28" stroke-width="1.3">
+    <path d="M922 650l0 -22M912 638l10 -10 10 10"/>
+  </g>
+  <g fill="none" stroke="#650f28" stroke-width="1">
+    <path d="M60 90h120"/>
+    <path d="M60 86v8M120 86v8M180 86v8"/>
+    <rect x="60" y="88" width="30" height="4" fill="#650f28" stroke="none"/>
+    <rect x="120" y="88" width="30" height="4" fill="#650f28" stroke="none"/>
+  </g>
+  <g fill="#8a6a72" font-family="Montserrat, Arial, sans-serif" font-size="9" letter-spacing="1">
+    <text x="60" y="82">0</text>
+    <text x="112" y="82">5</text>
+    <text x="172" y="82">10m</text>
+  </g>
+</svg>

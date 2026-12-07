@@ -8514,8 +8514,8 @@
      * @param {Box3} box - The box to intersect.
      * @return {boolean} Whether this triangle intersects with the given box or not.
      */
-    intersectsBox(box2) {
-      return box2.intersectsTriangle(this);
+    intersectsBox(box3) {
+      return box3.intersectsTriangle(this);
     }
     /**
      * Returns the closest point on the triangle to the given point.
@@ -8692,9 +8692,9 @@
      * @param {Box3} box - The box to copy.
      * @return {Box3} A reference to this bounding box.
      */
-    copy(box2) {
-      this.min.copy(box2.min);
-      this.max.copy(box2.max);
+    copy(box3) {
+      this.min.copy(box3.min);
+      this.max.copy(box3.max);
       return this;
     }
     /**
@@ -8837,8 +8837,8 @@
      * @param {Box3} box - The bounding box to test.
      * @return {boolean} Whether the bounding box contains the given bounding box or not.
      */
-    containsBox(box2) {
-      return this.min.x <= box2.min.x && box2.max.x <= this.max.x && this.min.y <= box2.min.y && box2.max.y <= this.max.y && this.min.z <= box2.min.z && box2.max.z <= this.max.z;
+    containsBox(box3) {
+      return this.min.x <= box3.min.x && box3.max.x <= this.max.x && this.min.y <= box3.min.y && box3.max.y <= this.max.y && this.min.z <= box3.min.z && box3.max.z <= this.max.z;
     }
     /**
      * Returns a point as a proportion of this box's width, height and depth.
@@ -8860,8 +8860,8 @@
      * @param {Box3} box - The bounding box to test.
      * @return {boolean} Whether the given bounding box intersects with this bounding box.
      */
-    intersectsBox(box2) {
-      return box2.max.x >= this.min.x && box2.min.x <= this.max.x && box2.max.y >= this.min.y && box2.min.y <= this.max.y && box2.max.z >= this.min.z && box2.min.z <= this.max.z;
+    intersectsBox(box3) {
+      return box3.max.x >= this.min.x && box3.min.x <= this.max.x && box3.max.y >= this.min.y && box3.min.y <= this.max.y && box3.max.z >= this.min.z && box3.min.z <= this.max.z;
     }
     /**
      * Returns `true` if the given bounding sphere intersects with this bounding box.
@@ -9006,9 +9006,9 @@
      * @param {Box3} box - The bounding box to intersect with.
      * @return {Box3} A reference to this bounding box.
      */
-    intersect(box2) {
-      this.min.max(box2.min);
-      this.max.min(box2.max);
+    intersect(box3) {
+      this.min.max(box3.min);
+      this.max.min(box3.max);
       if (this.isEmpty()) this.makeEmpty();
       return this;
     }
@@ -9020,9 +9020,9 @@
      * @param {Box3} box - The bounding box that will be unioned with this instance.
      * @return {Box3} A reference to this bounding box.
      */
-    union(box2) {
-      this.min.min(box2.min);
-      this.max.max(box2.max);
+    union(box3) {
+      this.min.min(box3.min);
+      this.max.max(box3.max);
       return this;
     }
     /**
@@ -9062,8 +9062,8 @@
      * @param {Box3} box - The box to test for equality.
      * @return {boolean} Whether this bounding box is equal with the given one.
      */
-    equals(box2) {
-      return box2.min.equals(this.min) && box2.max.equals(this.max);
+    equals(box3) {
+      return box3.min.equals(this.min) && box3.max.equals(this.max);
     }
     /**
      * Returns a serialized structure of the bounding box.
@@ -9716,8 +9716,8 @@
      * @param {Box3} box - The box to test.
      * @return {boolean} Whether this sphere intersects with the given box or not.
      */
-    intersectsBox(box2) {
-      return box2.intersectsSphere(this);
+    intersectsBox(box3) {
+      return box3.intersectsSphere(this);
     }
     /**
      * Returns `true` if this sphere intersects with the given plane.
@@ -10810,8 +10810,8 @@
      * @param {Box3} box - The bounding box to test.
      * @return {boolean} Whether the given bounding box intersects with the plane or not.
      */
-    intersectsBox(box2) {
-      return box2.intersectsPlane(this);
+    intersectsBox(box3) {
+      return box3.intersectsPlane(this);
     }
     /**
      * Returns `true` if the given bounding sphere intersects with the plane.
@@ -11755,33 +11755,33 @@
      * @param {Vector3} target - The target vector that is used to store the method's result.
      * @return {?Vector3} The intersection point.
      */
-    intersectBox(box2, target) {
+    intersectBox(box3, target) {
       let tmin, tmax, tymin, tymax, tzmin, tzmax;
       const invdirx = 1 / this.direction.x, invdiry = 1 / this.direction.y, invdirz = 1 / this.direction.z;
       const origin = this.origin;
       if (invdirx >= 0) {
-        tmin = (box2.min.x - origin.x) * invdirx;
-        tmax = (box2.max.x - origin.x) * invdirx;
+        tmin = (box3.min.x - origin.x) * invdirx;
+        tmax = (box3.max.x - origin.x) * invdirx;
       } else {
-        tmin = (box2.max.x - origin.x) * invdirx;
-        tmax = (box2.min.x - origin.x) * invdirx;
+        tmin = (box3.max.x - origin.x) * invdirx;
+        tmax = (box3.min.x - origin.x) * invdirx;
       }
       if (invdiry >= 0) {
-        tymin = (box2.min.y - origin.y) * invdiry;
-        tymax = (box2.max.y - origin.y) * invdiry;
+        tymin = (box3.min.y - origin.y) * invdiry;
+        tymax = (box3.max.y - origin.y) * invdiry;
       } else {
-        tymin = (box2.max.y - origin.y) * invdiry;
-        tymax = (box2.min.y - origin.y) * invdiry;
+        tymin = (box3.max.y - origin.y) * invdiry;
+        tymax = (box3.min.y - origin.y) * invdiry;
       }
       if (tmin > tymax || tymin > tmax) return null;
       if (tymin > tmin || isNaN(tmin)) tmin = tymin;
       if (tymax < tmax || isNaN(tmax)) tmax = tymax;
       if (invdirz >= 0) {
-        tzmin = (box2.min.z - origin.z) * invdirz;
-        tzmax = (box2.max.z - origin.z) * invdirz;
+        tzmin = (box3.min.z - origin.z) * invdirz;
+        tzmax = (box3.max.z - origin.z) * invdirz;
       } else {
-        tzmin = (box2.max.z - origin.z) * invdirz;
-        tzmax = (box2.min.z - origin.z) * invdirz;
+        tzmin = (box3.max.z - origin.z) * invdirz;
+        tzmax = (box3.min.z - origin.z) * invdirz;
       }
       if (tmin > tzmax || tzmin > tmax) return null;
       if (tzmin > tmin || tmin !== tmin) tmin = tzmin;
@@ -11795,8 +11795,8 @@
      * @param {Box3} box - The box to intersect.
      * @return {boolean} Whether this ray intersects with the given box or not.
      */
-    intersectsBox(box2) {
-      return this.intersectBox(box2, _vector$7) !== null;
+    intersectsBox(box3) {
+      return this.intersectBox(box3, _vector$7) !== null;
     }
     /**
      * Intersects this ray with the given triangle, returning the intersection
@@ -11816,7 +11816,7 @@
       const dy = direction.y;
       const dz = direction.z;
       const aox = a.x - origin.x, aoy = a.y - origin.y, aoz = a.z - origin.z;
-      const box2 = b.x - origin.x, boy = b.y - origin.y, boz = b.z - origin.z;
+      const box3 = b.x - origin.x, boy = b.y - origin.y, boz = b.z - origin.z;
       const cox = c.x - origin.x, coy = c.y - origin.y, coz = c.z - origin.z;
       const adx = Math.abs(dx), ady = Math.abs(dy), adz = Math.abs(dz);
       let dkx, dky, dkz;
@@ -11824,7 +11824,7 @@
       if (adx >= ady && adx >= adz) {
         dkz = dx;
         akz = aox;
-        bkz = box2;
+        bkz = box3;
         ckz = cox;
         if (dx >= 0) {
           dkx = dy;
@@ -11856,7 +11856,7 @@
           akx = aoz;
           aky = aox;
           bkx = boz;
-          bky = box2;
+          bky = box3;
           ckx = coz;
           cky = cox;
         } else {
@@ -11864,7 +11864,7 @@
           dky = dz;
           akx = aox;
           aky = aoz;
-          bkx = box2;
+          bkx = box3;
           bky = boz;
           ckx = cox;
           cky = coz;
@@ -11879,7 +11879,7 @@
           dky = dy;
           akx = aox;
           aky = aoy;
-          bkx = box2;
+          bkx = box3;
           bky = boy;
           ckx = cox;
           cky = coy;
@@ -11889,7 +11889,7 @@
           akx = aoy;
           aky = aox;
           bkx = boy;
-          bky = box2;
+          bky = box3;
           ckx = coy;
           cky = cox;
         }
@@ -12679,13 +12679,13 @@
      * @param {Box3} box - The bounding box to test.
      * @return {boolean} Whether the bounding box is intersecting this frustum or not.
      */
-    intersectsBox(box2) {
+    intersectsBox(box3) {
       const planes = this.planes;
       for (let i = 0; i < 6; i++) {
         const plane = planes[i];
-        _vector$6.x = plane.normal.x > 0 ? box2.max.x : box2.min.x;
-        _vector$6.y = plane.normal.y > 0 ? box2.max.y : box2.min.y;
-        _vector$6.z = plane.normal.z > 0 ? box2.max.z : box2.min.z;
+        _vector$6.x = plane.normal.x > 0 ? box3.max.x : box3.min.x;
+        _vector$6.y = plane.normal.y > 0 ? box3.max.y : box3.min.y;
+        _vector$6.z = plane.normal.z > 0 ? box3.max.z : box3.min.z;
         if (plane.distanceToPoint(_vector$6) < 0) {
           return false;
         }
@@ -12807,10 +12807,10 @@
      * @param {Box3} box - The bounding box to test.
      * @return {boolean} Whether the box is visible in any camera.
      */
-    intersectsBox(box2) {
+    intersectsBox(box3) {
       const frustums = this._frustums;
       for (let i = 0; i < this._count; i++) {
-        if (frustums[i].intersectsBox(box2)) return true;
+        if (frustums[i].intersectsBox(box3)) return true;
       }
       return false;
     }
@@ -30980,7 +30980,7 @@ void main() {
       this.attributes.uv = geometry2.attributes.uv;
       const position = new Vector3();
       const normal = new Vector3();
-      const box2 = new Vector3(width, height, depth).divideScalar(2).subScalar(radius);
+      const box3 = new Vector3(width, height, depth).divideScalar(2).subScalar(radius);
       const positions = this.attributes.position.array;
       const normals = this.attributes.normal.array;
       const uvs = this.attributes.uv.array;
@@ -30994,9 +30994,9 @@ void main() {
         normal.y -= Math.sign(normal.y) * halfSegmentSize;
         normal.z -= Math.sign(normal.z) * halfSegmentSize;
         normal.normalize();
-        positions[i + 0] = box2.x * Math.sign(position.x) + normal.x * radius;
-        positions[i + 1] = box2.y * Math.sign(position.y) + normal.y * radius;
-        positions[i + 2] = box2.z * Math.sign(position.z) + normal.z * radius;
+        positions[i + 0] = box3.x * Math.sign(position.x) + normal.x * radius;
+        positions[i + 1] = box3.y * Math.sign(position.y) + normal.y * radius;
+        positions[i + 2] = box3.z * Math.sign(position.z) + normal.z * radius;
         normals[i + 0] = normal.x;
         normals[i + 1] = normal.y;
         normals[i + 2] = normal.z;
@@ -31314,6 +31314,76 @@ void main() {
     }
     ctx.putImageData(img, 0, 0);
   }
+  function shade(hex, amount) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = (v) => Math.min(255, Math.max(0, Math.round(v + amount)));
+    return `rgb(${c(n >> 16)},${c(n >> 8 & 255)},${c(n & 255)})`;
+  }
+  function planks(base, rows, seed, gap = "rgba(30,18,8,.55)") {
+    return make((ctx, size) => {
+      const rand = rng(seed);
+      const h = size / rows;
+      for (let r = 0; r < rows; r++) {
+        let x = -rand() * size * 0.5;
+        while (x < size) {
+          const len = size * (0.5 + rand() * 0.5);
+          ctx.fillStyle = shade(base, (rand() - 0.5) * 34);
+          ctx.fillRect(x, r * h, len, h);
+          for (let g = 0; g < 14; g++) {
+            ctx.strokeStyle = `rgba(60,36,14,${0.05 + rand() * 0.09})`;
+            ctx.lineWidth = 0.6 + rand() * 1.2;
+            const y = r * h + rand() * h;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.bezierCurveTo(x + len * 0.3, y + (rand() - 0.5) * 4, x + len * 0.7, y + (rand() - 0.5) * 4, x + len, y);
+            ctx.stroke();
+          }
+          ctx.fillStyle = gap;
+          ctx.fillRect(x, r * h, 1.5, h);
+          x += len;
+        }
+        ctx.fillStyle = gap;
+        ctx.fillRect(0, r * h, size, 1.5);
+      }
+      grain(ctx, size, 10, rand);
+    });
+  }
+  function tiles(base, count, seed, grout = "#b9b6ae") {
+    return make((ctx, size) => {
+      const rand = rng(seed);
+      const s = size / count;
+      ctx.fillStyle = grout;
+      ctx.fillRect(0, 0, size, size);
+      for (let y = 0; y < count; y++) {
+        for (let x = 0; x < count; x++) {
+          const g = ctx.createLinearGradient(x * s, y * s, (x + 1) * s, (y + 1) * s);
+          const t = (rand() - 0.5) * 12;
+          g.addColorStop(0, shade(base, t + 6));
+          g.addColorStop(1, shade(base, t - 6));
+          ctx.fillStyle = g;
+          ctx.fillRect(x * s + 1.5, y * s + 1.5, s - 3, s - 3);
+        }
+      }
+      grain(ctx, size, 8, rand);
+    });
+  }
+  function concrete(base, seed) {
+    return make((ctx, size) => {
+      const rand = rng(seed);
+      ctx.fillStyle = base;
+      ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 160; i++) {
+        ctx.fillStyle = `rgba(${rand() > 0.5 ? "255,255,255" : "40,40,40"},${0.03 + rand() * 0.05})`;
+        ctx.beginPath();
+        ctx.arc(rand() * size, rand() * size, 14 + rand() * 50, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.strokeStyle = "rgba(0,0,0,.18)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(0, 0, size, size);
+      grain(ctx, size, 16, rand);
+    });
+  }
   function grass(seed) {
     return make((ctx, size) => {
       const rand = rng(seed);
@@ -31350,6 +31420,20 @@ void main() {
         ctx.fill();
       }
       grain(ctx, size, 10, rand);
+    });
+  }
+  function asphalt(seed) {
+    return make((ctx, size) => {
+      const rand = rng(seed);
+      ctx.fillStyle = "#3c3e42";
+      ctx.fillRect(0, 0, size, size);
+      for (let i = 0; i < 40; i++) {
+        ctx.fillStyle = `rgba(${rand() > 0.5 ? "255,255,255" : "0,0,0"},${0.01 + rand() * 0.014})`;
+        ctx.beginPath();
+        ctx.arc(rand() * size, rand() * size, 60 + rand() * 120, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      grain(ctx, size, 46, rand);
     });
   }
   function bark(seed) {
@@ -31415,6 +31499,54 @@ void main() {
       grain(ctx, size, 14, rand);
     });
   }
+  function stone(seed) {
+    return make((ctx, size) => {
+      const rand = rng(seed);
+      ctx.fillStyle = "#8a8e94";
+      ctx.fillRect(0, 0, size, size);
+      const rows = 10;
+      const h = size / rows;
+      for (let r = 0; r < rows; r++) {
+        let x = r % 2 ? -h * 0.4 : 0;
+        while (x < size) {
+          const w = h * (1.4 + rand() * 1.1);
+          const tone = 120 + rand() * 50;
+          ctx.fillStyle = `rgb(${tone},${tone + 2},${tone + 6})`;
+          ctx.fillRect(x + 1, r * h + 1, w - 2, h - 2);
+          ctx.strokeStyle = "rgba(40,42,46,.45)";
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x + 1, r * h + 1, w - 2, h - 2);
+          x += w;
+        }
+      }
+      grain(ctx, size, 18, rand);
+    });
+  }
+  function cobble(seed) {
+    return make((ctx, size) => {
+      const rand = rng(seed);
+      ctx.fillStyle = "#6e7278";
+      ctx.fillRect(0, 0, size, size);
+      const step = size / 16;
+      for (let y = -1; y < 18; y++) {
+        for (let x = -1; x < 18; x++) {
+          const cx = x * step + (y % 2 ? step / 2 : 0);
+          const cy = y * step;
+          const v = rand();
+          const c = v < 0.33 ? 210 : v < 0.66 ? 150 : 70;
+          ctx.fillStyle = `rgb(${c},${c + 2},${c + 4})`;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - step * 0.42);
+          ctx.lineTo(cx + step * 0.42, cy);
+          ctx.lineTo(cx, cy + step * 0.42);
+          ctx.lineTo(cx - step * 0.42, cy);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      grain(ctx, size, 12, rand);
+    });
+  }
   function marble(seed) {
     return make((ctx, size) => {
       const rand = rng(seed);
@@ -31433,6 +31565,527 @@ void main() {
     });
   }
 
+  // src/house/projectMass.ts
+  var std = (o) => new MeshStandardMaterial({ side: DoubleSide, ...o });
+  function phys(o) {
+    return new MeshPhysicalMaterial({ side: DoubleSide, ...o });
+  }
+  function glass(tint = "#7ea9c4") {
+    return phys({
+      color: tint,
+      roughness: 0.03,
+      metalness: 0,
+      transmission: 0.78,
+      thickness: 2.2,
+      ior: 1.45,
+      transparent: true,
+      opacity: 0.22,
+      envMapIntensity: 1.85,
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
+      depthWrite: false
+    });
+  }
+  function place(m, x, y, z, cast = true) {
+    m.position.set(x, -y, z);
+    m.castShadow = cast;
+    m.receiveShadow = true;
+    return m;
+  }
+  function box(p, [x0, y0, x1, y1], z0, z1, mat, cast = true) {
+    const mesh = place(
+      new Mesh(new BoxGeometry(Math.max(1, x1 - x0), Math.max(1, y1 - y0), Math.max(1, z1 - z0)), mat),
+      (x0 + x1) / 2,
+      (y0 + y1) / 2,
+      (z0 + z1) / 2,
+      cast
+    );
+    p.add(mesh);
+    return mesh;
+  }
+  function rbox(p, [x0, y0, x1, y1], z0, z1, mat, r = 4, cast = true) {
+    const mesh = place(
+      new Mesh(new RoundedBoxGeometry(Math.max(1, x1 - x0), Math.max(1, y1 - y0), Math.max(1, z1 - z0), 4, r), mat),
+      (x0 + x1) / 2,
+      (y0 + y1) / 2,
+      (z0 + z1) / 2,
+      cast
+    );
+    p.add(mesh);
+    return mesh;
+  }
+  function cyl(p, cx, cy, r, z0, z1, mat, rTop = r, seg = 32) {
+    const g = new CylinderGeometry(rTop, r, z1 - z0, seg);
+    g.rotateX(Math.PI / 2);
+    const mesh = place(new Mesh(g, mat), cx, cy, (z0 + z1) / 2);
+    p.add(mesh);
+    return mesh;
+  }
+  function mullionGrid(p, x0, x1, y, z0, z1, cols, rows, mat) {
+    const w = x1 - x0;
+    const h = z1 - z0;
+    for (let c = 0; c <= cols; c++) {
+      const x = x0 + w * c / cols;
+      box(p, [x - 1.6, y - 3, x + 1.6, y + 7], z0, z1, mat);
+    }
+    for (let r = 0; r <= rows; r++) {
+      const z = z0 + h * r / rows;
+      box(p, [x0, y - 3, x1, y + 7], z - 1.6, z + 1.6, mat);
+    }
+  }
+  function sconce(p, x, y, z) {
+    const glow = phys({
+      color: "#fff6e4",
+      emissive: "#ffd9a0",
+      emissiveIntensity: 1.4,
+      roughness: 0.35,
+      transparent: true,
+      opacity: 0.95
+    });
+    const disk = place(new Mesh(new CylinderGeometry(5.5, 5.5, 3.2, 24), glow), x, y, z, false);
+    disk.rotation.x = Math.PI / 2;
+    p.add(disk);
+  }
+  function hedge(p, rect, h = 16) {
+    const mat = std({ color: "#ffffff", map: leaves(17), roughness: 1 });
+    rbox(p, rect, 0, h, mat, 3, false);
+  }
+  function canopy(p, x, y, h, size) {
+    const foliage = std({ color: "#3a6b32", map: leaves(41), roughness: 0.9 });
+    const trunk = std({ color: "#5a4634", roughness: 0.95 });
+    cyl(p, x, y, 4.5, 0, h * 0.55, trunk, 3, 12);
+    const a = place(new Mesh(new SphereGeometry(size, 18, 14), foliage), x, y, h * 0.72);
+    a.scale.set(1.2, 1.15, 0.9);
+    const b = place(new Mesh(new SphereGeometry(size * 0.72, 14, 12), foliage), x + size * 0.35, y - size * 0.2, h * 0.82);
+    p.add(a, b);
+  }
+  function palm(p, x, y, h = 115) {
+    const trunk = std({ color: "#6a5540", roughness: 0.88 });
+    const frond = phys({ color: "#3f7a38", roughness: 0.55, side: DoubleSide });
+    cyl(p, x, y, 4.2, 0, h, trunk, 2.6, 12);
+    for (let i = 0; i < 9; i++) {
+      const leaf = new Mesh(new BoxGeometry(58, 5, 1.1), frond);
+      leaf.position.set(x, -y, h + 3);
+      leaf.rotation.z = i * Math.PI * 2 / 9;
+      leaf.rotation.x = 0.55 + i % 3 * 0.06;
+      leaf.castShadow = true;
+      p.add(leaf);
+    }
+  }
+  function car(p, x, y, colour, yaw = 0) {
+    const body = phys({
+      color: colour,
+      roughness: 0.18,
+      metalness: 0.62,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08,
+      envMapIntensity: 1.45
+    });
+    const dark = std({ color: "#101214", roughness: 0.82 });
+    const glassMat = glass("#1a2832");
+    const g = new Group();
+    const chassis = new Mesh(new RoundedBoxGeometry(82, 38, 24, 3, 3.5), body);
+    chassis.position.z = 18;
+    chassis.castShadow = true;
+    const cabin = new Mesh(new RoundedBoxGeometry(46, 34, 18, 3, 2.5), body);
+    cabin.position.set(-6, 0, 35);
+    cabin.castShadow = true;
+    const windshield = new Mesh(new BoxGeometry(40, 30, 1), glassMat);
+    windshield.position.set(14, 0, 36);
+    g.add(chassis, cabin, windshield);
+    for (const [wx, wy] of [
+      [-26, -19],
+      [26, -19],
+      [-26, 19],
+      [26, 19]
+    ]) {
+      const wheel = new Mesh(new CylinderGeometry(9.5, 9.5, 8, 18), dark);
+      wheel.rotation.x = Math.PI / 2;
+      wheel.position.set(wx, wy, 9.5);
+      g.add(wheel);
+    }
+    g.position.set(x, -y, 0);
+    g.rotation.z = yaw;
+    p.add(g);
+  }
+  function groundShadow(p) {
+    const mat = std({ color: "#1a1814", transparent: true, opacity: 0.16, depthWrite: false, depthTest: true });
+    box(p, [80, 180, 920, 560], -0.4, 0.2, mat, false);
+  }
+  function buildProjectMass(kind, _textureUrl, slug = "") {
+    const root = new Group();
+    groundShadow(root);
+    switch (slug) {
+      case "arlington-residence":
+        arlington(root);
+        break;
+      case "borrowdale-residence":
+        borrowdale(root);
+        break;
+      case "turf-warehouse":
+        turf(root);
+        break;
+      case "nash-furnishers":
+        nashFurnishers(root);
+        break;
+      case "nash-paints-hq":
+        nashPaints(root);
+        break;
+      case "chisi-mall":
+        chisi(root);
+        break;
+      default:
+        if (kind === "residential") arlington(root);
+        else turf(root);
+    }
+    return root;
+  }
+  function arlington(p) {
+    const cream = phys({
+      color: "#f3ece2",
+      map: plaster(11),
+      roughness: 0.55,
+      clearcoat: 0.25,
+      clearcoatRoughness: 0.5,
+      envMapIntensity: 0.55
+    });
+    const stoneMat = std({ color: "#9aa1aa", map: stone(21), roughness: 0.86 });
+    const timber = std({ color: "#c68654", map: planks("#b8733f", 18, 31), roughness: 0.52, envMapIntensity: 0.35 });
+    const roof = std({ color: "#3a4048", map: tiles("#343a42", 16, 41), roughness: 0.62 });
+    const dark = phys({ color: "#1f2328", roughness: 0.32, metalness: 0.55, envMapIntensity: 0.9 });
+    const metal = phys({ color: "#c9ced3", roughness: 0.2, metalness: 0.92, envMapIntensity: 1.3 });
+    const drive = std({ color: "#ffffff", map: cobble(9), roughness: 0.58 });
+    drive.map.repeat.set(3.4, 2.6);
+    const lawn = std({ color: "#ffffff", map: grass(7), roughness: 1 });
+    lawn.map.repeat.set(2.4, 2);
+    const pane = glass("#86b4d0");
+    const rail = glass("#dff0fa");
+    rbox(p, [25, 110, 975, 685], -6, 0, drive, 2, false);
+    rbox(p, [730, 530, 960, 665], 0, 3, lawn, 2, false);
+    hedge(p, [740, 540, 950, 560], 15);
+    for (const [x, y, h, s] of [
+      [70, 90, 130, 42],
+      [180, 70, 150, 48],
+      [880, 80, 140, 44],
+      [960, 110, 120, 36]
+    ]) canopy(p, x, y, h, s);
+    rbox(p, [70, 245, 305, 500], 0, 108, cream, 5);
+    box(p, [95, 496, 280, 504], 16, 95, dark);
+    rbox(p, [55, 230, 320, 520], 108, 132, roof, 3);
+    box(p, [70, 230, 305, 255], 118, 150, roof);
+    rbox(p, [305, 235, 560, 490], 0, 238, cream, 5);
+    box(p, [332, 476, 498, 484], 18, 222, pane, false);
+    mullionGrid(p, 332, 498, 480, 18, 222, 4, 3, dark);
+    rbox(p, [450, 450, 505, 512], 0, 250, stoneMat, 3);
+    sconce(p, 478, 514, 145);
+    sconce(p, 478, 514, 42);
+    rbox(p, [305, 430, 560, 575], 114, 124, cream, 3, false);
+    box(p, [325, 496, 540, 500], 124, 154, rail, false);
+    box(p, [325, 495, 540, 501], 152, 156, metal, false);
+    rbox(p, [332, 545, 354, 566], 0, 114, stoneMat, 2);
+    rbox(p, [505, 545, 526, 566], 0, 114, cream, 2);
+    sconce(p, 343, 568, 72);
+    car(p, 420, 548, "#eef0f2", Math.PI / 2);
+    rbox(p, [560, 225, 915, 500], 0, 212, cream, 5);
+    box(p, [725, 468, 895, 505], 20, 200, timber);
+    box(p, [580, 476, 705, 484], 38, 172, pane, false);
+    mullionGrid(p, 580, 705, 480, 38, 172, 3, 2, dark);
+    rbox(p, [545, 210, 930, 520], 212, 240, roof, 3);
+    box(p, [620, 200, 870, 280], 236, 268, roof);
+    rbox(p, [765, 468, 905, 525], 120, 128, cream, 2);
+    box(p, [775, 514, 895, 518], 128, 152, rail, false);
+  }
+  function borrowdale(p) {
+    const wall = phys({
+      color: "#d9d3c8",
+      map: plaster(19),
+      roughness: 0.52,
+      clearcoat: 0.2,
+      clearcoatRoughness: 0.55,
+      envMapIntensity: 0.5
+    });
+    const white = phys({ color: "#f7f5f1", roughness: 0.4, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+    const roof = std({ color: "#4a5058", map: tiles("#434950", 18, 55), roughness: 0.64 });
+    const timber = std({ color: "#a56a3d", map: planks("#945e36", 14, 44), roughness: 0.55 });
+    const drive = std({ color: "#d6c8b2", map: pavers(15), roughness: 0.55 });
+    drive.map.repeat.set(3, 2.4);
+    const lawn = std({ color: "#ffffff", map: grass(12), roughness: 1 });
+    const water = phys({
+      color: "#2f8ac8",
+      roughness: 0.04,
+      metalness: 0,
+      transmission: 0.55,
+      thickness: 3,
+      transparent: true,
+      opacity: 0.82,
+      envMapIntensity: 1.6
+    });
+    const pane = glass("#6fa0bc");
+    const steel = phys({ color: "#c8ccd1", roughness: 0.22, metalness: 0.95, envMapIntensity: 1.4 });
+    const dark = std({ color: "#2a241e", roughness: 0.5 });
+    rbox(p, [35, 70, 965, 665], -6, 0, drive, 2, false);
+    rbox(p, [40, 80, 210, 420], 0, 3, lawn, 2, false);
+    for (const [x, y, h, s] of [
+      [55, 100, 155, 50],
+      [130, 70, 170, 55],
+      [920, 90, 160, 48]
+    ]) canopy(p, x, y, h, s);
+    rbox(p, [195, 165, 765, 470], 0, 218, wall, 5);
+    box(p, [392, 452, 568, 462], 14, 208, pane, false);
+    mullionGrid(p, 392, 568, 457, 14, 208, 4, 3, dark);
+    cyl(p, 372, 498, 14, 0, 218, white);
+    cyl(p, 588, 498, 14, 0, 218, white);
+    rbox(p, [345, 448, 615, 535], 218, 234, white, 3);
+    box(p, [425, 456, 535, 468], 14, 30, dark);
+    rbox(p, [175, 145, 785, 495], 218, 246, roof, 3);
+    box(p, [275, 135, 685, 325], 246, 282, roof);
+    box(p, [320, 140, 640, 250], 282, 308, roof);
+    rbox(p, [65, 295, 225, 525], -22, 88, wall, 4);
+    box(p, [88, 505, 140, 512], -4, 74, timber);
+    box(p, [150, 505, 205, 512], -4, 74, timber);
+    rbox(p, [55, 285, 235, 535], 88, 112, roof, 3);
+    rbox(p, [220, 448, 365, 510], 110, 120, wall, 2);
+    for (const z of [124, 134, 144]) box(p, [230, 504, 355, 506], z, z + 2, steel, false);
+    rbox(p, [600, 448, 745, 510], 110, 120, wall, 2);
+    for (const z of [124, 134, 144]) box(p, [610, 504, 735, 506], z, z + 2, steel, false);
+    rbox(p, [780, 235, 955, 505], 0, 12, wall, 3, false);
+    rbox(p, [800, 275, 935, 455], 12, 18, water, 2, false);
+    box(p, [800, 195, 945, 268], 12, 14, std({ color: "#7a7e82", map: asphalt(8), roughness: 0.82 }), false);
+    for (let x = 805; x <= 940; x += 16) box(p, [x, 193, x + 2, 270], 14, 58, steel, false);
+    car(p, 480, 525, "#6b4a32", Math.PI / 2);
+  }
+  function turf(p) {
+    const grey = phys({
+      color: "#818790",
+      map: concrete("#7c828b", 27),
+      roughness: 0.62,
+      clearcoat: 0.12,
+      envMapIntensity: 0.45
+    });
+    const orange = phys({
+      color: "#d56f28",
+      roughness: 0.4,
+      metalness: 0.08,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.35,
+      envMapIntensity: 0.55
+    });
+    const dark = phys({ color: "#171b20", roughness: 0.3, metalness: 0.6, envMapIntensity: 1 });
+    const pale = phys({ color: "#bcc2c8", map: concrete("#b7bdc3", 33), roughness: 0.58, envMapIntensity: 0.4 });
+    const court = std({ color: "#d4d1ca", map: concrete("#cfccc5", 18), roughness: 0.62 });
+    court.map.repeat.set(4.2, 3.2);
+    const lawn = std({ color: "#ffffff", map: grass(8), roughness: 1 });
+    const pane = glass("#5f8eab");
+    const green = std({ color: "#ffffff", map: leaves(19), roughness: 0.92 });
+    const rock = std({ color: "#9a9590", roughness: 0.92 });
+    rbox(p, [35, 95, 965, 655], -5, 0, court, 2, false);
+    rbox(p, [40, 40, 960, 100], 0, 3, lawn, 2, false);
+    rbox(p, [40, 78, 960, 96], 0, 58, grey, 2, false);
+    for (const [x, y, h, s] of [
+      [90, 55, 120, 38],
+      [260, 48, 135, 42],
+      [840, 55, 125, 40],
+      [950, 70, 110, 34]
+    ]) canopy(p, x, y, h, s);
+    rbox(p, [90, 195, 910, 510], 0, 120, grey, 5);
+    for (let x = 540; x <= 860; x += 70) {
+      box(p, [x, 498, x + 50, 506], 54, 104, pane, false);
+      box(p, [x - 3, 494, x, 512], 0, 120, dark);
+    }
+    for (const x of [150, 230, 700, 790, 870]) {
+      rbox(p, [x, 518, x + 30, 548], 0, 5, rock, 2, false);
+      cyl(p, x + 15, 533, 9, 5, 30, green, 2.5, 10);
+    }
+    rbox(p, [205, 205, 560, 470], 120, 258, orange, 5);
+    box(p, [238, 456, 528, 464], 134, 245, pane, false);
+    mullionGrid(p, 238, 528, 460, 134, 245, 3, 2, dark);
+    rbox(p, [238, 445, 528, 472], 120, 134, dark, 2);
+    rbox(p, [248, 448, 518, 468], 134, 158, green, 2, false);
+    cyl(p, 320, 456, 3, 134, 225, std({ color: "#4a3a28", roughness: 0.9 }), 2, 8);
+    cyl(p, 450, 456, 3, 134, 220, std({ color: "#4a3a28", roughness: 0.9 }), 2, 8);
+    rbox(p, [560, 225, 895, 500], 120, 238, pale, 5);
+    box(p, [590, 486, 865, 494], 140, 220, pane, false);
+    mullionGrid(p, 590, 865, 490, 140, 220, 4, 2, dark);
+    for (let x = 605; x <= 845; x += 48) box(p, [x, 232, x + 22, 255], 238, 252, dark, false);
+    rbox(p, [90, 488, 255, 580], 104, 118, dark, 2, false);
+    rbox(p, [145, 528, 168, 558], 0, 118, dark, 2);
+  }
+  function nashFurnishers(p) {
+    const charcoal = phys({
+      color: "#2c3035",
+      map: concrete("#292d32", 39),
+      roughness: 0.48,
+      clearcoat: 0.2,
+      envMapIntensity: 0.55
+    });
+    const fin = phys({ color: "#6e747c", map: concrete("#696f77", 42), roughness: 0.58, envMapIntensity: 0.4 });
+    const red = phys({
+      color: "#c41e2a",
+      roughness: 0.35,
+      metalness: 0.22,
+      emissive: "#5a0a10",
+      emissiveIntensity: 0.25,
+      clearcoat: 0.4
+    });
+    const dark = phys({ color: "#12151a", roughness: 0.28, metalness: 0.65, envMapIntensity: 1.1 });
+    const lot = std({ color: "#484c50", map: asphalt(22), roughness: 0.88 });
+    lot.map.repeat.set(3.2, 2.6);
+    const lawn = std({ color: "#ffffff", map: grass(16), roughness: 1 });
+    const pane = glass("#6192ae");
+    const warm = phys({
+      color: "#ffe2b5",
+      emissive: "#ffc078",
+      emissiveIntensity: 1.1,
+      transparent: true,
+      opacity: 0.42,
+      roughness: 0.6
+    });
+    const fence = phys({ color: "#101214", roughness: 0.4, metalness: 0.5 });
+    rbox(p, [35, 115, 965, 645], -5, 0, lot, 2, false);
+    rbox(p, [40, 600, 960, 685], 0, 3, lawn, 2, false);
+    for (let x = 55; x <= 945; x += 15) box(p, [x, 588, x + 4, 596], 0, 34, fence, false);
+    for (const x of [170, 300, 430]) box(p, [x, 395, x + 95, 397], 0.3, 0.7, std({ color: "#eef0f2", roughness: 0.75 }), false);
+    rbox(p, [95, 165, 905, 480], 0, 228, charcoal, 5);
+    rbox(p, [155, 215, 705, 435], 22, 195, warm, 3, false);
+    box(p, [125, 470, 625, 478], 16, 212, pane, false);
+    box(p, [112, 195, 120, 480], 16, 212, pane, false);
+    for (let x = 175; x <= 585; x += 52) box(p, [x - 2.5, 466, x + 2.5, 488], 0, 228, dark);
+    box(p, [125, 468, 625, 485], 110, 116, dark);
+    for (let x = 640; x <= 865; x += 40) rbox(p, [x, 452, x + 16, 498], 0, 228, fin, 2);
+    rbox(p, [720, 158, 905, 218], 152, 228, charcoal, 3);
+    rbox(p, [745, 155, 885, 168], 178, 208, red, 2, false);
+    rbox(p, [760, 155, 875, 164], 156, 170, dark, 1, false);
+    rbox(p, [760, 472, 885, 535], 96, 110, dark, 2, false);
+    car(p, 215, 448, "#8b1520", 0.12);
+    car(p, 360, 452, "#1a1c20", -0.04);
+    for (const x of [165, 305, 445, 585, 725]) palm(p, x, 555, 102 + x % 35);
+  }
+  function nashPaints(p) {
+    const dark = phys({
+      color: "#282c31",
+      map: concrete("#25292e", 48),
+      roughness: 0.5,
+      clearcoat: 0.15,
+      envMapIntensity: 0.5
+    });
+    const light = phys({ color: "#b6bcc2", map: concrete("#b1b7bd", 51), roughness: 0.55, envMapIntensity: 0.4 });
+    const red = phys({
+      color: "#d4202a",
+      roughness: 0.32,
+      metalness: 0.18,
+      emissive: "#9a1218",
+      emissiveIntensity: 0.55,
+      clearcoat: 0.45
+    });
+    const black = phys({ color: "#101318", roughness: 0.38, metalness: 0.5 });
+    const court = std({ color: "#cac4b8", map: concrete("#c5bfb3", 24), roughness: 0.6 });
+    const lawn = std({ color: "#ffffff", map: grass(20), roughness: 1 });
+    const pane = glass("#8db0c6");
+    const glow = phys({
+      color: "#ffd8a0",
+      emissive: "#ffb45a",
+      emissiveIntensity: 1.8,
+      transparent: true,
+      opacity: 0.4,
+      roughness: 0.55
+    });
+    const pebble = std({ color: "#ebe7df", roughness: 0.92 });
+    rbox(p, [35, 95, 965, 655], -5, 0, court, 2, false);
+    rbox(p, [40, 40, 200, 655], 0, 3, lawn, 2, false);
+    rbox(p, [800, 40, 960, 655], 0, 3, lawn, 2, false);
+    rbox(p, [205, 185, 745, 490], 0, 218, dark, 5);
+    for (const z of [50, 100, 150]) {
+      box(p, [275, 480, 705, 488], z, z + 16, pane, false);
+      box(p, [275, 478, 705, 490], z - 3, z, black);
+    }
+    rbox(p, [295, 235, 685, 425], 28, 185, glow, 3, false);
+    sconce(p, 255, 495, 82);
+    sconce(p, 705, 495, 82);
+    rbox(p, [68, 205, 225, 500], 0, 238, red, 4);
+    box(p, [95, 238, 198, 472], 20, 218, pane, false);
+    for (let z = 42; z < 210; z += 38) box(p, [90, 232, 203, 478], z, z + 5, black, false);
+    rbox(p, [745, 225, 935, 500], 0, 188, light, 4);
+    rbox(p, [775, 215, 915, 245], 48, 178, red, 3);
+    box(p, [800, 476, 895, 486], 58, 168, pane, false);
+    rbox(p, [345, 172, 615, 208], 188, 228, black, 3);
+    rbox(p, [365, 168, 595, 180], 198, 220, red, 2, false);
+    rbox(p, [275, 535, 725, 598], 0, 44, black, 3);
+    rbox(p, [335, 530, 665, 545], 18, 36, red, 2, false);
+    rbox(p, [315, 598, 685, 645], 0, 5, pebble, 2, false);
+    for (const x of [360, 500, 640]) {
+      cyl(p, x, 618, 6, 0, 15, black, 6, 14);
+      const orb = phys({
+        color: "#d4202a",
+        emissive: "#c01820",
+        emissiveIntensity: 1.2,
+        roughness: 0.25,
+        clearcoat: 1
+      });
+      p.add(place(new Mesh(new SphereGeometry(15, 32, 20), orb), x, 618, 30, false));
+    }
+  }
+  function chisi(p) {
+    const white = phys({
+      color: "#f5f3ef",
+      map: plaster(28),
+      roughness: 0.48,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.45,
+      envMapIntensity: 0.55
+    });
+    const grey = phys({
+      color: "#2d3238",
+      map: concrete("#2a2f35", 57),
+      roughness: 0.48,
+      clearcoat: 0.15,
+      envMapIntensity: 0.5
+    });
+    const maroon = phys({
+      color: "#8f1f2f",
+      roughness: 0.38,
+      metalness: 0.14,
+      clearcoat: 0.4,
+      clearcoatRoughness: 0.3,
+      envMapIntensity: 0.5
+    });
+    const dark = phys({ color: "#14171c", roughness: 0.3, metalness: 0.58, envMapIntensity: 1 });
+    const lot = std({ color: "#484c50", map: asphalt(29), roughness: 0.88 });
+    lot.map.repeat.set(3.6, 2.8);
+    const lawn = std({ color: "#ffffff", map: grass(25), roughness: 1 });
+    const pane = glass("#73a0b8");
+    const steel = phys({ color: "#ccd0d4", roughness: 0.2, metalness: 0.92, envMapIntensity: 1.35 });
+    const green = std({ color: "#ffffff", map: leaves(22), roughness: 0.92 });
+    rbox(p, [35, 135, 965, 645], -5, 0, lot, 2, false);
+    rbox(p, [40, 40, 960, 140], 0, 3, lawn, 2, false);
+    for (const x of [150, 310, 690, 850]) box(p, [x, 500, x + 75, 502], 0.3, 0.7, std({ color: "#eef0f2", roughness: 0.75 }), false);
+    rbox(p, [70, 195, 345, 490], 0, 158, white, 5);
+    box(p, [95, 476, 320, 484], 20, 142, pane, false);
+    mullionGrid(p, 95, 320, 480, 20, 142, 4, 2, dark);
+    rbox(p, [115, 180, 265, 230], 118, 178, maroon, 3);
+    box(p, [130, 198, 250, 222], 128, 168, pane, false);
+    rbox(p, [345, 170, 545, 490], 0, 248, grey, 5);
+    box(p, [365, 466, 525, 476], 22, 225, pane, false);
+    rbox(p, [370, 165, 520, 182], 155, 200, white, 2, false);
+    rbox(p, [365, 482, 525, 548], 94, 108, dark, 2, false);
+    cyl(p, 395, 532, 5.5, 0, 94, dark, 5.5, 12);
+    cyl(p, 495, 532, 5.5, 0, 94, dark, 5.5, 12);
+    rbox(p, [545, 205, 935, 490], 0, 150, white, 5);
+    box(p, [565, 476, 915, 484], 18, 132, pane, false);
+    for (let x = 705; x <= 885; x += 13) box(p, [x, 468, x + 5, 490], 18, 132, dark, false);
+    rbox(p, [655, 190, 925, 470], 150, 238, maroon, 4);
+    rbox(p, [680, 220, 900, 450], 160, 228, white, 3);
+    box(p, [705, 442, 875, 460], 168, 218, pane, false);
+    box(p, [705, 450, 875, 456], 218, 232, steel, false);
+    rbox(p, [725, 428, 765, 448], 160, 178, green, 2, false);
+    rbox(p, [825, 428, 865, 448], 160, 178, green, 2, false);
+    for (const x of [115, 275, 595, 775]) {
+      rbox(p, [x, 505, x + 52, 548], 0, 15, std({ color: "#c7c2b8", roughness: 0.75 }), 2, false);
+      rbox(p, [x + 6, 510, x + 46, 542], 15, 38, green, 2, false);
+    }
+    car(p, 275, 418, "#a81822", 0.06);
+    car(p, 450, 422, "#f2f4f6", -0.05);
+  }
+
   // src/house/scene.ts
   var PERSPECTIVE = 2400;
   var DEG = Math.PI / 180;
@@ -31446,35 +32099,35 @@ void main() {
   var LEVELS = [0, 62, 124];
   var STOREY = 62;
   var ROOF = 186;
-  var std = (o) => new MeshStandardMaterial(o);
+  var std2 = (o) => new MeshStandardMaterial(o);
   function scaleUV(g, sx, sy) {
     const uv = g.getAttribute("uv");
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * sx, uv.getY(i) * sy);
     uv.needsUpdate = true;
   }
-  function place(m, x, y, z, cast = true) {
+  function place2(m, x, y, z, cast = true) {
     m.position.set(x, -y, z);
     m.castShadow = cast;
     m.receiveShadow = true;
     return m;
   }
-  function box(p, [x0, y0, x1, y1], z0, z1, mat, world = 0, cast = true) {
+  function box2(p, [x0, y0, x1, y1], z0, z1, mat, world = 0, cast = true) {
     const g = new BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
     if (world) scaleUV(g, (x1 - x0) / world, (y1 - y0) / world);
-    const m = place(new Mesh(g, mat), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, cast);
+    const m = place2(new Mesh(g, mat), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, cast);
     p.add(m);
     return m;
   }
-  function rbox(p, [x0, y0, x1, y1], z0, z1, mat, r) {
+  function rbox2(p, [x0, y0, x1, y1], z0, z1, mat, r) {
     const g = new RoundedBoxGeometry(x1 - x0, y1 - y0, z1 - z0, 4, r);
-    const m = place(new Mesh(g, mat), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    const m = place2(new Mesh(g, mat), (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
     p.add(m);
     return m;
   }
-  function cyl(p, cx, cy, r, z0, z1, mat, rTop = r, seg = 48) {
+  function cyl2(p, cx, cy, r, z0, z1, mat, rTop = r, seg = 48) {
     const g = new CylinderGeometry(rTop, r, z1 - z0, seg);
     g.rotateX(Math.PI / 2);
-    const m = place(new Mesh(g, mat), cx, cy, (z0 + z1) / 2);
+    const m = place2(new Mesh(g, mat), cx, cy, (z0 + z1) / 2);
     p.add(m);
     return m;
   }
@@ -31513,35 +32166,35 @@ void main() {
     hedgeRing.repeat.set(1 / 40, 1 / 40);
     hedgeRing.needsUpdate = true;
     return {
-      soil: std({ color: "#4f3f2e", roughness: 1 }),
-      pavers: std({ color: "#b9bcc4", map: pavers(3), roughness: 0.42, metalness: 0.08, envMapIntensity: 0.9 }),
-      lawn: std({ color: "#ffffff", map: grass(5), roughness: 1 }),
-      slab: std({ color: "#d8d3ca", map: plaster(8), roughness: 0.85 }),
-      line: std({ color: "#f4f4f2", roughness: 0.7 }),
-      metal: std({ color: "#25272b", roughness: 0.42, metalness: 0.65 }),
-      steel: std({ color: "#c9cdd1", roughness: 0.28, metalness: 0.9 }),
-      marble: std({ color: "#ffffff", map: marble(13), roughness: 0.22 }),
-      timber: std({ color: "#b8653a", roughness: 0.6 }),
-      inner: std({ color: "#c9a374", emissive: "#ff8a30", emissiveIntensity: 0.42, roughness: 0.9 }),
-      party: std({ color: "#4b4e55", roughness: 0.5 }),
-      roofTop: std({ color: "#74716e", roughness: 0.9 }),
-      sofa: std({ color: "#8c8279", roughness: 0.95 }),
-      rug: std({ color: "#b6a58d", roughness: 1 }),
-      screen: std({ color: "#15171c", emissive: "#6f93ff", emissiveIntensity: 0.35, roughness: 0.3 }),
-      bulb: std({ color: "#fff0cf", emissive: "#ffd08a", emissiveIntensity: 3.2, roughness: 0.4 }),
-      floorIn: std({ color: "#cdbfa5", roughness: 0.45, envMapIntensity: 0.6 }),
-      glow: std({ color: "#ffe2b0", emissive: "#ffc77a", emissiveIntensity: 2.1, roughness: 0.5 }),
-      hedge: std({ color: "#ffffff", map: hedgeTex, roughness: 1 }),
-      hedgeRing: std({ color: "#ffffff", map: hedgeRing, roughness: 1 }),
-      bark: std({ color: "#ffffff", map: bark(7), roughness: 1 }),
-      foliage: std({ color: "#ffffff", vertexColors: true, roughness: 1 }),
-      palm: std({ color: "#3e7a38", roughness: 0.7, side: DoubleSide }),
-      pot: std({ color: "#f6f5f2", roughness: 0.35 }),
-      gold: std({ color: "#d9a93b", roughness: 0.14, metalness: 1, envMapIntensity: 1.7 }),
-      tyre: std({ color: "#141414", roughness: 0.9 }),
-      lamp: std({ color: "#fff7e0", emissive: "#fff2c0", emissiveIntensity: 0.7, roughness: 0.2 }),
-      tail: std({ color: "#b01a1a", emissive: "#7a0000", emissiveIntensity: 0.7, roughness: 0.3 }),
-      seat: std({ color: "#2a2220", roughness: 0.8 })
+      soil: std2({ color: "#4f3f2e", roughness: 1 }),
+      pavers: std2({ color: "#b9bcc4", map: pavers(3), roughness: 0.42, metalness: 0.08, envMapIntensity: 0.9 }),
+      lawn: std2({ color: "#ffffff", map: grass(5), roughness: 1 }),
+      slab: std2({ color: "#d8d3ca", map: plaster(8), roughness: 0.85 }),
+      line: std2({ color: "#f4f4f2", roughness: 0.7 }),
+      metal: std2({ color: "#25272b", roughness: 0.42, metalness: 0.65 }),
+      steel: std2({ color: "#c9cdd1", roughness: 0.28, metalness: 0.9 }),
+      marble: std2({ color: "#ffffff", map: marble(13), roughness: 0.22 }),
+      timber: std2({ color: "#b8653a", roughness: 0.6 }),
+      inner: std2({ color: "#c9a374", emissive: "#ff8a30", emissiveIntensity: 0.42, roughness: 0.9 }),
+      party: std2({ color: "#4b4e55", roughness: 0.5 }),
+      roofTop: std2({ color: "#74716e", roughness: 0.9 }),
+      sofa: std2({ color: "#8c8279", roughness: 0.95 }),
+      rug: std2({ color: "#b6a58d", roughness: 1 }),
+      screen: std2({ color: "#15171c", emissive: "#6f93ff", emissiveIntensity: 0.35, roughness: 0.3 }),
+      bulb: std2({ color: "#fff0cf", emissive: "#ffd08a", emissiveIntensity: 3.2, roughness: 0.4 }),
+      floorIn: std2({ color: "#cdbfa5", roughness: 0.45, envMapIntensity: 0.6 }),
+      glow: std2({ color: "#ffe2b0", emissive: "#ffc77a", emissiveIntensity: 2.1, roughness: 0.5 }),
+      hedge: std2({ color: "#ffffff", map: hedgeTex, roughness: 1 }),
+      hedgeRing: std2({ color: "#ffffff", map: hedgeRing, roughness: 1 }),
+      bark: std2({ color: "#ffffff", map: bark(7), roughness: 1 }),
+      foliage: std2({ color: "#ffffff", vertexColors: true, roughness: 1 }),
+      palm: std2({ color: "#3e7a38", roughness: 0.7, side: DoubleSide }),
+      pot: std2({ color: "#f6f5f2", roughness: 0.35 }),
+      gold: std2({ color: "#d9a93b", roughness: 0.14, metalness: 1, envMapIntensity: 1.7 }),
+      tyre: std2({ color: "#141414", roughness: 0.9 }),
+      lamp: std2({ color: "#fff7e0", emissive: "#fff2c0", emissiveIntensity: 0.7, roughness: 0.2 }),
+      tail: std2({ color: "#b01a1a", emissive: "#7a0000", emissiveIntensity: 0.7, roughness: 0.3 }),
+      seat: std2({ color: "#2a2220", roughness: 0.8 })
     };
   }
   function profile(pts, width, bevel) {
@@ -31576,19 +32229,19 @@ void main() {
       body: [[-214, 26], [214, 26], [220, 38], [200, 50], [120, 56], [66, 64], [52, 76], [44, 62], [-120, 62], [-196, 62], [-220, 46]]
     }
   };
-  function car(m, spec) {
+  function car2(m, spec) {
     const g = new Group();
     const def = BODIES[spec.kind];
     const paint = new MeshPhysicalMaterial({ color: spec.colour, roughness: 0.22, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.4 });
-    const glass = new MeshPhysicalMaterial({ color: "#101a22", roughness: 0.04, metalness: 0.2, envMapIntensity: 1.6 });
+    const glass2 = new MeshPhysicalMaterial({ color: "#101a22", roughness: 0.04, metalness: 0.2, envMapIntensity: 1.6 });
     const body = new Mesh(profile(def.body, def.width, 7), paint);
     body.castShadow = true;
     body.receiveShadow = true;
     g.add(body);
-    if (def.glass) g.add(new Mesh(profile(def.glass, def.width + 2, 0.5), glass));
+    if (def.glass) g.add(new Mesh(profile(def.glass, def.width + 2, 0.5), glass2));
     if (spec.kind === "convertible") {
-      rbox(g, [-30, -70, 40, 70], 58, 70, m.seat, 6);
-      rbox(g, [-60, -70, -36, 70], 58, 82, m.seat, 6);
+      rbox2(g, [-30, -70, 40, 70], 58, 70, m.seat, 6);
+      rbox2(g, [-60, -70, -36, 70], 58, 82, m.seat, 6);
     }
     for (const [wx, wy] of [[-140, -92], [140, -92], [-140, 92], [140, 92]]) {
       const wheel = new Mesh(new CylinderGeometry(36, 36, 26, 32), m.tyre);
@@ -31599,14 +32252,14 @@ void main() {
       g.add(wheel, hub);
     }
     for (const dy of [-72, 38]) {
-      box(g, [216, dy, 226, dy + 34], 40, 52, m.lamp, 0, false);
-      box(g, [-226, dy, -214, dy + 34], 44, 54, m.tail, 0, false);
+      box2(g, [216, dy, 226, dy + 34], 40, 52, m.lamp, 0, false);
+      box2(g, [-226, dy, -214, dy + 34], 44, 54, m.tail, 0, false);
     }
     return g;
   }
   function build(house) {
     const m = palette();
-    const glass = new MeshPhysicalMaterial({
+    const glass2 = new MeshPhysicalMaterial({
       color: "#6f94a8",
       roughness: 0.03,
       metalness: 0,
@@ -31616,74 +32269,74 @@ void main() {
       side: DoubleSide,
       depthWrite: false
     });
-    box(house, [0, 0, SHEET_W, SHEET_H], -8, 0, [m.soil, m.soil, m.soil, m.soil, m.pavers, m.soil], 150);
-    const lawn = (r) => void box(house, r, 0, 1.6, m.lawn, 200, false);
+    box2(house, [0, 0, SHEET_W, SHEET_H], -8, 0, [m.soil, m.soil, m.soil, m.soil, m.pavers, m.soil], 150);
+    const lawn = (r) => void box2(house, r, 0, 1.6, m.lawn, 200, false);
     lawn([0, 0, SHEET_W, 66]);
     lawn([0, 66, 26, SHEET_H]);
     lawn([974, 66, SHEET_W, SHEET_H]);
     lawn([26, 548, 974, SHEET_H]);
     const top = ROOF;
-    box(house, [X0, Y_BACK, X1, Y_EDGE], 0, 3, m.slab);
+    box2(house, [X0, Y_BACK, X1, Y_EDGE], 0, 3, m.slab);
     LEVELS.forEach((base, L) => {
       const z0 = base + (L === 0 ? 3 : 0);
       const ceil = base + STOREY - 4;
-      if (L > 0) box(house, [X0, Y_BACK, X1, Y_EDGE], base - 4, base, m.slab);
-      box(house, [X0 + 6, Y_BACK + 6, X1 - 6, Y_GLASS], z0, z0 + 0.8, m.floorIn, 0, false);
-      box(house, [X0, Y_BACK, X1, Y_BACK + 6], z0, ceil, m.inner);
+      if (L > 0) box2(house, [X0, Y_BACK, X1, Y_EDGE], base - 4, base, m.slab);
+      box2(house, [X0 + 6, Y_BACK + 6, X1 - 6, Y_GLASS], z0, z0 + 0.8, m.floorIn, 0, false);
+      box2(house, [X0, Y_BACK, X1, Y_BACK + 6], z0, ceil, m.inner);
       for (const y of [Y_BACK + 40, Y_GLASS - 34]) {
-        box(house, [X0 + 12, y, X1 - 12, y + 5], ceil - 1, ceil, m.glow, 0, false);
+        box2(house, [X0 + 12, y, X1 - 12, y + 5], ceil - 1, ceil, m.glow, 0, false);
       }
-      for (const x of [270, 500, 730]) box(house, [x - 2, Y_BACK + 6, x + 2, Y_GLASS], z0, ceil, m.party);
+      for (const x of [270, 500, 730]) box2(house, [x - 2, Y_BACK + 6, x + 2, Y_GLASS], z0, ceil, m.party);
       const fl = z0 + 0.8;
       for (const ux of [40, 270, 500, 730]) {
-        box(house, [ux + 46, Y_BACK + 54, ux + 150, Y_BACK + 122], fl, fl + 0.5, m.rug, 0, false);
-        rbox(house, [ux + 58, Y_BACK + 80, ux + 134, Y_BACK + 102], fl, fl + 11, m.sofa, 3);
-        rbox(house, [ux + 58, Y_BACK + 100, ux + 134, Y_BACK + 107], fl, fl + 23, m.sofa, 2);
-        rbox(house, [ux + 78, Y_BACK + 58, ux + 114, Y_BACK + 72], fl, fl + 7, m.timber, 2);
-        rbox(house, [ux + 152, Y_BACK + 42, ux + 198, Y_BACK + 68], fl + 16, fl + 18, m.timber, 1);
-        for (const [lx, ly] of [[154, 44], [195, 44], [154, 65], [195, 65]]) box(house, [ux + lx - 1, Y_BACK + ly - 1, ux + lx + 1, Y_BACK + ly + 1], fl, fl + 16, m.metal, 0, false);
-        for (const cx of [165, 185]) for (const cy of [36, 74]) box(house, [ux + cx - 4, Y_BACK + cy - 4, ux + cx + 4, Y_BACK + cy + 4], fl, fl + 10, m.sofa, 0, false);
-        box(house, [ux + 168, Y_BACK + 7, ux + 222, Y_BACK + 21], fl, fl + 17, m.marble, 40, false);
-        box(house, [ux + 70, Y_BACK + 6, ux + 122, Y_BACK + 8], fl + 18, fl + 40, m.screen, 0, false);
+        box2(house, [ux + 46, Y_BACK + 54, ux + 150, Y_BACK + 122], fl, fl + 0.5, m.rug, 0, false);
+        rbox2(house, [ux + 58, Y_BACK + 80, ux + 134, Y_BACK + 102], fl, fl + 11, m.sofa, 3);
+        rbox2(house, [ux + 58, Y_BACK + 100, ux + 134, Y_BACK + 107], fl, fl + 23, m.sofa, 2);
+        rbox2(house, [ux + 78, Y_BACK + 58, ux + 114, Y_BACK + 72], fl, fl + 7, m.timber, 2);
+        rbox2(house, [ux + 152, Y_BACK + 42, ux + 198, Y_BACK + 68], fl + 16, fl + 18, m.timber, 1);
+        for (const [lx, ly] of [[154, 44], [195, 44], [154, 65], [195, 65]]) box2(house, [ux + lx - 1, Y_BACK + ly - 1, ux + lx + 1, Y_BACK + ly + 1], fl, fl + 16, m.metal, 0, false);
+        for (const cx of [165, 185]) for (const cy of [36, 74]) box2(house, [ux + cx - 4, Y_BACK + cy - 4, ux + cx + 4, Y_BACK + cy + 4], fl, fl + 10, m.sofa, 0, false);
+        box2(house, [ux + 168, Y_BACK + 7, ux + 222, Y_BACK + 21], fl, fl + 17, m.marble, 40, false);
+        box2(house, [ux + 70, Y_BACK + 6, ux + 122, Y_BACK + 8], fl + 18, fl + 40, m.screen, 0, false);
         const orb = (x, y, z, r) => {
-          house.add(place(new Mesh(new SphereGeometry(r, 16, 12), m.bulb), x, y, z, false));
+          house.add(place2(new Mesh(new SphereGeometry(r, 16, 12), m.bulb), x, y, z, false));
         };
         for (const px2 of [168, 184]) orb(ux + px2, Y_BACK + 55, ceil - 13, 3.2);
-        box(house, [ux + 43.5, Y_BACK + 18.5, ux + 44.5, Y_BACK + 19.5], fl, fl + 34, m.metal, 0, false);
+        box2(house, [ux + 43.5, Y_BACK + 18.5, ux + 44.5, Y_BACK + 19.5], fl, fl + 34, m.metal, 0, false);
         orb(ux + 44, Y_BACK + 19, fl + 37, 4);
       }
-      box(house, [X0 + 6, Y_GLASS - 0.8, X1 - 6, Y_GLASS + 0.8], z0 + 1, ceil - 1, glass, 0, false);
-      for (let x = X0 + 6; x < X1; x += 46) box(house, [x - 1.4, Y_GLASS - 2, x + 1.4, Y_GLASS + 2], z0, ceil, m.metal, 0, false);
-      box(house, [X0 + 6, Y_GLASS - 2, X1 - 6, Y_GLASS + 2], ceil - 2, ceil, m.metal, 0, false);
+      box2(house, [X0 + 6, Y_GLASS - 0.8, X1 - 6, Y_GLASS + 0.8], z0 + 1, ceil - 1, glass2, 0, false);
+      for (let x = X0 + 6; x < X1; x += 46) box2(house, [x - 1.4, Y_GLASS - 2, x + 1.4, Y_GLASS + 2], z0, ceil, m.metal, 0, false);
+      box2(house, [X0 + 6, Y_GLASS - 2, X1 - 6, Y_GLASS + 2], ceil - 2, ceil, m.metal, 0, false);
       if (L > 0) {
-        box(house, [X0 + 6, Y_EDGE - 0.6, X1 - 6, Y_EDGE + 0.6], base, base + 32, glass, 0, false);
-        box(house, [X0 + 6, Y_EDGE - 1.3, X1 - 6, Y_EDGE + 1.3], base + 32, base + 33.8, m.steel, 0, false);
-        for (let x = X0 + 6; x < X1; x += 46) box(house, [x - 1, Y_EDGE - 1.2, x + 1, Y_EDGE + 1.2], base, base + 33, m.steel, 0, false);
+        box2(house, [X0 + 6, Y_EDGE - 0.6, X1 - 6, Y_EDGE + 0.6], base, base + 32, glass2, 0, false);
+        box2(house, [X0 + 6, Y_EDGE - 1.3, X1 - 6, Y_EDGE + 1.3], base + 32, base + 33.8, m.steel, 0, false);
+        for (let x = X0 + 6; x < X1; x += 46) box2(house, [x - 1, Y_EDGE - 1.2, x + 1, Y_EDGE + 1.2], base, base + 33, m.steel, 0, false);
       }
     });
-    box(house, [X0, Y_BACK, X0 + 6, Y_EDGE], 0, top, m.metal);
-    box(house, [X1 - 6, Y_BACK, X1, Y_EDGE], 0, top, m.metal);
-    box(house, [X0 - 8, Y_BACK - 6, X1 + 8, Y_EDGE + 12], top, top + 6, [m.slab, m.slab, m.slab, m.slab, m.roofTop, m.slab]);
-    box(house, [X0 - 8, Y_EDGE + 9, X1 + 8, Y_EDGE + 13], top, top + 15, m.slab);
-    box(house, [X0, Y_EDGE + 4, X1, Y_EDGE + 8], top - 1.2, top, m.glow, 0, false);
+    box2(house, [X0, Y_BACK, X0 + 6, Y_EDGE], 0, top, m.metal);
+    box2(house, [X1 - 6, Y_BACK, X1, Y_EDGE], 0, top, m.metal);
+    box2(house, [X0 - 8, Y_BACK - 6, X1 + 8, Y_EDGE + 12], top, top + 6, [m.slab, m.slab, m.slab, m.slab, m.roofTop, m.slab]);
+    box2(house, [X0 - 8, Y_EDGE + 9, X1 + 8, Y_EDGE + 13], top, top + 15, m.slab);
+    box2(house, [X0, Y_EDGE + 4, X1, Y_EDGE + 8], top - 1.2, top, m.glow, 0, false);
     for (const xc of [190, 440, 800]) {
-      box(house, [xc - 26, Y_EDGE - 16, xc + 26, Y_EDGE + 4], 0, top + 6, m.metal);
+      box2(house, [xc - 26, Y_EDGE - 16, xc + 26, Y_EDGE + 4], 0, top + 6, m.metal);
       for (let i = 0; i < 10; i++) {
         const x = xc - 24 + i * 5.3;
-        box(house, [x - 1, Y_EDGE + 4, x + 1, Y_EDGE + 12], 0, top + 6, m.metal);
+        box2(house, [x - 1, Y_EDGE + 4, x + 1, Y_EDGE + 12], 0, top + 6, m.metal);
       }
       for (const dz of [0, 9]) {
-        const leaf = new Mesh(blob(13 - dz * 0.3, xc + dz, 0.3, 3), std({ color: "#3f7a3a", roughness: 0.9 }));
-        place(leaf, xc + (dz ? 10 : -8), Y_EDGE + 10, top + 12 + dz);
+        const leaf = new Mesh(blob(13 - dz * 0.3, xc + dz, 0.3, 3), std2({ color: "#3f7a3a", roughness: 0.9 }));
+        place2(leaf, xc + (dz ? 10 : -8), Y_EDGE + 10, top + 12 + dz);
         house.add(leaf);
       }
     }
-    for (const [a, b] of [[300, 372], [556, 628]]) box(house, [a, Y_GLASS - 16, b, Y_GLASS - 8], 0, top, m.marble, 70);
-    box(house, [488, Y_GLASS - 16, 508, Y_GLASS - 6], 0, top, m.timber);
+    for (const [a, b] of [[300, 372], [556, 628]]) box2(house, [a, Y_GLASS - 16, b, Y_GLASS - 8], 0, top, m.marble, 70);
+    box2(house, [488, Y_GLASS - 16, 508, Y_GLASS - 6], 0, top, m.timber);
     const lean = Math.atan(26 / 60);
     for (const x of [135, 345, 470, 690, 845]) {
       for (const s of [-1, 1]) {
-        const leg = place(new Mesh(new BoxGeometry(7, 9, 65), m.metal), x + s * 13, Y_EDGE - 4, 31);
+        const leg = place2(new Mesh(new BoxGeometry(7, 9, 65), m.metal), x + s * 13, Y_EDGE - 4, 31);
         leg.rotation.y = s * lean;
         house.add(leg);
       }
@@ -31697,7 +32350,7 @@ void main() {
       house.add(inner);
     }
     const bays = [85, 203, 321, 439, 557, 675];
-    for (const x of [26, 144, 262, 380, 498, 616, 734]) box(house, [x - 0.8, 238, x + 0.8, 306], 0, 0.5, m.line, 0, false);
+    for (const x of [26, 144, 262, 380, 498, 616, 734]) box2(house, [x - 0.8, 238, x + 0.8, 306], 0, 0.5, m.line, 0, false);
     const cars = [
       { colour: "#e9eaec", kind: "suv" },
       { colour: "#16171b", kind: "sedan" },
@@ -31706,7 +32359,7 @@ void main() {
       { colour: "#18191d", kind: "sports" }
     ];
     cars.forEach((spec, i) => {
-      const c = car(m, spec);
+      const c = car2(m, spec);
       c.scale.setScalar(0.22);
       c.rotation.z = Math.PI / 2;
       c.position.set(bays[i] ?? 0, -278, 0);
@@ -31715,7 +32368,7 @@ void main() {
     const SX = 830;
     const SY = 300;
     ring(house, SX, SY, 54, 47, 0, 6, m.slab);
-    cyl(house, SX, SY, 47, 0, 4, m.lawn, 47, 48);
+    cyl2(house, SX, SY, 47, 0, 4, m.lawn, 47, 48);
     ring(house, SX, SY, 47, 37, 4, 15, m.hedgeRing);
     const spheres = [
       [0, 0, 17, 13],
@@ -31726,12 +32379,12 @@ void main() {
     ];
     for (const [dx, dy, z, r] of spheres) {
       const s = new Mesh(new SphereGeometry(r, 48, 32), m.gold);
-      place(s, SX + dx, SY + dy, z);
+      place2(s, SX + dx, SY + dy, z);
       house.add(s);
     }
-    const palm = (x, y) => {
-      cyl(house, x, y, 9, 0, 28, m.pot, 11);
-      cyl(house, x, y, 2.6, 28, 78, m.bark, 1.8, 12);
+    const palm2 = (x, y) => {
+      cyl2(house, x, y, 9, 0, 28, m.pot, 11);
+      cyl2(house, x, y, 2.6, 28, 78, m.bark, 1.8, 12);
       const crownG = new Group();
       crownG.position.set(x, -y, 80);
       for (let i = 0; i < 10; i++) {
@@ -31747,9 +32400,9 @@ void main() {
       }
       house.add(crownG);
     };
-    palm(255, 228);
-    palm(412, 228);
-    palm(985 - 30, 520);
+    palm2(255, 228);
+    palm2(412, 228);
+    palm2(985 - 30, 520);
     const GREEN = ["#16301b", "#2b5028", "#5d8238"];
     const DEEP = ["#112619", "#1f3f29", "#3f6a3e"];
     const crown = (lumps, pal, seed) => {
@@ -31869,43 +32522,60 @@ void main() {
     tree(12, 530, "shrub", 0.8, GREEN, 430);
     [140, 330, 520, 720].forEach((x, i) => tree(x, 556, "shrub", 0.55, i % 2 ? DEEP : GREEN, 440 + i));
   }
-  function createHouse() {
+  function createHouse(options = {}) {
+    const kind = options.kind ?? "apartment";
+    const sheetH = options.sheetHeight ?? (kind === "apartment" ? SHEET_H : 700);
     const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setClearColor(0, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    const project = kind === "residential" || kind === "commercial";
     renderer.toneMapping = ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = project ? 1.22 : 1.05;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = PCFSoftShadowMap;
+    if (project) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     const canvas = renderer.domElement;
     canvas.className = "firm__gl";
     canvas.setAttribute("aria-hidden", "true");
     const scene = new Scene();
     const pmrem = new PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.55;
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), project ? 0.02 : 0.04).texture;
+    scene.environmentIntensity = project ? 1.05 : 0.55;
     pmrem.dispose();
     const camera = new PerspectiveCamera(30, 1, 200, 7e3);
     camera.position.set(0, 0, PERSPECTIVE);
     const model = new Group();
     scene.add(model);
-    const sun = new DirectionalLight("#ffe2c0", 2.4);
+    const sun = new DirectionalLight(project ? "#fff1dd" : "#ffe2c0", project ? 3.2 : 2.4);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
-    sun.shadow.bias = -4e-4;
-    sun.shadow.normalBias = 0.9;
+    sun.shadow.mapSize.set(project ? 4096 : 2048, project ? 4096 : 2048);
+    sun.shadow.bias = -35e-5;
+    sun.shadow.normalBias = project ? 0.6 : 0.9;
+    sun.shadow.radius = project ? 3 : 1;
     sun.shadow.camera.near = 50;
     sun.shadow.camera.far = 3600;
     model.add(sun, sun.target);
-    model.add(new HemisphereLight("#b9c9f0", "#6e6350", 0.7));
+    model.add(new HemisphereLight(project ? "#d7e4ff" : "#b9c9f0", project ? "#8a7a62" : "#6e6350", project ? 0.95 : 0.7));
+    if (project) {
+      const fill = new DirectionalLight("#c9dbff", 1.15);
+      fill.position.set(0.6, 0.35, 0.55);
+      model.add(fill);
+      const rim = new DirectionalLight("#ffd8b0", 0.55);
+      rim.position.set(0.2, 0.8, -0.6);
+      model.add(rim);
+    }
     const house = new Group();
-    build(house);
+    if (kind === "residential" || kind === "commercial") {
+      house.add(buildProjectMass(kind, options.textureUrl ?? "", options.projectSlug ?? ""));
+    } else {
+      build(house);
+    }
     model.add(house);
     let width = 1e3;
     let rise = 0;
     const apply = () => {
       const u = width / SHEET_W;
-      house.position.set(-width / 2, SHEET_H * u / 2, 0);
+      house.position.set(-width / 2, sheetH * u / 2, 0);
       house.scale.set(u, u, u * Math.max(rise, 1e-3));
     };
     return {

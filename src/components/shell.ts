@@ -11,11 +11,11 @@ interface NavItem {
 }
 
 const NAV: readonly NavItem[] = [
-  { label: 'Home', href: 'index.html', id: 'home', hint: 'Design. Build. Deliver.', image: 'hero-arch.jpg' },
-  { label: 'Work', href: 'work.html', id: 'work', hint: 'Selected projects', image: 'villa-nandoni-1.jpg' },
-  { label: 'About', href: 'about.html', id: 'about', hint: 'Who we are', image: 'firm-interior.jpg' },
-  { label: 'Services', href: 'services.html', id: 'services', hint: 'What we do', image: 'firm-drawing.jpg' },
-  { label: 'Contact', href: 'contact.html', id: 'contact', hint: 'Start a project', image: 'minerva-offices-1.jpg' },
+  { label: 'Home', href: 'index.html', id: 'home', hint: 'Driven by design excellence', image: 'hero-arch.jpg' },
+  { label: 'Work', href: 'work.html', id: 'work', hint: 'Selected projects', image: 'arlington-residence-1.jpg' },
+  { label: 'About', href: 'about.html', id: 'about', hint: 'Who we are', image: 'firm-drawing.jpg' },
+  { label: 'Services', href: 'services.html', id: 'services', hint: 'What we do', image: 'craft-drawn.jpg' },
+  { label: 'Contact', href: 'contact.html', id: 'contact', hint: 'Start a project', image: 'nash-paints-hq.jpg' },
 ];
 
 const LOGO = html`<svg viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M16 1.5 30.5 27.5 26.5 30.5Q16 20 5.5 30.5L1.5 27.5ZM16 9.5 24.5 24Q16 17.5 7.5 24Z"/></svg>`;
@@ -34,7 +34,7 @@ const header = (page: PageId): string => html`
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="curtain" aria-hidden="true"></div>
   <header class="topbar">
-    <a href="index.html" class="brand" aria-label="Northpoint Consultants home">${LOGO}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
+    <a href="index.html" class="brand" aria-label="North Point Consultants home">${LOGO}<span class="brand__word"><b>North Point</b><i>consultants</i></span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-magnetic>
       <span class="menu-btn__label"><b>Menu</b><b>Close</b></span>
       <span class="menu-btn__lines"><span></span><span></span></span>
@@ -57,10 +57,10 @@ const header = (page: PageId): string => html`
         ).join('')}
       </div>
       <div class="menu__foot">
-        <div><h6>Say hello</h6><a class="menu__mail" href="mailto:info@northpointconsultants.co.za">info@northpointconsultants.co.za</a></div>
-        <div><h6>Head office</h6><p>12 Example Street<br>+27 00 000 0000</p></div>
-        <div><h6>Tagline</h6><p>Design. Build. Deliver.</p></div>
-        <div><h6>Local time</h6><p class="menu__time"><span data-clock>--:--</span> SAST</p></div>
+        <div><h6>Call us</h6><a class="menu__mail" href="tel:+263772462198">+263 77 246 2198</a></div>
+        <div><h6>Head office</h6><p>190 Samora Machel Ave<br>Harare</p></div>
+        <div><h6>Tagline</h6><p>Driven by design excellence</p></div>
+        <div><h6>Local time</h6><p class="menu__time"><span data-clock>--:--</span> CAT</p></div>
         <div class="socials">${SOCIAL}</div>
       </div>
     </div>
@@ -75,7 +75,7 @@ const cta = (): string => html`
       <span class="split" data-split data-thin>together</span>
     </h2>
     <div class="cta__row" data-reveal>
-      <a class="cta__mail" href="mailto:info@northpointconsultants.co.za">info@northpointconsultants.co.za</a>
+      <a class="cta__mail" href="tel:+263772462198">+263 77 246 2198</a>
       ${arrowLink('contact.html', 'Start a project')}
     </div>
   </section>`;
@@ -83,12 +83,12 @@ const cta = (): string => html`
 const footer = (): string => html`
   <footer class="footer">
     <div class="footer__grid">
-      <a href="index.html" class="footer__brand">${LOGO}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
+      <a href="index.html" class="footer__brand">${LOGO}<span class="brand__word"><b>North Point</b><i>consultants</i></span></a>
       <div>
         <h5>Head office</h5>
-        <p class="footer__addr">12 Example Street<br><a href="tel:+27000000000">+27 00 000 0000</a></p>
-        <h5>Services</h5>
-        <p class="footer__addr">Design &middot; Construction<br>Property Development &middot; Management</p>
+        <p class="footer__addr">190 Samora Machel Ave, Harare<br><a href="tel:+263772462198">+263 77 246 2198</a></p>
+        <h5>Practice</h5>
+        <p class="footer__addr">Architectural design<br>Documentation &middot; Visualisation</p>
       </div>
       <div>
         <h5>Ready to talk?</h5>
@@ -96,9 +96,9 @@ const footer = (): string => html`
         <div class="socials">${SOCIAL}</div>
       </div>
     </div>
-    <div class="footer__mark" aria-hidden="true" data-reveal><span>Northpoint</span></div>
+    <div class="footer__mark" aria-hidden="true" data-reveal><span>North Point</span></div>
     <div class="footer__bar">
-      <span>&copy; ${new Date().getFullYear()} Northpoint Consultants. All rights reserved.</span>
+      <span>&copy; ${new Date().getFullYear()} North Point Consultants. All rights reserved.</span>
       <button id="toTop" type="button">Back to top &uarr;</button>
     </div>
   </footer>`;

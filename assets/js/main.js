@@ -32,11 +32,11 @@
 
   // src/components/shell.ts
   var NAV = [
-    { label: "Home", href: "index.html", id: "home", hint: "Design. Build. Deliver.", image: "hero-arch.jpg" },
-    { label: "Work", href: "work.html", id: "work", hint: "Selected projects", image: "villa-nandoni-1.jpg" },
-    { label: "About", href: "about.html", id: "about", hint: "Who we are", image: "firm-interior.jpg" },
-    { label: "Services", href: "services.html", id: "services", hint: "What we do", image: "firm-drawing.jpg" },
-    { label: "Contact", href: "contact.html", id: "contact", hint: "Start a project", image: "minerva-offices-1.jpg" }
+    { label: "Home", href: "index.html", id: "home", hint: "Driven by design excellence", image: "hero-arch.jpg" },
+    { label: "Work", href: "work.html", id: "work", hint: "Selected projects", image: "arlington-residence-1.jpg" },
+    { label: "About", href: "about.html", id: "about", hint: "Who we are", image: "firm-drawing.jpg" },
+    { label: "Services", href: "services.html", id: "services", hint: "What we do", image: "craft-drawn.jpg" },
+    { label: "Contact", href: "contact.html", id: "contact", hint: "Start a project", image: "nash-paints-hq.jpg" }
   ];
   var LOGO = html`<svg viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M16 1.5 30.5 27.5 26.5 30.5Q16 20 5.5 30.5L1.5 27.5ZM16 9.5 24.5 24Q16 17.5 7.5 24Z"/></svg>`;
   var ARROW = html`<svg viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></svg>`;
@@ -51,7 +51,7 @@
   <div class="progress" aria-hidden="true"><span></span></div>
   <div class="curtain" aria-hidden="true"></div>
   <header class="topbar">
-    <a href="index.html" class="brand" aria-label="Northpoint Consultants home">${LOGO}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
+    <a href="index.html" class="brand" aria-label="North Point Consultants home">${LOGO}<span class="brand__word"><b>North Point</b><i>consultants</i></span></a>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-magnetic>
       <span class="menu-btn__label"><b>Menu</b><b>Close</b></span>
       <span class="menu-btn__lines"><span></span><span></span></span>
@@ -72,10 +72,10 @@
   ).join("")}
       </div>
       <div class="menu__foot">
-        <div><h6>Say hello</h6><a class="menu__mail" href="mailto:info@northpointconsultants.co.za">info@northpointconsultants.co.za</a></div>
-        <div><h6>Head office</h6><p>12 Example Street<br>+27 00 000 0000</p></div>
-        <div><h6>Tagline</h6><p>Design. Build. Deliver.</p></div>
-        <div><h6>Local time</h6><p class="menu__time"><span data-clock>--:--</span> SAST</p></div>
+        <div><h6>Call us</h6><a class="menu__mail" href="tel:+263772462198">+263 77 246 2198</a></div>
+        <div><h6>Head office</h6><p>190 Samora Machel Ave<br>Harare</p></div>
+        <div><h6>Tagline</h6><p>Driven by design excellence</p></div>
+        <div><h6>Local time</h6><p class="menu__time"><span data-clock>--:--</span> CAT</p></div>
         <div class="socials">${SOCIAL}</div>
       </div>
     </div>
@@ -89,19 +89,19 @@
       <span class="split" data-split data-thin>together</span>
     </h2>
     <div class="cta__row" data-reveal>
-      <a class="cta__mail" href="mailto:info@northpointconsultants.co.za">info@northpointconsultants.co.za</a>
+      <a class="cta__mail" href="tel:+263772462198">+263 77 246 2198</a>
       ${arrowLink("contact.html", "Start a project")}
     </div>
   </section>`;
   var footer = () => html`
   <footer class="footer">
     <div class="footer__grid">
-      <a href="index.html" class="footer__brand">${LOGO}<span class="brand__word"><b>Northpoint</b><i>consultants</i></span></a>
+      <a href="index.html" class="footer__brand">${LOGO}<span class="brand__word"><b>North Point</b><i>consultants</i></span></a>
       <div>
         <h5>Head office</h5>
-        <p class="footer__addr">12 Example Street<br><a href="tel:+27000000000">+27 00 000 0000</a></p>
-        <h5>Services</h5>
-        <p class="footer__addr">Design &middot; Construction<br>Property Development &middot; Management</p>
+        <p class="footer__addr">190 Samora Machel Ave, Harare<br><a href="tel:+263772462198">+263 77 246 2198</a></p>
+        <h5>Practice</h5>
+        <p class="footer__addr">Architectural design<br>Documentation &middot; Visualisation</p>
       </div>
       <div>
         <h5>Ready to talk?</h5>
@@ -109,9 +109,9 @@
         <div class="socials">${SOCIAL}</div>
       </div>
     </div>
-    <div class="footer__mark" aria-hidden="true" data-reveal><span>Northpoint</span></div>
+    <div class="footer__mark" aria-hidden="true" data-reveal><span>North Point</span></div>
     <div class="footer__bar">
-      <span>&copy; ${(/* @__PURE__ */ new Date()).getFullYear()} Northpoint Consultants. All rights reserved.</span>
+      <span>&copy; ${(/* @__PURE__ */ new Date()).getFullYear()} North Point Consultants. All rights reserved.</span>
       <button id="toTop" type="button">Back to top &uarr;</button>
     </div>
   </footer>`;
@@ -1353,7 +1353,7 @@
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
-      timeZone: "Africa/Johannesburg"
+      timeZone: "Africa/Harare"
     });
     let clockTimer = 0;
     const tick = () => {
@@ -1455,12 +1455,12 @@
     document.body.classList.add("is-locked");
     if (viaLink) {
       loader.classList.add("is-nav");
-      await sleep(120);
+      await sleep(60);
     } else {
       const num = must("#loaderNum", loader);
       const bar = must("#loaderBar", loader);
-      const from = visited ? 70 : 0;
-      const duration = visited ? 700 : 2400;
+      const from = visited ? 78 : 0;
+      const duration = visited ? 380 : 1100;
       await new Promise((resolve) => {
         const t0 = performance.now();
         const tick = (now) => {
@@ -1475,9 +1475,9 @@
       });
     }
     loader.classList.add("is-done");
-    await sleep(viaLink ? 350 : 450);
+    await sleep(viaLink ? 220 : 280);
     reveal();
-    await sleep(900);
+    await sleep(500);
     loader.classList.add("is-gone");
   }
 
@@ -1496,7 +1496,7 @@
       e.preventDefault();
       document.documentElement.classList.add("is-leaving");
       markInternalNavigation();
-      await sleep(750);
+      await sleep(480);
       location.href = url.href;
     });
     window.addEventListener("pageshow", (e) => {
@@ -1505,7 +1505,7 @@
   }
 
   // src/components/motion.ts
-  var REVEAL_SELECTOR = "[data-split-lines], [data-reveal], .panel, .svc, .section-title, .pcard, .stat, .step, .row, .gallery, .firm, .craft__item";
+  var REVEAL_SELECTOR = "[data-split-lines], [data-reveal], .panel, .svc, .section-title, .pcard, .stat, .step, .row, .gallery, .firm, .craft__item, .journey__item, .work-head";
   function createReveals() {
     const io = new IntersectionObserver(
       (entries) => {
@@ -1733,36 +1733,72 @@
   var SHRINK = 0.2;
   var smooth = (t) => t * t * (3 - 2 * t);
   var pointerDriven = () => innerWidth > 900 && matchMedia("(any-hover: hover) and (any-pointer: fine)").matches;
+  async function ensureSheet(model, planUrl) {
+    const existing = qs(".firm__sheet", model);
+    if (existing) return existing;
+    if (!planUrl) return null;
+    const res = await fetch(planUrl);
+    if (!res.ok) throw new Error(`Plan SVG missing: ${planUrl}`);
+    model.insertAdjacentHTML("afterbegin", await res.text());
+    const svg = qs("svg", model);
+    if (!svg) return null;
+    svg.classList.add("firm__sheet");
+    svg.setAttribute("role", "img");
+    return svg;
+  }
   function initPlanHover() {
-    const section = qs(".firm");
-    const stage = qs(".firm__stage");
-    const model = qs(".firm__model");
-    const flatPlan = qs(".firm__sheet");
-    if (!section || !stage || !model || !flatPlan || prefersReducedMotion) return;
+    const section = qs("[data-plan-3d]") ?? qs(".firm");
+    const stage = qs(".firm__stage", section ?? document);
+    const model = qs(".firm__model", section ?? document);
+    if (!section || !stage || !model || prefersReducedMotion) return;
+    const needsButton = section.classList.contains("is-idle") || section.hasAttribute("hidden");
+    let flatPlan = qs(".firm__sheet", model);
     let scene = null;
     let stageWidth = stage.getBoundingClientRect().width;
+    let ready = false;
+    let illustrated = !needsButton;
+    let autoRise = 0;
     new ResizeObserver(([entry]) => {
       if (!entry) return;
       stageWidth = entry.contentRect.width;
       scene?.resize(stageWidth);
     }).observe(stage);
-    const loader = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        loader.disconnect();
-        loadHouse().then((api) => {
-          scene = api.create();
-          stage.appendChild(scene.canvas);
-          scene.resize(stageWidth);
-          kick();
-        }).catch((err) => {
-          scene = null;
-          console.warn("[northpoint] 3D house unavailable:", err);
+    const boot2 = async () => {
+      if (ready) return;
+      try {
+        flatPlan = await ensureSheet(model, section.dataset.plan);
+      } catch (err) {
+        console.warn("[northpoint] plan drawing unavailable:", err);
+      }
+      try {
+        const api = await loadHouse();
+        const kind = section.dataset.kind ?? "apartment";
+        scene = api.create({
+          kind,
+          projectSlug: section.dataset.project,
+          textureUrl: section.dataset.texture,
+          sheetHeight: kind === "apartment" ? void 0 : 700
         });
-      },
-      { rootMargin: "600px 0px" }
-    );
-    loader.observe(section);
+        stage.appendChild(scene.canvas);
+        scene.resize(stageWidth);
+      } catch (err) {
+        scene = null;
+        console.warn("[northpoint] 3D house unavailable:", err);
+      }
+      ready = true;
+      kick();
+    };
+    if (!needsButton) {
+      const loader = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          loader.disconnect();
+          void boot2();
+        },
+        { rootMargin: "600px 0px" }
+      );
+      loader.observe(section);
+    }
     let rise = 0;
     let targetRise = 0;
     let x = 0;
@@ -1772,7 +1808,14 @@
     let raf = 0;
     let onScreen = false;
     const render = (now = performance.now()) => {
-      if (!pointerDriven()) {
+      if (illustrated && autoRise < 1) {
+        autoRise = Math.min(1, autoRise + 0.018);
+        targetRise = autoRise;
+      } else if (!pointerDriven() && illustrated) {
+        targetRise = onScreen ? 1 : Math.max(targetRise, 0.85);
+        targetX = onScreen ? Math.sin(now / 2600) * 0.9 : targetX;
+        targetY = onScreen ? Math.cos(now / 3400) * 0.35 : targetY;
+      } else if (!pointerDriven() && !needsButton) {
         targetRise = onScreen ? 1 : 0;
         targetX = onScreen ? Math.sin(now / 2600) * 0.9 : 0;
         targetY = onScreen ? Math.cos(now / 3400) * 0.35 : 0;
@@ -1788,7 +1831,7 @@
       stage.style.setProperty("--ax", `${tilt.toFixed(3)}deg`);
       stage.style.setProperty("--az", `${turn.toFixed(3)}deg`);
       stage.style.setProperty("--sc", scale.toFixed(4));
-      flatPlan.style.opacity = (1 - e * 0.97).toFixed(3);
+      if (flatPlan) flatPlan.style.opacity = (1 - e * 0.97).toFixed(3);
       stage.classList.toggle("is-3d", e > 0.05);
       try {
         scene?.render({ rise: e, tiltDeg: tilt, turnDeg: turn, scale });
@@ -1797,10 +1840,11 @@
         scene = null;
         console.warn("[northpoint] 3D house stopped:", err);
       }
-      const settled = !(onScreen && !pointerDriven()) && Math.abs(rise - targetRise) < 8e-4 && Math.abs(x - targetX) < 1e-3 && Math.abs(y - targetY) < 1e-3;
+      const settled = autoRise >= 1 && !(onScreen && !pointerDriven()) && Math.abs(rise - targetRise) < 8e-4 && Math.abs(x - targetX) < 1e-3 && Math.abs(y - targetY) < 1e-3;
       raf = settled ? 0 : requestAnimationFrame(render);
     };
     function kick() {
+      if (!ready) return;
       if (!raf) raf = requestAnimationFrame(render);
     }
     new IntersectionObserver(
@@ -1808,89 +1852,119 @@
         onScreen = !!entry && entry.isIntersecting;
         kick();
       },
-      { threshold: 0.45 }
+      { threshold: 0.25 }
     ).observe(stage);
     addEventListener("resize", kick);
     section.addEventListener("pointermove", (e) => {
-      if (!pointerDriven()) return;
+      if (!pointerDriven() || !illustrated || autoRise < 0.95) return;
       const r = stage.getBoundingClientRect();
       const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
       const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
       const over = Math.abs(nx) <= 1.05 && Math.abs(ny) <= 1.1;
-      targetRise = over ? 1 : 0;
+      if (!needsButton) targetRise = over ? 1 : 0;
+      else targetRise = 1;
       targetX = over ? clamp(nx, -1, 1) : 0;
       targetY = over ? clamp(ny, -1, 1) : 0;
       kick();
     });
     section.addEventListener("pointerleave", () => {
-      if (!pointerDriven()) return;
-      targetRise = 0;
-      targetX = 0;
-      targetY = 0;
+      if (!pointerDriven() || !illustrated) return;
+      if (!needsButton) {
+        targetRise = 0;
+        targetX = 0;
+        targetY = 0;
+      }
       kick();
+    });
+    const illustrate = async () => {
+      section.hidden = false;
+      section.classList.remove("is-idle");
+      section.removeAttribute("hidden");
+      illustrated = true;
+      autoRise = 0;
+      targetRise = 0;
+      await boot2();
+      section.scrollIntoView({ behavior: "smooth", block: "center" });
+      kick();
+    };
+    document.addEventListener("arc:illustrate", () => {
+      void illustrate();
     });
   }
 
   // src/data/projects.ts
   var SEEDS = [
     {
-      slug: "ridgeview-apartments",
-      name: "Ridgeview Apartments",
-      category: "residential",
-      service: "Design | Construction | Property Development",
-      period: "2022",
-      image: "ridgeview-apartments.jpg",
-      description: "A three-storey apartment building where every unit opens onto a deep, shaded balcony. Steel V-columns and stone-clad piers give the facade its rhythm, with parking and a landscaped sculpture court at the entrance."
-    },
-    {
-      slug: "house-mokoena",
-      name: "House Mokoena",
-      category: "residential",
-      service: "Design | Construction",
-      period: "2024",
-      image: "house-mokoena.jpg",
-      description: "A family home organised around light and a courtyard of mature trees. Timber cladding softens a strict black volume, while a cantilevered upper floor shades the glazing below."
-    },
-    {
-      slug: "minerva-offices",
-      name: "Minerva Offices",
+      slug: "turf-warehouse",
+      name: "Turf Warehouse",
       category: "commercial",
-      service: "Design | Construction | Property Management",
-      period: "2024",
-      image: "minerva-offices.jpg",
-      description: "A glazed headquarters for a growing professional firm. Floor plates were pushed to the edges to give every desk daylight, with shaded terraces on the northern face."
+      service: "Architectural Design",
+      location: "Harare",
+      status: "Under Construction",
+      image: "turf-warehouse.jpg",
+      description: "An agile building that is multi-faceted, it is a warehouse that has offices on the first floor to house the administrative arm of the company. The building combines the fundamentals of office and industrial design to come up with a hybrid building that showcases both these facets. The facade for the administrative arm showcases modern architectural principles through the use of glass and recessed surfaces. The warehouse arm takes use of portal frames to make a functional industrial area. This building when completed will show a flexible approach to industrial and office design."
     },
     {
-      slug: "villa-nandoni",
-      name: "Villa Nandoni",
-      category: "residential",
-      service: "Design | Construction",
-      period: "2023",
-      image: "villa-nandoni.jpg",
-      description: "A sculptural white villa of stacked cubes, stepped to catch breezes and frame the garden. Thick walls and deep reveals keep the interior cool without mechanical help."
-    },
-    {
-      slug: "house-phalane",
-      name: "House Phalane",
-      category: "residential",
-      service: "Design | Construction",
-      period: "2023",
-      image: "house-phalane.jpg",
-      description: "A contemporary home that opens fully to its landscaped garden. Simple materials, a calm palette and a carefully proportioned roofline give it a quiet presence on the street."
-    },
-    {
-      slug: "arcade-retail",
-      name: "Arcade Retail Hub",
+      slug: "nash-paints-hq",
+      name: "Nash Paints HQ",
       category: "commercial",
-      service: "Design | Property Development | Property Management",
-      period: "2022",
-      image: "arcade-retail.jpg",
-      description: "A retail hub whose angular form makes it a landmark on a busy intersection. Shopfronts, signage zones and circulation were designed together so the building reads as one gesture."
+      service: "Architectural Design",
+      location: "Graniteside, Harare",
+      status: "Complete",
+      image: "nash-paints-hq.jpg",
+      description: "The project provided a facelift to the architectural fabric of Graniteside industrial area. The Nash Paints Headquarters set a precedence in the industrial area on how to facelift an existing building and give it elements that transcended it into modern times."
+    },
+    {
+      slug: "arlington-residence",
+      name: "Arlington Private Residence",
+      category: "residential",
+      service: "Architectural Design",
+      location: "Harare",
+      status: "Complete",
+      image: "arlington-residence.jpg",
+      description: "The aim of the design was to achieve a modern family home. The house inspired by the H plan allows the setup to be split into two wings and the center of the house allows the merger of space in the interior. The exterior architectural build allows light in whilst the use of white and timber cladding allows the house to have an array of saturated colors."
+    },
+    {
+      slug: "nash-furnishers",
+      name: "Nash Furnishers",
+      category: "commercial",
+      service: "Architectural Design",
+      location: "Simon Mazorodze, Harare",
+      status: "Under Construction",
+      image: "nash-furnishers.jpg",
+      description: "Located along Simon Mazorodze, this building is set to become a part of the architectural fabric that welcomes people who are coming from the South of the capital. The main purpose of the building is to be a showroom for furniture hence the facades have a huge composition of glass. The showroom will be showcasing the catalog furniture that will be in stock hence the necessity for high volumes of light. The facade, however, is also punctuated by grey solid elements which give the showroom some character."
+    },
+    {
+      slug: "borrowdale-residence",
+      name: "Borrowdale Private Residence",
+      category: "residential",
+      service: "Architectural Design",
+      location: "Borrowdale, Harare",
+      status: "Complete",
+      image: "borrowdale-residence.jpg",
+      description: "Located in the lustrous residential suburb of Borrowdale the Mutarisi residence is the epitome of design elegance. Built on top of a hill, the house presented a design challenge that we managed to tackle successfully. Sitting on 10000 square metres of land, the house has a combination of indoor and outdoor spaces that interact with each other well. The lounges tend to open up into the outdoor spaces giving views of the hill whilst also allowing for the easy hosting of functions."
+    },
+    {
+      slug: "chisi-mall",
+      name: "Chisi Mall",
+      category: "commercial",
+      service: "Architectural Design",
+      location: "Chisipite, Harare",
+      status: "Under Construction",
+      image: "chisi-mall.jpg",
+      description: "The mall is located in close proximity to the Chisipite shops. It is set to redefine and reinvigorate the urban space of Chisipite Shopping center. Equipped with state-of-the-art architectural elements, it pushes the bounds of architectural design in Harare. The mall is set to reserve space for the flea market in one wing and the other wing is set to accommodate traditional shops and restaurants."
     }
   ];
+  function journeyFor(slug) {
+    return {
+      plan: `${slug}-plan.svg`,
+      model: `${slug}-3d.jpg`,
+      outcome: `${slug}-outcome.jpg`
+    };
+  }
   var PROJECTS = SEEDS.map((seed) => ({
     ...seed,
-    gallery: [1, 2, 3].map((n) => `${seed.slug}-${n}.jpg`)
+    journey: journeyFor(seed.slug)
   }));
   function findProject(slug) {
     const index = Math.max(0, PROJECTS.findIndex((p) => p.slug === slug));
@@ -1904,7 +1978,7 @@
   <a class="pcard" href="project.html?p=${p.slug}" data-category="${p.category}" data-cursor="view">
     <div class="pcard__img"><img src="assets/img/${p.image}" alt="${p.name}" loading="lazy" decoding="async"></div>
     <div class="pcard__meta">
-      <div><h3>${p.name}</h3><p>${p.service.split(" | ").slice(0, 2).join(" | ")}</p></div>
+      <div><h3>${p.name}</h3><p>${p.location} &middot; ${p.status}</p></div>
       <span>0${i + 1}</span>
     </div>
   </a>`;
@@ -1935,27 +2009,110 @@
   }
 
   // src/pages/project.ts
+  function designCaption(project) {
+    return project.status === "Under Construction" ? "In progress" : "Built";
+  }
+  function initJourneyStage(root) {
+    const stage = qs("[data-journey-3d]", root);
+    const scene = qs(".journey__scene", stage ?? root);
+    if (!stage || !scene || prefersReducedMotion) return;
+    let tx = -22;
+    let ty = 12;
+    let x = tx;
+    let y = ty;
+    let hovering = false;
+    let raf = 0;
+    let t0 = performance.now();
+    const paint = (now) => {
+      if (!hovering) {
+        const w = (now - t0) / 1e3;
+        tx = -22 + Math.sin(w * 0.55) * 16;
+        ty = 12 + Math.cos(w * 0.4) * 4;
+      }
+      x += (tx - x) * 0.08;
+      y += (ty - y) * 0.08;
+      scene.style.transform = `rotateX(${y.toFixed(2)}deg) rotateY(${x.toFixed(2)}deg)`;
+      raf = requestAnimationFrame(paint);
+    };
+    raf = requestAnimationFrame(paint);
+    if (!hasFinePointer) return;
+    stage.addEventListener("pointerenter", () => {
+      hovering = true;
+    });
+    stage.addEventListener("pointerleave", () => {
+      hovering = false;
+      t0 = performance.now();
+    });
+    stage.addEventListener("pointermove", (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+      const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+      tx = clamp(nx, -1, 1) * 28;
+      ty = 10 + clamp(ny, -1, 1) * 10;
+    });
+    stage.addEventListener(
+      "arc:dispose",
+      () => cancelAnimationFrame(raf),
+      { once: true }
+    );
+  }
   function initProject() {
     const host = qs("#project");
     if (!host) return;
     const { project, next } = findProject(new URLSearchParams(location.search).get("p"));
-    document.title = `${project.name} | Northpoint Consultants`;
+    document.title = `${project.name} | North Point Consultants`;
+    const { plan, model, outcome } = project.journey;
     host.innerHTML = html`
     <section class="proj-hero">
       <img src="assets/img/${project.image}" alt="${project.name}" data-parallax="0.12">
       <h1 data-split-lines><span class="split" id="projTitle">${project.name}</span></h1>
     </section>
     <section class="meta">
-      <div><h6>Client</h6><p>${project.name}</p></div>
-      <div><h6>Service</h6><p>${project.service.replace(/ \| /g, "<br>")}</p></div>
-      <div><h6>Period</h6><p>${project.period}</p></div>
+      <div><h6>Location</h6><p>${project.location}</p></div>
+      <div><h6>Status</h6><p>${project.status}</p></div>
+      <div><h6>Service</h6><p>${project.service}</p></div>
       <div class="desc-wrap"><h6>The brief</h6><p class="desc">${project.description}</p></div>
     </section>
-    <section class="gallery">
-      <figure><img src="assets/img/${project.gallery[0]}" alt="${project.name}, view 1" loading="lazy"></figure>
-      <figure><img src="assets/img/${project.gallery[1]}" alt="${project.name}, view 2" loading="lazy"></figure>
-      <figure class="wide"><img src="assets/img/${project.gallery[2]}" alt="${project.name}, view 3" loading="lazy"></figure>
+
+    <section class="section craft journey-craft" id="journey">
+      <div class="section-title">
+        <p class="small"><span class="split" data-split>From idea</span></p>
+        <h2><span class="split" data-split>to design</span></h2>
+        <p data-reveal>Plan, visualisation and the finished design for ${project.name}.</p>
+      </div>
+      <div class="craft__grid">
+        <article class="craft__item">
+          <div class="craft__img journey__plan"><img src="assets/img/${plan}" alt="${project.name} floor plan" loading="lazy"></div>
+          <span class="craft__n">01</span>
+          <h3>Plan</h3>
+          <p>The drawing that settles rooms, structure and circulation on paper.</p>
+        </article>
+        <article class="craft__item">
+          <div class="craft__img journey__stage" data-journey-3d>
+            <div class="journey__scene">
+              <div class="journey__floor" aria-hidden="true"></div>
+              <div class="journey__build">
+                <img src="assets/img/${model}" alt="${project.name} 3D visualisation" loading="lazy">
+              </div>
+              <div class="journey__build journey__build--side" aria-hidden="true">
+                <img src="assets/img/${outcome}" alt="">
+              </div>
+            </div>
+            <span class="journey__orbit-hint">Move to orbit</span>
+          </div>
+          <span class="craft__n">02</span>
+          <h3>3D</h3>
+          <p>A spatial model of the building — orbit the form in place.</p>
+        </article>
+        <article class="craft__item">
+          <div class="craft__img"><img src="assets/img/${outcome}" alt="${project.name} design" loading="lazy"></div>
+          <span class="craft__n">03</span>
+          <h3>Design</h3>
+          <p>${designCaption(project)} — the form and material language of the project.</p>
+        </article>
+      </div>
     </section>
+
     <a class="next" href="project.html?p=${next.slug}" data-cursor="view">
       <small>Next project</small>
       <h2>${next.name}</h2>
@@ -1963,10 +2120,11 @@
     splitChars(must("#projTitle", host));
     const title = must(".proj-hero h1", host);
     whenReady(() => title.classList.add("in-view"));
+    initJourneyStage(host);
   }
 
   // src/pages/contact.ts
-  var CONTACT_EMAIL = "info@northpointconsultants.co.za";
+  var CONTACT_PHONE = "+263772462198";
   var isEmail = (value) => /^\S+@\S+\.\S+$/.test(value);
   function initContact() {
     const form = qs("#contactForm");
@@ -1986,15 +2144,8 @@
         return;
       }
       const data = new FormData(form);
-      const subject = encodeURIComponent(`Project enquiry: ${String(data.get("type"))}`);
-      const body = encodeURIComponent(
-        `Name: ${String(data.get("name"))}
-Email: ${String(data.get("email"))}
-
-${String(data.get("msg"))}`
-      );
-      location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-      note.textContent = "Thank you. Your email app should open with your enquiry.";
+      note.textContent = `Thank you, ${String(data.get("name"))}. Call us on +263 77 246 2198 and we will take it from there.`;
+      location.href = `tel:${CONTACT_PHONE}`;
       form.reset();
     });
     for (const field of required) field.addEventListener("input", () => field.classList.remove("is-invalid"));

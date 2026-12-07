@@ -8,7 +8,7 @@ const card = (p: Project, i: number): string => html`
   <a class="pcard" href="project.html?p=${p.slug}" data-category="${p.category}" data-cursor="view">
     <div class="pcard__img"><img src="assets/img/${p.image}" alt="${p.name}" loading="lazy" decoding="async"></div>
     <div class="pcard__meta">
-      <div><h3>${p.name}</h3><p>${p.service.split(' | ').slice(0, 2).join(' | ')}</p></div>
+      <div><h3>${p.name}</h3><p>${p.location} &middot; ${p.status}</p></div>
       <span>0${i + 1}</span>
     </div>
   </a>`;

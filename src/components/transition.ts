@@ -22,7 +22,7 @@ export function initPageTransitions(): void {
     e.preventDefault();
     document.documentElement.classList.add('is-leaving');
     markInternalNavigation();
-    await sleep(750);
+    await sleep(480);
     location.href = url.href;
   });
 

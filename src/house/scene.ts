@@ -30,11 +30,12 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import type { HouseFrame, HouseScene } from './api';
+import type { HouseCreateOptions, HouseFrame, HouseScene } from './api';
+import { buildProjectMass } from './projectMass';
 import { bark, grass, leaves, marble, pavers, plaster, rng } from './textures';
 
 /* ------------------------------------------------------------------ *
- * The Northpoint apartment building, modelled on the render shown on the
+ * The North Point apartment building, modelled on the render shown on the
  * Firm section. Units: the picture is 1000 x 562.5 (x right, y DOWN the
  * picture, z up), so the 3D scene sits exactly on top of the flat image.
  * Three.js has y up, so every y goes through `-y` on the way in.
@@ -546,14 +547,19 @@ function build(house: Group): void {
 
 /* ------------------------------------------------------------------ */
 
-export function createHouse(): HouseScene {
+export function createHouse(options: HouseCreateOptions = {}): HouseScene {
+  const kind = options.kind ?? 'apartment';
+  const sheetH = options.sheetHeight ?? (kind === 'apartment' ? SHEET_H : 700);
+
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  const project = kind === 'residential' || kind === 'commercial';
   renderer.toneMapping = ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = project ? 1.22 : 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
+  if (project) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
   const canvas = renderer.domElement;
   canvas.className = 'firm__gl';
@@ -561,8 +567,8 @@ export function createHouse(): HouseScene {
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), project ? 0.02 : 0.04).texture;
+  scene.environmentIntensity = project ? 1.05 : 0.55;
   pmrem.dispose();
 
   const camera = new PerspectiveCamera(30, 1, 200, 7000);
@@ -572,25 +578,38 @@ export function createHouse(): HouseScene {
   const model = new Group();
   scene.add(model);
 
-  const sun = new DirectionalLight('#ffe2c0', 2.4);
+  const sun = new DirectionalLight(project ? '#fff1dd' : '#ffe2c0', project ? 3.2 : 2.4);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  sun.shadow.bias = -0.0004;
-  sun.shadow.normalBias = 0.9;
+  sun.shadow.mapSize.set(project ? 4096 : 2048, project ? 4096 : 2048);
+  sun.shadow.bias = -0.00035;
+  sun.shadow.normalBias = project ? 0.6 : 0.9;
+  sun.shadow.radius = project ? 3 : 1;
   sun.shadow.camera.near = 50;
   sun.shadow.camera.far = 3600;
   model.add(sun, sun.target);
-  model.add(new HemisphereLight('#b9c9f0', '#6e6350', 0.7));
+  model.add(new HemisphereLight(project ? '#d7e4ff' : '#b9c9f0', project ? '#8a7a62' : '#6e6350', project ? 0.95 : 0.7));
+  if (project) {
+    const fill = new DirectionalLight('#c9dbff', 1.15);
+    fill.position.set(0.6, 0.35, 0.55);
+    model.add(fill);
+    const rim = new DirectionalLight('#ffd8b0', 0.55);
+    rim.position.set(0.2, 0.8, -0.6);
+    model.add(rim);
+  }
 
   const house = new Group();
-  build(house);
+  if (kind === 'residential' || kind === 'commercial') {
+    house.add(buildProjectMass(kind, options.textureUrl ?? '', options.projectSlug ?? ''));
+  } else {
+    build(house);
+  }
   model.add(house);
 
   let width = 1000;
   let rise = 0;
   const apply = (): void => {
     const u = width / SHEET_W; // picture units -> CSS px
-    house.position.set(-width / 2, (SHEET_H * u) / 2, 0);
+    house.position.set(-width / 2, (sheetH * u) / 2, 0);
     house.scale.set(u, u, u * Math.max(rise, 0.001));
   };
 

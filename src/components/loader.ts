@@ -36,12 +36,12 @@ export async function runLoader(): Promise<void> {
 
   if (viaLink) {
     loader.classList.add('is-nav');
-    await sleep(120);
+    await sleep(60);
   } else {
     const num = must('#loaderNum', loader);
     const bar = must('#loaderBar', loader);
-    const from = visited ? 70 : 0;
-    const duration = visited ? 700 : 2400;
+    const from = visited ? 78 : 0;
+    const duration = visited ? 380 : 1100;
     await new Promise<void>((resolve) => {
       const t0 = performance.now();
       const tick = (now: number): void => {
@@ -57,8 +57,8 @@ export async function runLoader(): Promise<void> {
   }
 
   loader.classList.add('is-done');
-  await sleep(viaLink ? 350 : 450);
+  await sleep(viaLink ? 220 : 280);
   reveal();
-  await sleep(900);
+  await sleep(500);
   loader.classList.add('is-gone');
 }

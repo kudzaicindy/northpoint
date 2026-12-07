@@ -8,6 +8,17 @@ export interface HouseFrame {
   readonly scale: number;
 }
 
+export interface HouseCreateOptions {
+  /** Default apartment demo on the home Firm section. */
+  readonly kind?: 'apartment' | 'residential' | 'commercial';
+  /** Project slug — selects the matching architectural massing. */
+  readonly projectSlug?: string;
+  /** Optional project render (kept for callers; massing is geometry-led). */
+  readonly textureUrl?: string;
+  /** Plan sheet height in drawing units (apartment sheet is 562.5; project plans are 700). */
+  readonly sheetHeight?: number;
+}
+
 export interface HouseScene {
   readonly canvas: HTMLCanvasElement;
   /** Call whenever the stage changes width; `stageWidth` is the drawing sheet width in CSS px. */
@@ -17,7 +28,7 @@ export interface HouseScene {
 }
 
 export interface HouseModule {
-  create(): HouseScene;
+  create(options?: HouseCreateOptions): HouseScene;
 }
 
 declare global {
